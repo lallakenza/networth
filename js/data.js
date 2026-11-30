@@ -336,9 +336,10 @@ export const PORTFOLIO = {
         // Achat dans le mois : les prix de référence ne servent pas au P&L de période (clôtures Yahoo pour mémoire).
         { ticker: 'NVDA',    shares: 120,  price: 165.05, costBasis: 150.85, currency: 'USD', label: 'NVIDIA (NVDA)', sector: 'tech', geo: 'us', ytdOpen: 188.85, mtdOpen: 202.06, oneMonthAgo: 216.00 }, // clôtures Yahoo : 02/01 188,85 · 02/11 202,06 · 26/10 216,00
         // v613 — BNP Paribas Easy Nasdaq 100 UCITS ETF USD Acc (capitalisant), coté Paris en EUR (Yahoo ANAU.PA),
-        // 500 parts achetées le 20/11/2026 à 20,045 € (gettex). Historique Yahoo depuis le 01/06/2026 seulement :
+        // 500 parts achetées le 20/11/2026 à 20,045 € (gettex) + 500 le 30/11/2026 à 21,51 € (Euronext Paris) ;
+        // PRU commissions comprises 20,7894 (connecteur IBKR). Historique Yahoo depuis le 01/06/2026 seulement :
         // ytdOpen = première clôture disponible, sans effet (achat dans le mois).
-        { ticker: 'ANAU.PA', shares: 500,  price: 21.255, costBasis: 20.055, currency: 'EUR', label: 'BNP Paribas Easy Nasdaq 100 (ANAU)', sector: 'etf', geo: 'us', ytdOpen: 22.78, mtdOpen: 22.23, oneMonthAgo: 22.635 }, // clôtures Yahoo : 01/06 22,78 · 02/11 22,23 · 23/10 22,635
+        { ticker: 'ANAU.PA', shares: 1000, price: 21.47, costBasis: 20.79, currency: 'EUR', label: 'BNP Paribas Easy Nasdaq 100 (ANAU)', sector: 'etf', geo: 'us', ytdOpen: 22.78, mtdOpen: 22.23, oneMonthAgo: 22.635 }, // clôtures Yahoo : 01/06 22,78 · 02/11 22,23 · 23/10 22,635
       ],
       // ⬇️ Cash multi-devises (IBKR — MAJ 12/07/2026 depuis le connecteur IBKR, valeurs réelles)
       // v562 — connecteur IBKR du 09/10/2026 : 13 positions identiques à data.js (parts et PRU), NAV 207 255 €.
@@ -349,12 +350,12 @@ export const PORTFOLIO = {
       // creditsAnticipes ; ne créer AUCUN second dépôt (le dépôt du 07/11 existe déjà dans deposits[])
       // et le patrimoine ne doit pas bouger. Les intérêts débiteurs réellement courus se lisent sur le
       // relevé, à la date de valeur réelle du crédit : rien ici ne suppose le débit remboursé avant.
-      cashEUR: 9980.37,      // v613 — connecteur IBKR du 24/11/2026 : 2 141,89 − 24 246,97 (EUR→USD du 18/11) − 1,81 − 10 027,51 (500 ANAU le 20/11) + 25 000 (12/11) + 20 000 (24/11) − 2 885,23 (retrait du 19/11, déduit) = 9 980,37. v604 — connecteur IBKR du 11/11/2026 : −6 231,92 + 8 378 (vente de 40 AIR le 10/11) − 4,19 de commission = 2 141,89, au centime. v602 — connecteur IBKR du 10/11/2026 (= solde observé) : −16 361,85 + 10 135 (vente AIR du 09/11) − 5,07. Avant, v601 : −16 361,85 = −22 361,85 + 6 000 reçus le 07/11. v595 — +6 000 virés depuis Revolut le 07/11/2026 (deposits[]), EN TRANSIT : le connecteur lit encore −22 361,85 ce jour-là ; à confirmer à réception. v587 — connecteur IBKR du 07/11/2026 : −5 922,99 − 16 430,21 (100 VWCE le 06/11, commission comprise) − 8,65 (intérêts d'octobre). Avant, v569 — connecteur IBKR du 31/10/2026 : −2 517,19 − 3 405,80 (20 VWCE le 26/10), au centime. Avant : −5,57 € depuis le 19/09 sans trade (intérêts débiteurs de septembre, probablement)
+      cashEUR: -781.51,      // v615 — connecteur IBKR du 30/11/2026 : 9 980,37 − 10 755 (500 ANAU le 30/11) − 6,88 de commission = −781,51, au centime. v613 — connecteur IBKR du 24/11/2026 : 2 141,89 − 24 246,97 (EUR→USD du 18/11) − 1,81 − 10 027,51 (500 ANAU le 20/11) + 25 000 (12/11) + 20 000 (24/11) − 2 885,23 (retrait du 19/11, déduit) = 9 980,37. v604 — connecteur IBKR du 11/11/2026 : −6 231,92 + 8 378 (vente de 40 AIR le 10/11) − 4,19 de commission = 2 141,89, au centime. v602 — connecteur IBKR du 10/11/2026 (= solde observé) : −16 361,85 + 10 135 (vente AIR du 09/11) − 5,07. Avant, v601 : −16 361,85 = −22 361,85 + 6 000 reçus le 07/11. v595 — +6 000 virés depuis Revolut le 07/11/2026 (deposits[]), EN TRANSIT : le connecteur lit encore −22 361,85 ce jour-là ; à confirmer à réception. v587 — connecteur IBKR du 07/11/2026 : −5 922,99 − 16 430,21 (100 VWCE le 06/11, commission comprise) − 8,65 (intérêts d'octobre). Avant, v569 — connecteur IBKR du 31/10/2026 : −2 517,19 − 3 405,80 (20 VWCE le 26/10), au centime. Avant : −5,57 € depuis le 19/09 sans trade (intérêts débiteurs de septembre, probablement)
       // v602 — connecteur IBKR du 10/11/2026 : −6 231,9175 = −16 361,85 (dont le crédit de 6 000 reçu le 07/11,
       // e-mail IBKR « Deposit Activity Update » du 09/11) + 10 135 (vente de 50 AIR le 09/11) − 5,0675 de commission.
       // Le rapprochement au centime confirme le crédit du 07/11 et l'absence d'autre opération EUR.
-      cashEURObserve: 9980.37,
-      cashObserveLe: '2026-11-24',
+      cashEURObserve: -781.51,
+      cashObserveLe: '2026-11-30',
       creditsAnticipes: [],
       cashUSD: 0,            // v613 — connecteur IBKR du 24/11/2026 : −8 511,67 + 26 612,99 (EUR→USD du 18/11) − 18 101,57 (120 NVDA) = −0,25, affiché 0 par IBKR (écart de 0,25 USD non expliqué). v569 — connecteur IBKR du 31/10/2026 : +2 729,33 (virement Wise du 18/10, cash UBS) − 11 241,00 (40 GOOGL le 30/10)
       cashJPY: -1608111.36, // v587 — connecteur IBKR du 07/11/2026 : −3 565 ¥ d'intérêts de marge d'octobre. Avant : connecteur du 09/10/2026. −3 166 ¥ depuis le 19/09 sans trade (intérêts de marge JPY de septembre, probablement)
@@ -648,6 +649,7 @@ export const PORTFOLIO = {
         { date: '2026-11-10', ticker: 'AIR.PA',  label: 'Airbus',            type: 'sell', qty: 40,   price: 209.45,  currency: 'EUR', proceeds: 8378, realizedPL: 768.20,  commission: -4.19, costBasis: 190.245, source: 'ibkr' },  // v604 — connecteur IBKR : Xetra (IBIS) 08:05 UTC, limite 209,45, 2 exécutions (18 + 22), commission 4,189 ; 40×(209,45−190,245) au coût moyen. IBKR déclare 848,72 net (852,91 brut, PRU 188,127) : écart de 84,71 € sur cette vente, 317,70 € sur la ligne entière, non expliqué (le 09/11, IBKR réalisait encore au PRU 190,245)
         { date: '2026-11-18', ticker: 'NVDA',    label: 'NVIDIA',            type: 'buy',  qty: 120,  price: 150.838, currency: 'USD', cost: 18100.57, commission: -1.00, costBasis: 150.85, fxRate: 1.09758, source: 'ibkr' },  // v613 — connecteur IBKR : DARK 20:34 UTC, limite 150,84, 2 exécutions (100 × 150,838 + 20 × 150,8385), commission 1,0004 USD
         { date: '2026-11-20', ticker: 'ANAU.PA', label: 'BNP Paribas Easy Nasdaq 100', type: 'buy', qty: 500, price: 20.045, currency: 'EUR', cost: 10022.5, commission: -5.01, costBasis: 20.055, source: 'ibkr' },  // v613 — connecteur IBKR : GETTEX2 20:07 UTC, limite 20,045, commission 5,01
+        { date: '2026-11-30', ticker: 'ANAU.PA', label: 'BNP Paribas Easy Nasdaq 100', type: 'buy', qty: 500, price: 21.51, currency: 'EUR', cost: 10755, commission: -6.88, costBasis: 21.524, source: 'ibkr' },  // v615 — connecteur IBKR : SBF 12:00 UTC, limite 21,51, 2 exécutions (200 + 300), commissions 3,75 + 3,1275
         { date: '2026-10-26', ticker: 'VWCE.DE', label: 'Vanguard FTSE All-World', type: 'buy', qty: 20, price: 170.14, currency: 'EUR', cost: 3402.8, commission: -3.00, costBasis: 170.29, source: 'ibkr' },  // v569 — connecteur IBKR : IBIS2, limite 170,14, commission 3 €
         { date: '2026-10-30', ticker: 'GOOGL',   label: 'Alphabet',                type: 'buy', qty: 40, price: 281.00, currency: 'USD', cost: 11240,  commission: -1.00, costBasis: 281.03, fxRate: 1.11828, source: 'ibkr' },  // v569 — connecteur IBKR : ISLAND, limite 281, commission 1,00 USD  // connecteur IBKR : IBIS2, limite 166,86, commission 4,1715 € ; PRU IBKR 166,94343 (commission incluse)
 
@@ -1769,10 +1771,10 @@ export const PORTFOLIO = {
     attijari_amine:   { le: '2026-10-31', source: 'relevé Attijarinet', statut: 'observé' },
     nabd:             { le: '2026-07-12', source: 'relevé de l\'app', statut: 'observé' },
     cih:              { le: '2026-11-01', source: 'confirmation d\'Amine (capture du 28/08 + ventes P2P)', statut: 'observé' },
-    ibkr_cash_eur:    { le: '2026-11-24', source: 'connecteur IBKR', statut: 'observé' },
-    ibkr_cash_usd:    { le: '2026-11-24', source: 'connecteur IBKR', statut: 'observé' },
-    ibkr_cash_jpy:    { le: '2026-11-24', source: 'connecteur IBKR', statut: 'observé' },
-    ibkr_cash_aed:    { le: '2026-11-24', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_eur:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_usd:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_jpy:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_aed:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
     espp_cash_amine:  { le: '2026-10-18', source: 'virement Wise → IBKR (e-mail IBKR) : compte UBS vidé', statut: 'observé' },
     espp_cash_nezha:  { le: null, source: 'relevé UBS (date non tracée)', statut: 'observé' },
     revolut_nezha:    { le: '2026-11-07', source: 'capture de l\'app Revolut', statut: 'observé' },
@@ -1880,7 +1882,7 @@ export const PRICE_REFS_AS_OF = {
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
 export const DATA_LAST_UPDATE = '11/11/2026';
-export const APP_VERSION = 'v614';
+export const APP_VERSION = 'v615';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322

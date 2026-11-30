@@ -55,13 +55,13 @@ const t = (nom, fn) => { try { fn(); console.log('  ✓', nom); } catch (e) { ko
     assert.ok(dep && dep.currency === 'USD' && Math.abs(dep.amount - 2729.33) < 0.01);
   });
 
-  t('IBKR au connecteur du 24/11/2026 : 110 AIR, 170 VWCE, 40 GOOGL, 120 NVDA, 500 ANAU, 167 ACN, cash EUR/USD/JPY/AED', () => {
+  t('IBKR au connecteur du 30/11/2026 : 110 AIR, 170 VWCE, 40 GOOGL, 120 NVDA, 1000 ANAU, 167 ACN, cash EUR/USD/JPY/AED', () => {
     const pos = (tk) => P.amine.ibkr.positions.find((p) => p.ticker === tk);
     assert.equal(pos('AIR.PA').shares, 110, '50 Airbus vendues le 09/11, 40 le 10/11');
     assert.equal(pos('VWCE.DE').shares, 170);
     assert.equal(pos('GOOGL').shares, 40);
     assert.equal(pos('NVDA').shares, 120, '120 NVIDIA achetées le 18/11');
-    assert.equal(pos('ANAU.PA').shares, 500, '500 ANAU achetées le 20/11');
+    assert.equal(pos('ANAU.PA').shares, 1000, '500 ANAU le 20/11 + 500 le 30/11');
     assert.equal(P.amine.espp.shares, 167, 'les 167 ACN venues d\'UBS, chez IBKR depuis le 09/10');
     // v601 — +6 000 € virés depuis Revolut le 07/11, reçus le 07/11 (e-mail IBKR du 09/11) : un seul dépôt.
     const depot = P.amine.ibkr.deposits.filter((d) => d.date === '2026-11-07' && d.currency === 'EUR').reduce((s, d) => s + d.amount, 0);
@@ -80,11 +80,12 @@ const t = (nom, fn) => { try { fn(); console.log('  ✓', nom); } catch (e) { ko
     const tr = P.amine.ibkr.trades;
     const fx = tr.find((t) => t.date === '2026-11-18' && t.ticker === 'EUR.USD');
     const anau = tr.find((t) => t.date === '2026-11-20' && t.ticker === 'ANAU.PA');
+    const anau2 = tr.find((t) => t.date === '2026-11-30' && t.ticker === 'ANAU.PA');
     const nvda = tr.find((t) => t.date === '2026-11-18' && t.ticker === 'NVDA');
     const mouvEUR = P.amine.ibkr.deposits.filter((d) => d.currency === 'EUR' && d.date >= '2026-11-12').reduce((s, d) => s + d.amount, 0);
-    assert.ok(fx && anau && nvda, 'trades du 18 et du 20/11');
+    assert.ok(fx && anau && anau2 && nvda, 'trades du 18, du 20 et du 30/11');
     assert.ok(Math.abs(-2517.19 - 3402.8 - 3 - 16422 - 8.21 - 8.65 + depot + vente.proceeds + vente.commission + vente2.proceeds + vente2.commission
-      - fx.qty + fx.commission - anau.cost + anau.commission + mouvEUR - P.amine.ibkr.cashEUR) < 0.01,
+      - fx.qty + fx.commission - anau.cost + anau.commission - anau2.cost + anau2.commission + mouvEUR - P.amine.ibkr.cashEUR) < 0.01,
       'EUR = solde du 09/10 − VWCE − intérêts d\'octobre + 6 000 + ventes AIR − change − ANAU + virements − retrait');
     for (const tk of ['AIR.PA', 'NVDA', 'ANAU.PA']) {
       const n = tr.filter((t) => t.ticker === tk).reduce((x, t) => x + (t.type === 'buy' ? t.qty : t.type === 'sell' ? -t.qty : 0), 0);
