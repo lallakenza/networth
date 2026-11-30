@@ -135,7 +135,8 @@ export const PORTFOLIO = {
     maroc: {
       attijari: 50093.50,   // v616 — Attijarinet temps réel du 30/11/2026, rapproché au centime depuis 88 135,70 (31/10) : +215 182 de ventes P2P (25, 26 et 29/11), −200 000 vers Azarkan (03/11, 2×25/11, 29/11 ; pont 2048), −3 200 vers Chibi et −24,20 de commission (13/11). Avant : Attijariwafa MRA current account (0% rendement) — MAJ 31/10/2026 (relevé Attijarinet temps réel). 5 918,90 au soir du 09/10 (déclaré 5 000), puis : +127 400 de virements reçus le 12/10, −80 000 vers Azarkan le 12/10, +100 000 versés au guichet le 23/10, −50 000 vers Azarkan le 29/10, ≈ −15 200 de dépenses
       nabd: 52304,          // Nabd (ex-Société Générale Maroc, 0% rendement) — MAJ 12/07/2026 (relevé app)
-      cih: 32775.50,        // CIH Bank — compte chèques (0% rendement) — 29 275,50 au 28/08/2026 (capture app), confirmé inchangé le 19/09 (Amine) ; +2 500 le 10/10 et +1 000 le 11/10 : ventes P2P Binance payées sur CIH (historique des ordres relu le 31/10). Solde de 32 775 MAD confirmé par Amine le 01/11
+      cih: 4525.50,         // v616 — capture de l'app CIH du 30/11/2026 (envoyée par Amine). Virements émis en novembre : 250 vers un compte propre (01/11), 50 000 vers Azarkan (29/11, pont 2048). Ventes P2P payées hors Attijari les 26 et 29/11 : 31 000, dont 9 000 sur BMCE (déclaration d'Amine du 30/11) et donc 22 000 ici : 32 525,50 + 22 000 − 50 000 = 4 525,50, au centime. Avant : CIH Bank — compte chèques (0% rendement) — 29 275,50 au 28/08/2026 (capture app), confirmé inchangé le 19/09 (Amine) ; +2 500 le 10/10 et +1 000 le 11/10 : ventes P2P Binance payées sur CIH (historique des ordres relu le 31/10). Solde de 32 775 MAD confirmé par Amine le 01/11
+      bmce: 9000,           // v617 — BMCE (Bank of Africa), compte d'Amine, 0 % : 9 000 MAD déclarés par Amine le 30/11/2026 = une vente P2P Binance du 29/11 (9 000 MAD). Solde antérieur non connu (compte non suivi jusqu'ici).
       _lastUpdate: '2026-07-12',
     },
 
@@ -1772,7 +1773,8 @@ export const PORTFOLIO = {
     binance:          { le: '2026-11-30', source: 'tableau de bord Binance + historique P2P', statut: 'observé' },
     attijari_amine:   { le: '2026-11-30', source: 'Attijarinet (opérations en temps réel)', statut: 'observé' },
     nabd:             { le: '2026-07-12', source: 'relevé de l\'app', statut: 'observé' },
-    cih:              { le: '2026-11-01', source: 'confirmation d\'Amine (capture du 28/08 + ventes P2P)', statut: 'observé' },
+    cih:              { le: '2026-11-30', source: 'capture de l\'app CIH (solde + historique des virements émis)', statut: 'observé' },
+    bmce:             { le: '2026-11-30', source: 'déclaration d\'Amine (rapprochée de la vente P2P du 29/11)', statut: 'observé' },
     ibkr_cash_eur:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
     ibkr_cash_usd:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
     ibkr_cash_jpy:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
@@ -1884,7 +1886,7 @@ export const PRICE_REFS_AS_OF = {
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
 export const DATA_LAST_UPDATE = '11/11/2026';
-export const APP_VERSION = 'v616';
+export const APP_VERSION = 'v617';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322
@@ -3500,9 +3502,13 @@ export const RELEVES_QUOTIDIENS = {
   attijari_amine: { devise: 'MAD', proprietaire: 'A', du: '2026-10-09', au: '2026-11-30',
     source: 'Relevé Attijarinet relu le 31/10/2026 + dates des ordres P2P Binance (10 et 11/10) ; v616 : opérations du 03 au 29/11 relues le 30/11',
     soldes: { '2026-10-09': 5918.90, '2026-10-10': 23418.90, '2026-10-11': 53318.90, '2026-10-23': 153318.90, '2026-10-29': 103318.90, '2026-10-31': 88135.70 , '2026-11-03': 38135.70, '2026-11-13': 34911.50, '2026-11-25': 42911.50, '2026-11-26': 47911.50, '2026-11-29': 50093.50} },
-  cih: { devise: 'MAD', proprietaire: 'A', du: '2026-10-10', au: '2026-10-31',
+  // v617 — BMCE : 9 000 MAD reçus d'une vente P2P le 29/11 ; avant, compte non suivi (solde inconnu, pas de série inventée).
+  bmce: { devise: 'MAD', proprietaire: 'A', du: '2026-11-29', au: '2026-11-30',
+    source: 'Vente P2P Binance du 29/11/2026 (9 000 MAD) + déclaration d\'Amine du 30/11',
+    soldes: { '2026-11-29': 9000 } },
+  cih: { devise: 'MAD', proprietaire: 'A', du: '2026-10-10', au: '2026-11-30',
     source: 'Ordres P2P Binance payés sur CIH (2 500 le 10/10, 1 000 le 11/10) ; solde de départ 29 275,50 (capture du 28/08, confirmé le 19/09)',
-    soldes: { '2026-10-10': 31775.50, '2026-10-11': 32775.50 } },
+    soldes: { '2026-10-10': 31775.50, '2026-10-11': 32775.50 , '2026-11-01': 32525.50, '2026-11-30': 4525.50} },
   // v616 — novembre reconstitué : crédits des e-mails iBanq (03 et 05/11), sorties lues chez Wio Business
   // (11 et 23/11), puis soldes reportés sur iBanq 2.0 le 24/11 (6,65 € + 52 197,95 AED). La date de la
   // conversion EUR → AED n'est pas lue (ancien portail) : elle est portée au 24/11, date du report.

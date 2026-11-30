@@ -25,8 +25,8 @@
 //
 // compute(portfolio, fx, stockSource) → STATE object
 
-import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=616';
-import { lireContratEnCache } from './facturation_contract.js?v=616';
+import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=617';
+import { lireContratEnCache } from './facturation_contract.js?v=617';
 
 /**
  * Convert a foreign amount to EUR using FX rates
@@ -1980,6 +1980,7 @@ function computeCashView(portfolio, fx) {
     { label: 'Attijariwafa', native: p.amine.maroc.attijari, currency: 'MAD', yield: CASH_YIELDS.attijari, owner: 'Amine' },
     { label: 'Nabd (ex-SOGE)', native: p.amine.maroc.nabd, currency: 'MAD', yield: CASH_YIELDS.nabd, owner: 'Amine' },
     { label: 'CIH Bank', native: p.amine.maroc.cih || 0, currency: 'MAD', yield: CASH_YIELDS.cih || 0, owner: 'Amine' }, // v353 — nouveau compte
+    { label: 'BMCE (Bank of Africa)', native: p.amine.maroc.bmce || 0, currency: 'MAD', yield: 0, owner: 'Amine' }, // v617
     // IBKR: premiers 10K€/10K$ à 0%, le reste au taux IBKR Pro
     // v599 — a NEGATIVE EUR/USD balance earns nothing AND is charged margin interest. Before, it showed
     // 0 % and no cost (only JPY did), ~1 088 EUR/yr missing from the view. `financement` reuses
@@ -5058,7 +5059,7 @@ export function compute(portfolio, fx, stockSource = 'statique') {
       + toEUR(amineWioBusiness, 'AED', fx) * 0) / amineUae  // Wio Business: 0% yield
     : 0;
   const amineRevolutYield = CASH_YIELDS.revolutEUR;
-  const amineMoroccoMAD = p.amine.maroc.attijari + p.amine.maroc.nabd + (p.amine.maroc.cih || 0); // v353 — + CIH
+  const amineMoroccoMAD = p.amine.maroc.attijari + p.amine.maroc.nabd + (p.amine.maroc.cih || 0) + (p.amine.maroc.bmce || 0); // v353 — + CIH ; v617 — + BMCE
   const amineMoroccoCash = toEUR(amineMoroccoMAD, 'MAD', fx);
   const amineMoroccoYield = amineMoroccoCash > 0
     ? (toEUR(p.amine.maroc.attijari, 'MAD', fx) * CASH_YIELDS.attijari
@@ -6364,7 +6365,7 @@ export const CASH_ACCOUNT_IDS = {
   'Wio Business (Bairok)': 'wio_business', 'Wio Credit (carte)': 'wio_credit', 'Revolut EUR': 'revolut_amine',
   'Banque Populaire': 'banque_populaire', 'Binance USDT': 'binance',
   'iBanq (Bairok)': 'ibanq_bairok', 'iBanq AED (Bairok)': 'ibanq_bairok_aed', 'Wise (Bridgevale)': 'wise_bridgevale',
-  'Attijariwafa': 'attijari_amine', 'Nabd (ex-SOGE)': 'nabd', 'CIH Bank': 'cih',
+  'Attijariwafa': 'attijari_amine', 'Nabd (ex-SOGE)': 'nabd', 'CIH Bank': 'cih', 'BMCE (Bank of Africa)': 'bmce',
   'IBKR Cash EUR': 'ibkr_cash_eur', 'IBKR Cash USD': 'ibkr_cash_usd', 'IBKR Cash JPY': 'ibkr_cash_jpy',
   'IBKR Cash AED': 'ibkr_cash_aed',
   'ESPP Cash (Amine)': 'espp_cash_amine', 'ESPP Cash (Nezha)': 'espp_cash_nezha',
