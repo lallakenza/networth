@@ -48,7 +48,8 @@ const centimes = (a, b, quoi) => assert.ok(Math.abs(a - b) < 0.005, quoi + ' : '
   t('le remboursement de la carte est financé par l’épargne, pas compté deux fois', () => {
     const c = P.amine.uae.wioCredit;
     assert.ok(c, 'la carte Wio Credit doit être déclarée');
-    assert.equal(c.soldeDuAED, 0, 'remboursée en totalité le 07/10/2026');
+    // v619 — remboursée en totalité le 07/10/2026 ; nouveau solde dû lu dans l'app le 30/11 (échéance 08/12).
+    centimes(c.soldeDuAED, 98436.50, 'solde dû du 30/11/2026');
     centimes(c.dernierRemboursement.montantAED, 69998.89, 'montant remboursé');
     const retrait = (P.amine.uae.wioSavingsJournal || []).find((m) => m.date === c.dernierRemboursement.date && m.montant < 0);
     assert.ok(retrait, 'le retrait d’épargne qui finance le remboursement doit être tracé');
@@ -60,6 +61,8 @@ const centimes = (a, b, quoi) => assert.ok(Math.abs(a - b) < 0.005, quoi + ' : '
     const clone = JSON.parse(JSON.stringify(P));
     clone.amine.uae.wioCredit.soldeDuAED = DU;
     const avecDette = E.compute(clone, { ...D.FX_STATIC }, 'static');
+    const sansDette = JSON.parse(JSON.stringify(P)); sansDette.amine.uae.wioCredit.soldeDuAED = 0;
+    const s = E.compute(sansDette, { ...D.FX_STATIC }, 'static');   // v619 — référence sans dette (data.js en porte une)
     const attendu = DU / D.FX_STATIC.AED;
     for (const v of ['couple', 'amine']) {
       const ecart = s.views[v].nwRef - avecDette.views[v].nwRef;
@@ -82,8 +85,9 @@ const centimes = (a, b, quoi) => assert.ok(Math.abs(a - b) < 0.005, quoi + ' : '
     // Capture du 09/10/2026 : « Your total savings » 554 140 AED = part d'Amine + part de Nezha. Les
     // 57 000 AED virés le 19/09 sont dedans, comme tout virement passé : le solde est LU, pas reconstitué.
     // Capture du 07/11/2026 : 436 143 AED (Family 315 000 + « Nezha money pas touchi » 121 143).
+    // Capture du 30/11/2026 : 371 043 AED (Family 260 000 + « Nezha money pas touchi » 111 043).
     const total = P.amine.uae.wioSavings + P.nezha.cash.wioAED;
-    centimes(total, 436143, 'épargne Wio du couple vs total affiché dans l’app');
+    centimes(total, 371043, 'épargne Wio du couple vs total affiché dans l’app');
     assert.deepEqual(P.amine.uae.wioSavingsMouvements, [], 'aucun mouvement en attente après une capture complète');
   });
 

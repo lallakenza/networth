@@ -75,7 +75,7 @@ export const PORTFOLIO = {
     // ──────────────────────────────────────────────────────
     uae: {
       mashreq: 503681.37,   // v616 — lu en ligne le 30/11/2026 : Saver ••7138 497 773,10 (inchangé) + Current ••9133 5 908,27. Courant depuis le 31/10 : +87 200 reçus de Wio, −79 810 payés aux vendeurs P2P Binance (24-30/11), −1 550 de retraits DAB, −100 vers un compte propre (09/11), −66,95 de carte. Avant : Mashreq NEO PLUS — lecture du 01/11/2026 : Saver ••7138 497 773,10 + Current ••9133 209,22 disponibles (235,22 moins 26 d'achat carte en cours). Depuis le 09/10 : −20 881 Aani (USDT), −40,95 carte, −30 000 vers IBKR le 31/10 (cashAED), +2 667,75 d'intérêts du mois
-      wioSavings: 315000,   // Wio — épargne d'AMINE — capture de l'app du 07/11/2026 : Family Fixed Saving Space 315 000 (wioSavingsSpaces). Les 121 143 de « Nezha money pas touchi » (rose) = Nezha (nezha.cash.wioAED). 6 %/an, espaces à 1 mois renouvelables. Avant : 453 140 (09/10)
+      wioSavings: 260000,   // v619 — Wio — épargne d'AMINE — capture de l'app du 30/11/2026 : Family Fixed Saving Space 260 000 (échéance 02/12/2026). « Nezha money pas touchi » (rose, 111 043) = Nezha (nezha.cash.wioAED). Avant : 315 000 (07/11)
       // Ventilation des espaces d'épargne d'Amine, en AED — capture de l'app du 07/11/2026 (épargne
       // totale affichée 436 143 = 121 143 « Nezha money pas touchi », rose, à Nezha + l'espace ci-dessous).
       // Le 09/10 : 554 140 = 101 000 (Nezha) + Family 399 000 + Fixed 54 140.
@@ -84,9 +84,9 @@ export const PORTFOLIO = {
       // virés le 19/09 (ventilation du 19/09 : 50 000 + 7 000 + 54 000 + 100 500 + 100 000 + 100 500 +
       // 11 000 + 75 000 = 498 000), avant que les espaces soient regroupés en deux début octobre.
       wioSavingsSpaces: [
-        { montant: 315000, nom: 'Family Fixed Saving Space', note: 'espace partagé avec Nezha, 1 mois renouvelable (échéance 02/12/2026) ; compté chez Amine selon la convention des couleurs (mauve = Amine, rose = Nezha)' },
+        { montant: 260000, nom: 'Family Fixed Saving Space', note: 'espace partagé avec Nezha, 1 mois renouvelable (échéance 02/12/2026) ; compté chez Amine selon la convention des couleurs (mauve = Amine, rose = Nezha) ; capture du 30/11/2026' },
       ],
-      // Mouvements postérieurs à la capture ci-dessus (aucun au 07/11/2026).
+      // Mouvements postérieurs à la capture ci-dessus (aucun au 30/11/2026).
       wioSavingsMouvements: [],
       // Journal des mouvements d'épargne DÉJÀ inclus dans la capture : traçabilité seulement, jamais
       // additionné au solde (sinon double comptage). Sources : mails Wio et Mashreq.
@@ -100,6 +100,9 @@ export const PORTFOLIO = {
         // courant Wio a payé 152 250 au bailleur et 7 612,50 à l'agence (amine.logementEAU). Somme exacte des
         // retraits du Fixed Saving Space : non lue (pièce manquante : relevé Wio d'octobre et de novembre).
         { date: '2026-11-07', montant: -138140, motif: 'variation nette depuis le 09/10 (Fixed Saving Space soldé, Family 399 000 → 315 000) : loyer du logement payé à l\'année le 06/11 (152 250 au bailleur + 7 612,50 à l\'agence, cf. logementEAU ; dépôt en CREP11) et 20 000 AED donnés à Nezha le 07/11, intérêts déduits', source: 'captures de l\'app Wio du 07/11/2026 + e-mails Wio des 03, 04, 06 et 07/11/2026 + déclaration d\'Amine' },
+        // v619 — 07/11 → 30/11 : Family 315 000 → 260 000. Retraits partiels annoncés par e-mail le 12/11 et le 22/11
+        // (montants non lus dans les e-mails) ; argent passé par le courant Wio vers Mashreq (87 200 AED, achats P2P) et IBKR.
+        { date: '2026-11-30', montant: -55000, motif: 'variation nette du Family Fixed Saving Space depuis le 07/11 (retraits partiels des 12 et 22/11 ; flux vers Mashreq pour le P2P et vers IBKR)', source: 'captures de l\'app Wio du 30/11/2026 + e-mails Wio « Partial withdrawal » des 12 et 22/11' },
       ],
       // ── Carte Wio Credit (carte Wio Personal en mode crédit) ──
       // Dette de carte de crédit : 2 % de cashback, et jusqu'à 60 jours sans intérêts quand le
@@ -108,12 +111,13 @@ export const PORTFOLIO = {
       // dans le site : les achats faits à crédit en septembre ne réduisaient pas le patrimoine
       // tant qu'ils n'étaient pas remboursés — ~70 000 AED (~16 700 €) de patrimoine en trop.
       wioCredit: {
-        soldeDuAED: 0,   // remboursé en totalité le 07/10/2026 — à remettre à jour à chaque relevé
+        soldeDuAED: 98436.50,   // v619 — app Wio du 30/11/2026 : « Credit card balance » 98 436,50 AED, échéance 08/12/2026 (dépenses du mois : 108 716,38). Sans intérêts seulement si remboursé EN TOTALITÉ avant l'échéance (39 %/an sinon, cf. février-octobre). Avant : 0 (07/10)
+        echeance: '2026-12-08',
         dernierRemboursement: { date: '2026-10-07', montantAED: 69998.89, financement: 'épargne Wio (−70 000 AED, cf. wioSavingsJournal)' },
         dernierReleve: { mois: '2026-09', recuLe: '2026-09-09', note: 'PDF « Credit Statement SEPTEMBER 2026 » (Gmail)' },
-        _lastUpdate: '2026-10-07',
+        _lastUpdate: '2026-11-30',
       },
-      wioCurrent: 5470.54,  // Wio Personal — total des comptes (« Accounts », 0% rendement) — MAJ 07/11/2026 (capture de l'app). Avant : 54,45 (07/10)
+      wioCurrent: 7426.90,  // v619 — Wio Personal, « Accounts » de l'app le 30/11/2026 (total affiché en AED, 0 %) : AED 1 113,28 + USD 26,00 (95,36) + EUR 1 519,69 (5 967,21) + Family account 251,05. Même convention qu'avant (total de l'app en AED). Avant : 5 470,54 (07/11)
       wioBusiness: 17608.63, // Wio Business (Bairok Consulting LLC, 0%) — v616 : lu sur business.wio.io le 30/11/2026 (« All accounts », AED). Rapproché au fil depuis 2 975,63 (19/09) : −99 ×3 d'abonnement (25/09, 25/10, 25/11), +65 970 (08/10) et +59 460 (19/10) reçus de Bairok (autre compte de la société), −50 000 (09/10) et −50 000 (20/10) vers Amine, −10 500 (05/11) à un prestataire. Les 24 985 € (11-12/11) et 21 505 € (23-24/11) venus d'iBanq sont repartis vers Amine le lendemain : solde EUR nul. Avant : 2 975,63 au 19/09 (capture app)
       revolutEUR: 1324,     // Revolut TOTAL toutes poches en EUR — MAJ 07/11/2026 (déclaré par Amine, après +5 000 reçus de Nezha et −6 000 virés vers IBKR). Avant : 2 311 (19/09)
       banquePopulaire: 218, // Banque Populaire Rives de Paris — compte individuel (EUR) — MAJ 19/09/2026 (déclaré par Amine)
@@ -1506,7 +1510,7 @@ export const PORTFOLIO = {
       lclLivretA: 10,          // EUR — LCL Livret A (1.5% défiscalisé) — MAJ 07/11/2026 (déclaratif Amine : LCL 3 525,50 au total, dont Livret A 10). Les 8 000 € versés sur IBKR le 05/11 en sont partis
       lclCompteDepots: 1515.5, // EUR — LCL Compte principal (0%) — MAJ 07/11/2026 (déclaratif : 3 525,50 − 10 du Livret A − 2 000 envoyés à Amine le même jour)
       attijariwafarMAD: 14299.47, // MAD — Attijariwafa Compte chèque MRE (0%) — MAJ 07/11/2026 (capture app). Avant : 5 532,83 (19/09, déclaratif)
-      wioAED: 121143,          // AED — Wio, espace rose « Nezha money pas touchi » (1 mois renouvelable, échéance 07/12/2026) = Nezha — MAJ 07/11/2026 (capture de l'app ; inclut les 20 000 AED donnés par Amine). Avant : 101 000 (09/10)
+      wioAED: 111043,          // AED — Wio, espace rose « Nezha money pas touchi » (1 mois renouvelable, échéance 07/12/2026) = Nezha — v619 : capture de l'app du 30/11/2026 (retraits partiels du 22/11, e-mails Wio). Avant : 121 143 (07/11)
     },
     // ── IBKR Nezha — compte-titres PROPRE à Nezha (≠ compte d'Amine), ventilé comme celui d'Amine ──
     // Même schéma que amine.ibkr : positions (valorisées au prix live), trades (P&L de période),
@@ -1761,10 +1765,10 @@ export const PORTFOLIO = {
   // À METTRE À JOUR en même temps que le solde. Les comptes absents sont signalés « non datés ».
   provenanceSoldes: {
     mashreq:          { le: '2026-11-30', source: 'lecture en ligne (épargne + courant, opérations du courant depuis le 30/10)', statut: 'observé' },
-    wio_savings:      { le: '2026-11-07', source: 'capture de l\'app Wio', statut: 'observé' },
-    wio_current:      { le: '2026-11-07', source: 'capture de l\'app Wio', statut: 'observé' },
+    wio_savings:      { le: '2026-11-30', source: 'capture de l\'app Wio', statut: 'observé' },
+    wio_current:      { le: '2026-11-30', source: 'capture de l\'app Wio', statut: 'observé' },
     wio_business:     { le: '2026-11-30', source: 'site Wio Business (business.wio.io)', statut: 'observé' },
-    wio_credit:       { le: '2026-10-07', source: 'remboursement intégral (e-mail Wio) ; dernier relevé : septembre. Remboursements de 4 182,54 (03/11) et 983,41 (04/11) : la carte a resservi, solde dû actuel non lu', statut: 'observé' },
+    wio_credit:       { le: '2026-11-30', source: 'capture de l\'app Wio (Spend : Credit card balance, échéance 08/12)', statut: 'observé' },
     ibanq_bairok:     { le: '2026-11-30', source: 'site iBanq 2.0 (portal.ibanq.com)', statut: 'observé' },
     ibanq_bairok_aed: { le: '2026-11-30', source: 'site iBanq 2.0 (portal.ibanq.com)', statut: 'observé' },
     wise_bridgevale:  { le: '2026-09-19', source: 'déclaration d\'Amine', statut: 'observé' },
@@ -1787,7 +1791,7 @@ export const PORTFOLIO = {
     lcl_compte:       { le: '2026-11-07', source: 'déclaration d\'Amine', statut: 'observé' },
     ibkr_nezha:       { le: '2026-11-07', source: 'capture de l\'app IBKR', statut: 'observé' },
     attijari_nezha:   { le: '2026-11-07', source: 'capture de l\'app Attijari', statut: 'observé' },
-    wio_nezha:        { le: '2026-11-07', source: 'capture de l\'app Wio', statut: 'observé' },
+    wio_nezha:        { le: '2026-11-30', source: 'capture de l\'app Wio', statut: 'observé' },
   },
 
   // ════════════════════════════════════════════════════════
@@ -1886,7 +1890,7 @@ export const PRICE_REFS_AS_OF = {
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
 export const DATA_LAST_UPDATE = '11/11/2026';
-export const APP_VERSION = 'v618';
+export const APP_VERSION = 'v619';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322
