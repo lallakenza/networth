@@ -92,12 +92,15 @@ const TOTAL_PRO_ATTENDU = 11830;
     if (f9.status !== 'recouvré') echecs.push('INVSNT009 non soldée');
     if (Math.abs(E.montantRegle(f9) - 19110) > 0.01) echecs.push('INVSNT009 : crédit + frais ≠ 19 110');
     if (Math.abs(E.fraisReglement(f9) - 25) > 0.01) echecs.push('INVSNT009 : frais ≠ 25');
-    const ib = E.soldeIbanqBairok(D.PORTFOLIO);
+    // v616 — data.js porte désormais le relevé du 30/11 : le mécanisme se teste sur l'état du 31/10.
+    const P31 = JSON.parse(JSON.stringify(D.PORTFOLIO));
+    P31.amine.uae.ibanqBairok = 12765.55; P31.amine.uae.ibanqBairokObserveLe = '2026-10-31';
+    const ib = E.soldeIbanqBairok(P31);
     if (Math.abs(ib.observe - 12765.55) > 0.01 || Math.abs(ib.montant - 31850.55) > 0.01 || !ib.reconstruit) {
       echecs.push('iBanq : attendu observé 12 765,55 au 31/10 + 19 085 = 31 850,55 reconstruit (' + JSON.stringify(ib) + ')');
     }
     // Un relevé postérieur au crédit l'absorbe : plus de crédit ajouté, pas de double comptage.
-    const P5 = JSON.parse(JSON.stringify(D.PORTFOLIO));
+    const P5 = JSON.parse(JSON.stringify(P31));
     P5.amine.uae.ibanqBairokObserveLe = '2026-11-05'; P5.amine.uae.ibanqBairok = 31850.55;
     const ib5 = E.soldeIbanqBairok(P5);
     if (Math.abs(ib5.montant - 31850.55) > 0.01 || ib5.reconstruit) echecs.push('rapprochement ultérieur : le crédit est compté deux fois');

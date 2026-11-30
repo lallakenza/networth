@@ -241,7 +241,7 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     assert.equal(fin.corrections, null, 'le contrat republié porte déjà la bonne position');
   });
 
-  t('octobre 2026 : chaque relevé finit sur le solde de data.js', () => {
+  t('chaque relevé finit sur le solde de data.js', () => {
     const R = D.RELEVES_QUOTIDIENS, u = D.PORTFOLIO.amine.uae, m = D.PORTFOLIO.amine.maroc;
     const fin = (c) => { const s = R[c].soldes; return s[Object.keys(s).sort().pop()]; };
     assert.ok(Math.abs(fin('binance') - u.binanceUSDT) < 0.01, 'Binance');
@@ -249,14 +249,17 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     assert.ok(Math.abs(fin('cih') - m.cih) < 0.01, 'CIH');
     assert.ok(Math.abs(fin('mashreq') - u.mashreq) < 0.01, 'Mashreq');
     assert.ok(Math.abs(fin('ibanq_bairok') - u.ibanqBairok) < 0.01, 'iBanq');
+    assert.ok(Math.abs(fin('ibanq_bairok_aed') - u.ibanqBairokAED) < 0.01, 'iBanq AED');
+    assert.ok(Math.abs(fin('wio_business') - u.wioBusiness) < 0.01, 'Wio Business');
     assert.ok(Object.values(R.binance.soldes).every((v) => v >= 0), 'la chaîne Binance ne passe jamais sous zéro');
   });
 
   t('Mashreq au 01/11 : le solde lu en ligne se retrouve depuis le relevé du 09/10', () => {
     const fin = (d) => { const m = D.RELEVES_QUOTIDIENS.mashreq.soldes; return m[Object.keys(m).sort().filter((x) => x <= d).pop()]; };
-    assert.ok(Math.abs(497773.10 + 209.22 - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'épargne + courant disponible');
+    assert.ok(Math.abs(497773.10 + 5908.27 - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'épargne + courant du 30/11 (v616)');
     assert.ok(Math.abs(fin('2026-10-09') - 20881 - 40.95 - 30000 - 26 + 2667.75 - fin('2026-10-31')) < 0.01, 'mouvements du 10 au 31/10');
-    assert.ok(Math.abs(fin('2026-10-31') - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'relevé = data.js');
+    assert.ok(Math.abs(fin('2026-10-31') - 497773.10 - 209.22) < 0.01, 'relevé du 31/10 = lecture du 01/11');
+    assert.ok(Math.abs(fin('2026-11-30') - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'relevé = data.js');
     const ibkr = D.PORTFOLIO.amine.ibkr;
     assert.equal(D.RELEVES_QUOTIDIENS.ibkr_cash_aed.soldes['2026-10-31'], 30000, 'les 30 000 AED lus chez IBKR, même date que le débit Mashreq');
     // v613 — repartis vers Wio le 12/11 : un retrait, pas un second dépôt.

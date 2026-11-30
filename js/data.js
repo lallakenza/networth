@@ -74,7 +74,7 @@ export const PORTFOLIO = {
     // ⚠️ Soldes datés du 12 avril 2026 — à rafraîchir manuellement
     // ──────────────────────────────────────────────────────
     uae: {
-      mashreq: 497982.32,   // Mashreq NEO PLUS — lecture du 01/11/2026 : Saver ••7138 497 773,10 + Current ••9133 209,22 disponibles (235,22 moins 26 d'achat carte en cours). Depuis le 09/10 : −20 881 Aani (USDT), −40,95 carte, −30 000 vers IBKR le 31/10 (cashAED), +2 667,75 d'intérêts du mois
+      mashreq: 503681.37,   // v616 — lu en ligne le 30/11/2026 : Saver ••7138 497 773,10 (inchangé) + Current ••9133 5 908,27. Courant depuis le 31/10 : +87 200 reçus de Wio, −79 810 payés aux vendeurs P2P Binance (24-30/11), −1 550 de retraits DAB, −100 vers un compte propre (09/11), −66,95 de carte. Avant : Mashreq NEO PLUS — lecture du 01/11/2026 : Saver ••7138 497 773,10 + Current ••9133 209,22 disponibles (235,22 moins 26 d'achat carte en cours). Depuis le 09/10 : −20 881 Aani (USDT), −40,95 carte, −30 000 vers IBKR le 31/10 (cashAED), +2 667,75 d'intérêts du mois
       wioSavings: 315000,   // Wio — épargne d'AMINE — capture de l'app du 07/11/2026 : Family Fixed Saving Space 315 000 (wioSavingsSpaces). Les 121 143 de « Nezha money pas touchi » (rose) = Nezha (nezha.cash.wioAED). 6 %/an, espaces à 1 mois renouvelables. Avant : 453 140 (09/10)
       // Ventilation des espaces d'épargne d'Amine, en AED — capture de l'app du 07/11/2026 (épargne
       // totale affichée 436 143 = 121 143 « Nezha money pas touchi », rose, à Nezha + l'espace ci-dessous).
@@ -114,15 +114,16 @@ export const PORTFOLIO = {
         _lastUpdate: '2026-10-07',
       },
       wioCurrent: 5470.54,  // Wio Personal — total des comptes (« Accounts », 0% rendement) — MAJ 07/11/2026 (capture de l'app). Avant : 54,45 (07/10)
-      wioBusiness: 2975.63,  // Wio Business (Bairok Consulting LLC, 0%) — MAJ 19/09/2026 (capture app 04:56 : 2 975,63 AED après transfert de 75 000 vers l'épargne Wio ; sous-compte USD 0)
+      wioBusiness: 17608.63, // Wio Business (Bairok Consulting LLC, 0%) — v616 : lu sur business.wio.io le 30/11/2026 (« All accounts », AED). Rapproché au fil depuis 2 975,63 (19/09) : −99 ×3 d'abonnement (25/09, 25/10, 25/11), +65 970 (08/10) et +59 460 (19/10) reçus de Bairok (autre compte de la société), −50 000 (09/10) et −50 000 (20/10) vers Amine, −10 500 (05/11) à un prestataire. Les 24 985 € (11-12/11) et 21 505 € (23-24/11) venus d'iBanq sont repartis vers Amine le lendemain : solde EUR nul. Avant : 2 975,63 au 19/09 (capture app)
       revolutEUR: 1324,     // Revolut TOTAL toutes poches en EUR — MAJ 07/11/2026 (déclaré par Amine, après +5 000 reçus de Nezha et −6 000 virés vers IBKR). Avant : 2 311 (19/09)
       banquePopulaire: 218, // Banque Populaire Rives de Paris — compte individuel (EUR) — MAJ 19/09/2026 (déclaré par Amine)
-      binanceUSDT: 3910.33, // Binance — USDT (stablecoin ≈ USD, ~0 %) — MAJ 31/10/2026 (portefeuille Financement 3 910,32 + Earn 0,02). Historique P2P relu le 31/10 : 11 003,37 au 09/10, puis 12 774,91 USDT vendus contre 131 000 MAD (127 500 sur Attijari, 3 500 sur CIH) et 5 713,04 achetés contre 20 881 AED (Aani) les 10 et 11/10. Détail jour par jour : RELEVES_QUOTIDIENS.binance
+      binanceUSDT: 2997.00, // v616 — tableau de bord Binance du 30/11/2026 : 2 997,0029 USDT. Depuis le 31/10 : 28 achats P2P (21 708,02 USDT pour 79 910,91 AED, 24-30/11) et 17 ventes (22 562,92 USDT contre 246 182 MAD) ; 58,43 USDT d'écart = frais P2P probables. Avant : Binance — USDT (stablecoin ≈ USD, ~0 %) — MAJ 31/10/2026 (portefeuille Financement 3 910,32 + Earn 0,02). Historique P2P relu le 31/10 : 11 003,37 au 09/10, puis 12 774,91 USDT vendus contre 131 000 MAD (127 500 sur Attijari, 3 500 sur CIH) et 5 713,04 achetés contre 20 881 AED (Aani) les 10 et 11/10. Détail jour par jour : RELEVES_QUOTIDIENS.binance
       // v484 — comptes SOCIÉTÉS (28/08/2026) :
       // v589 — solde OBSERVÉ (relevé du 31/10). Les crédits constatés après cette date (`payments` des
       // créances avec compteCredite: 'ibanqBairok') s'y ajoutent dans un solde dit RECONSTRUIT.
-      ibanqBairokObserveLe: '2026-10-31',
-      ibanqBairok: 12765.55, // iBanq — Bairok Consulting LLC — MAJ 31/10/2026 (capture du site) : 15,55 € + INVRTL020 encaissée le 22/10 (SEPA CLT-UFA, 12 750 €). Le sous-compte AED (1,58) est négligé. Part Azarkan de la facture : nettée dans le pont 2048 (virements Maroc des 12/10 et 29/10)
+      ibanqBairokObserveLe: '2026-11-30',
+      ibanqBairokAED: 52197.95, // v616 — sous-compte AED d'iBanq 2.0 (30/11/2026)
+      ibanqBairok: 6.65,     // v616 — iBanq 2.0 (portal.ibanq.com) le 30/11/2026 : 6,65 € + 52 197,95 AED (ibanqBairokAED), soldes reportés de l'ancien iBanq le 24/11 (« Balance Transfer »). Reconstitution : 12 765,55 (31/10) + 19 085 (INVSNT009, 03/11) + 14 450 (INVRTL021, CLT-UFA, 05/11) + 13 000 (INVBVL002, Bridgevale, 05/11) − 24 985 (11/11) − 21 505 (23/11) vers Wio Business = 12 810,55 € ; 12 803,90 € convertis en AED avant la migration (≈ 4,077 AED/€, à confirmer sur l'ancien portail). Avant : iBanq — Bairok Consulting LLC — MAJ 31/10/2026 (capture du site) : 15,55 € + INVRTL020 encaissée le 22/10 (SEPA CLT-UFA, 12 750 €). Le sous-compte AED (1,58) est négligé. Part Azarkan de la facture : nettée dans le pont 2048 (virements Maroc des 12/10 et 29/10)
       bridgevaleWise: 1500,  // Wise — Bridgevale Consulting (UK), EUR — MAJ 19/09/2026 (Amine : « 1 500 € ») ; était 300 € au 28/08
       _lastUpdate: '2026-08-28',
     },
@@ -132,7 +133,7 @@ export const PORTFOLIO = {
     // ⚠️ Soldes datés du 12 avril 2026 — à rafraîchir manuellement
     // ──────────────────────────────────────────────────────
     maroc: {
-      attijari: 88135.70,   // Attijariwafa MRA current account (0% rendement) — MAJ 31/10/2026 (relevé Attijarinet temps réel). 5 918,90 au soir du 09/10 (déclaré 5 000), puis : +127 400 de virements reçus le 12/10, −80 000 vers Azarkan le 12/10, +100 000 versés au guichet le 23/10, −50 000 vers Azarkan le 29/10, ≈ −15 200 de dépenses
+      attijari: 50093.50,   // v616 — Attijarinet temps réel du 30/11/2026, rapproché au centime depuis 88 135,70 (31/10) : +215 182 de ventes P2P (25, 26 et 29/11), −200 000 vers Azarkan (03/11, 2×25/11, 29/11 ; pont 2048), −3 200 vers Chibi et −24,20 de commission (13/11). Avant : Attijariwafa MRA current account (0% rendement) — MAJ 31/10/2026 (relevé Attijarinet temps réel). 5 918,90 au soir du 09/10 (déclaré 5 000), puis : +127 400 de virements reçus le 12/10, −80 000 vers Azarkan le 12/10, +100 000 versés au guichet le 23/10, −50 000 vers Azarkan le 29/10, ≈ −15 200 de dépenses
       nabd: 52304,          // Nabd (ex-Société Générale Maroc, 0% rendement) — MAJ 12/07/2026 (relevé app)
       cih: 32775.50,        // CIH Bank — compte chèques (0% rendement) — 29 275,50 au 28/08/2026 (capture app), confirmé inchangé le 19/09 (Amine) ; +2 500 le 10/10 et +1 000 le 11/10 : ventes P2P Binance payées sur CIH (historique des ordres relu le 31/10). Solde de 32 775 MAD confirmé par Amine le 01/11
       _lastUpdate: '2026-07-12',
@@ -1758,17 +1759,18 @@ export const PORTFOLIO = {
   //           'anticipé' (crédit IBKR envoyé) d'après les données, quelle que soit cette valeur.
   // À METTRE À JOUR en même temps que le solde. Les comptes absents sont signalés « non datés ».
   provenanceSoldes: {
-    mashreq:          { le: '2026-11-01', source: 'lecture en ligne (épargne + courant) ; depuis, crédits connus non intégrés faute de relevé : +1 000 (06/11) et +500 (07/11) venus du Wio d\'Amine (e-mails Mashreq)', statut: 'observé' },
+    mashreq:          { le: '2026-11-30', source: 'lecture en ligne (épargne + courant, opérations du courant depuis le 30/10)', statut: 'observé' },
     wio_savings:      { le: '2026-11-07', source: 'capture de l\'app Wio', statut: 'observé' },
     wio_current:      { le: '2026-11-07', source: 'capture de l\'app Wio', statut: 'observé' },
-    wio_business:     { le: '2026-09-19', source: 'capture de l\'app Wio Business', statut: 'observé' },
+    wio_business:     { le: '2026-11-30', source: 'site Wio Business (business.wio.io)', statut: 'observé' },
     wio_credit:       { le: '2026-10-07', source: 'remboursement intégral (e-mail Wio) ; dernier relevé : septembre. Remboursements de 4 182,54 (03/11) et 983,41 (04/11) : la carte a resservi, solde dû actuel non lu', statut: 'observé' },
-    ibanq_bairok:     { le: '2026-10-31', source: 'capture du site iBanq', statut: 'observé' },
+    ibanq_bairok:     { le: '2026-11-30', source: 'site iBanq 2.0 (portal.ibanq.com)', statut: 'observé' },
+    ibanq_bairok_aed: { le: '2026-11-30', source: 'site iBanq 2.0 (portal.ibanq.com)', statut: 'observé' },
     wise_bridgevale:  { le: '2026-09-19', source: 'déclaration d\'Amine', statut: 'observé' },
     revolut_amine:    { le: '2026-11-07', source: 'déclaration d\'Amine', statut: 'observé' },
     banque_populaire: { le: '2026-09-19', source: 'déclaration d\'Amine', statut: 'observé' },
-    binance:          { le: '2026-10-31', source: 'portefeuille Binance', statut: 'observé' },
-    attijari_amine:   { le: '2026-10-31', source: 'relevé Attijarinet', statut: 'observé' },
+    binance:          { le: '2026-11-30', source: 'tableau de bord Binance + historique P2P', statut: 'observé' },
+    attijari_amine:   { le: '2026-11-30', source: 'Attijarinet (opérations en temps réel)', statut: 'observé' },
     nabd:             { le: '2026-07-12', source: 'relevé de l\'app', statut: 'observé' },
     cih:              { le: '2026-11-01', source: 'confirmation d\'Amine (capture du 28/08 + ventes P2P)', statut: 'observé' },
     ibkr_cash_eur:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
@@ -1882,7 +1884,7 @@ export const PRICE_REFS_AS_OF = {
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
 export const DATA_LAST_UPDATE = '11/11/2026';
-export const APP_VERSION = 'v615';
+export const APP_VERSION = 'v616';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322
@@ -3452,9 +3454,9 @@ export const FACTURATION_HISTORIQUE = [
 //   du, au   période couverte par la pièce (au-delà, aucune correction)
 // Une période de SOLDES_RETROACTIFS sur le même compte s'applique APRÈS et l'emporte.
 export const RELEVES_QUOTIDIENS = {
-  mashreq: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-10-31',
-    source: 'Relevés Mashreq courant ••9133 + épargne ••7138 (Excel, téléchargés le 09/10/2026), somme des deux comptes ; après le 09/10 : activité des deux comptes lue en ligne le 01/11/2026 (20 881 Aani le 10/10, −40,95 carte le 21/10, le 31/10 : −30 000 vers IBKR, +2 667,75 d\'intérêts, −26 carte en cours)',
-    soldes: { '2026-07-10': 526021.92, '2026-07-11': 493838.71, '2026-07-21': 493797.76, '2026-07-24': 513797.76, '2026-07-27': 514214.42, '2026-07-31': 501896.09, '2026-08-17': 495896.09, '2026-08-21': 535635.14, '2026-08-24': 505333.14, '2026-08-25': 502706.14, '2026-08-29': 503122.84, '2026-08-31': 505791.43, '2026-09-04': 505735.12, '2026-09-19': 498734.07, '2026-09-21': 498693.12, '2026-09-30': 502289.52, '2026-10-05': 496262.52, '2026-10-09': 546262.52, '2026-10-10': 525381.52, '2026-10-21': 525340.57, '2026-10-31': 497982.32 } },
+  mashreq: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-11-30',
+    source: 'Relevés Mashreq courant ••9133 + épargne ••7138 (Excel, téléchargés le 09/10/2026), somme des deux comptes ; après le 09/10 : activité des deux comptes lue en ligne le 01/11/2026 (20 881 Aani le 10/10, −40,95 carte le 21/10, le 31/10 : −30 000 vers IBKR, +2 667,75 d\'intérêts, −26 carte en cours) ; v616 : courant lu en ligne le 30/11 (fin de journée par date d\'opération), épargne inchangée 497 773,10',
+    soldes: { '2026-07-10': 526021.92, '2026-07-11': 493838.71, '2026-07-21': 493797.76, '2026-07-24': 513797.76, '2026-07-27': 514214.42, '2026-07-31': 501896.09, '2026-08-17': 495896.09, '2026-08-21': 535635.14, '2026-08-24': 505333.14, '2026-08-25': 502706.14, '2026-08-29': 503122.84, '2026-08-31': 505791.43, '2026-09-04': 505735.12, '2026-09-19': 498734.07, '2026-09-21': 498693.12, '2026-09-30': 502289.52, '2026-10-05': 496262.52, '2026-10-09': 546262.52, '2026-10-10': 525381.52, '2026-10-21': 525340.57, '2026-10-31': 497982.32 , '2026-11-03': 497832.32, '2026-11-06': 497932.32, '2026-11-09': 497832.32, '2026-11-21': 497791.37, '2026-11-24': 503433.37, '2026-11-26': 505243.37, '2026-11-30': 503681.37} },
   wio_savings: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-10-09',
     source: 'Relevé annuel Wio (CSV, 07/10/2025 → 07/10/2026) : espaces d\'épargne hors espaces roses de Nezha ; 09/10 = lecture de l\'app (inchangé)',
     soldes: { '2026-07-10': 299000, '2026-07-11': 289000, '2026-07-14': 389000, '2026-07-24': 370000, '2026-08-09': 363000, '2026-08-12': 413000, '2026-08-17': 405000, '2026-08-25': 455000, '2026-08-26': 412000, '2026-09-19': 498000, '2026-10-03': 558140, '2026-10-04': 523140, '2026-10-07': 453140 } },
@@ -3470,6 +3472,13 @@ export const RELEVES_QUOTIDIENS = {
   // vivaient ailleurs (compte personnel non couvert). On ne corrige donc qu'à partir du 26/08.
   // v594 — Crédit Mutuel de Nezha : opérations lues dans l'app le 07/11/2026. En remontant depuis le
   // solde du jour (1 004,19), la chaîne retombe au centime sur les 3 058,85 du 19/09.
+  // v616 — Wio Business (Bairok), historique lu sur business.wio.io le 30/11/2026, rapproché au fil
+  // jusqu'au solde du jour. Les passages en EUR (11-12/11 et 23-24/11) sont nuls en fin de séquence et
+  // ne sont pas portés : ils ne restent qu'une nuit sur le compte. Auparavant, l'historique gardait
+  // 2 975,63 AED du 19/09 au 30/11.
+  wio_business: { devise: 'AED', proprietaire: 'A', du: '2026-09-19', au: '2026-11-30',
+    source: 'Site Wio Business (business.wio.io), liste des opérations lue le 30/11/2026',
+    soldes: { '2026-09-19': 2975.63, '2026-09-25': 2876.63, '2026-10-08': 68846.63, '2026-10-09': 18846.63, '2026-10-19': 78306.63, '2026-10-20': 28306.63, '2026-10-25': 28207.63, '2026-11-05': 17707.63, '2026-11-25': 17608.63 } },
   credit_mutuel: { devise: 'EUR', proprietaire: 'N', du: '2026-09-19', au: '2026-11-07',
     source: 'App Crédit Mutuel (07/11/2026) : frais de tenue 2,25 € (30/09, 31/10), échéance de prêt 987,68 + assurance 33,20 (06/10), échéance 987,62 + 41,66 (06/11)',
     soldes: { '2026-09-19': 3058.85, '2026-09-30': 3056.60, '2026-10-06': 2035.72, '2026-10-31': 2033.47, '2026-11-06': 1004.19 } },
@@ -3480,23 +3489,29 @@ export const RELEVES_QUOTIDIENS = {
   // Binance : historique des 152 ordres P2P (06/05 → 11/10), frais déduits. En remontant depuis le
   // solde du 31/10 (3 910,33 USDT), la chaîne retombe à 0,01 près sur les 11 003,37 du 09/10 et ne
   // passe jamais sous zéro. Aucun ordre ni dépôt après le 11/10.
-  binance: { devise: 'USD', proprietaire: 'A', du: '2026-07-11', au: '2026-10-31',
-    source: 'Historique P2P Binance (ordres terminés, frais déduits), relu le 31/10/2026 ; USDT compté au dollar',
-    soldes: { '2026-07-11': 6444.79, '2026-07-12': 3707.17, '2026-07-20': 309.73, '2026-07-31': 4400.29, '2026-08-16': 5763.05, '2026-08-17': 8490.07, '2026-08-21': 11275.57, '2026-08-22': 1737.65, '2026-08-24': 8481.78, '2026-08-25': 4286.84, '2026-09-19': 2459.5, '2026-10-04': 13600.46, '2026-10-05': 11003.37, '2026-10-10': 5489.07, '2026-10-11': 3910.33 } },
+  binance: { devise: 'USD', proprietaire: 'A', du: '2026-07-11', au: '2026-11-30',
+    source: 'Historique P2P Binance (ordres terminés, frais déduits), relu le 31/10/2026 ; USDT compté au dollar ; v616 : ordres P2P du 24 au 30/11 relus le 30/11 (frais de 58,43 USDT portés au 30/11)',
+    soldes: { '2026-07-11': 6444.79, '2026-07-12': 3707.17, '2026-07-20': 309.73, '2026-07-31': 4400.29, '2026-08-16': 5763.05, '2026-08-17': 8490.07, '2026-08-21': 11275.57, '2026-08-22': 1737.65, '2026-08-24': 8481.78, '2026-08-25': 4286.84, '2026-09-19': 2459.5, '2026-10-04': 13600.46, '2026-10-05': 11003.37, '2026-10-10': 5489.07, '2026-10-11': 3910.33 , '2026-11-24': 9942.46, '2026-11-25': 2182.55, '2026-11-26': 2953.81, '2026-11-29': 55.51, '2026-11-30': 2997.00} },
   // Attijari : 5 918,90 au soir du 09/10 (relevé), ventes P2P payées sur Attijari le jour de la vente
   // (97 500 le 10/10, 30 000 le 11/10 ; la banque les date au 12/10, valeur après le week-end, et en
   // crédite 127 400 : 100 MAD non retrouvés), 80 000 vers Azarkan ordonnés le 10/10, 100 000 du prêt
   // de Mehdi versés au guichet le 23/10, 50 000 vers Azarkan le 29/10. Les ≈ 15 183 MAD de petites
   // dépenses du mois, non datées, tombent au 31/10.
-  attijari_amine: { devise: 'MAD', proprietaire: 'A', du: '2026-10-09', au: '2026-10-31',
-    source: 'Relevé Attijarinet relu le 31/10/2026 + dates des ordres P2P Binance (10 et 11/10)',
-    soldes: { '2026-10-09': 5918.90, '2026-10-10': 23418.90, '2026-10-11': 53318.90, '2026-10-23': 153318.90, '2026-10-29': 103318.90, '2026-10-31': 88135.70 } },
+  attijari_amine: { devise: 'MAD', proprietaire: 'A', du: '2026-10-09', au: '2026-11-30',
+    source: 'Relevé Attijarinet relu le 31/10/2026 + dates des ordres P2P Binance (10 et 11/10) ; v616 : opérations du 03 au 29/11 relues le 30/11',
+    soldes: { '2026-10-09': 5918.90, '2026-10-10': 23418.90, '2026-10-11': 53318.90, '2026-10-23': 153318.90, '2026-10-29': 103318.90, '2026-10-31': 88135.70 , '2026-11-03': 38135.70, '2026-11-13': 34911.50, '2026-11-25': 42911.50, '2026-11-26': 47911.50, '2026-11-29': 50093.50} },
   cih: { devise: 'MAD', proprietaire: 'A', du: '2026-10-10', au: '2026-10-31',
     source: 'Ordres P2P Binance payés sur CIH (2 500 le 10/10, 1 000 le 11/10) ; solde de départ 29 275,50 (capture du 28/08, confirmé le 19/09)',
     soldes: { '2026-10-10': 31775.50, '2026-10-11': 32775.50 } },
-  ibanq_bairok: { devise: 'EUR', proprietaire: 'A', du: '2026-10-22', au: '2026-10-31',
-    source: 'iBanq : INVRTL020 (12 750 €) encaissée le 22/10/2026 sur un solde de 15,55 €',
-    soldes: { '2026-10-22': 12765.55 } },
+  // v616 — novembre reconstitué : crédits des e-mails iBanq (03 et 05/11), sorties lues chez Wio Business
+  // (11 et 23/11), puis soldes reportés sur iBanq 2.0 le 24/11 (6,65 € + 52 197,95 AED). La date de la
+  // conversion EUR → AED n'est pas lue (ancien portail) : elle est portée au 24/11, date du report.
+  ibanq_bairok: { devise: 'EUR', proprietaire: 'A', du: '2026-10-22', au: '2026-11-30',
+    source: 'iBanq : INVRTL020 (12 750 €) encaissée le 22/10/2026 sur un solde de 15,55 € ; v616 : e-mails de crédit iBanq, sorties lues sur Wio Business, iBanq 2.0 le 30/11',
+    soldes: { '2026-10-22': 12765.55, '2026-11-03': 31850.55, '2026-11-05': 59300.55, '2026-11-11': 34315.55, '2026-11-23': 12810.55, '2026-11-24': 6.65 } },
+  ibanq_bairok_aed: { devise: 'AED', proprietaire: 'A', du: '2026-11-24', au: '2026-11-30',
+    source: 'iBanq 2.0 (portal.ibanq.com) : « Balance Transfer » du 24/11/2026, lu le 30/11',
+    soldes: { '2026-11-24': 52197.95 } },
 };
 
 // ════════════════════════════════════════════════════════════

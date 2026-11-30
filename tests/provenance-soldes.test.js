@@ -52,6 +52,13 @@ const t = (nom, fn) => { try { fn(); console.log('  ✓', nom); } catch (e) { ko
     assert.notEqual(c.du, c.au, 'les comptes n\'ont pas tous la même date : une date unique serait fausse');
   });
 
+  t('Wio Business : le relevé quotidien finit sur le solde de data.js (v616)', () => {
+    const r = D.RELEVES_QUOTIDIENS.wio_business;
+    const dates = Object.keys(r.soldes).sort();
+    assert.ok(Math.abs(r.soldes[dates[dates.length - 1]] - D.PORTFOLIO.amine.uae.wioBusiness) < 0.005);
+    assert.equal(D.PORTFOLIO.provenanceSoldes.wio_business.le, r.au);
+  });
+
   console.log(ko ? '\n✗ ' + ko + ' échec(s)' : '\n✓ provenance des soldes');
   process.exit(ko ? 1 : 0);
 })();

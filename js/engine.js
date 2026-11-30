@@ -25,8 +25,8 @@
 //
 // compute(portfolio, fx, stockSource) → STATE object
 
-import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=615';
-import { lireContratEnCache } from './facturation_contract.js?v=615';
+import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=616';
+import { lireContratEnCache } from './facturation_contract.js?v=616';
 
 /**
  * Convert a foreign amount to EUR using FX rates
@@ -1971,6 +1971,8 @@ function computeCashView(portfolio, fx) {
     // v589 — solde reconstruit tant qu'un crédit constaté n'a pas été revu sur un relevé (libellé = id stable)
     (() => { const ib = soldeIbanqBairok(p); return { label: 'iBanq (Bairok)', native: ib.montant, currency: 'EUR', yield: 0, owner: 'Amine', entreprise: 'Bairok',
       ...(ib.reconstruit ? { reconstruit: true, soldeObserve: ib.observe, soldeObserveLe: ib.observeLe, creditsARapprocher: ib.credits } : {}) }; })(),
+    // v616 — iBanq 2.0 keeps an AED sub-account next to the EUR one (balances carried over on 24/11/2026).
+    { label: 'iBanq AED (Bairok)', native: p.amine.uae.ibanqBairokAED || 0, currency: 'AED', yield: 0, owner: 'Amine', entreprise: 'Bairok' },
     { label: 'Wise (Bridgevale)', native: p.amine.uae.bridgevaleWise || 0, currency: 'EUR', yield: 0, owner: 'Amine', entreprise: 'Bridgevale' },  // v484
     { label: 'Revolut EUR', native: p.amine.uae.revolutEUR, currency: 'EUR', yield: CASH_YIELDS.revolutEUR, owner: 'Amine' },
     { label: 'Banque Populaire', native: p.amine.uae.banquePopulaire || 0, currency: 'EUR', yield: CASH_YIELDS.banquePopulaire || 0, owner: 'Amine' },
@@ -5045,7 +5047,8 @@ export function compute(portfolio, fx, stockSource = 'statique') {
   const amineBanquePopulaire = p.amine.uae.banquePopulaire || 0;                       // EUR
   const amineBinanceUSDT = toEUR(p.amine.uae.binanceUSDT || 0, 'USD', fx);             // USDT ≈ USD
   // v484 — comptes sociétés (EUR) : iBanq (Bairok Consulting LLC) + Wise (Bridgevale Consulting UK)
-  const amineIbanqBairok = soldeIbanqBairok(p).montant;   // v589 — relevé observé + crédits constatés depuis
+  const amineIbanqBairok = soldeIbanqBairok(p).montant   // v589 — relevé observé + crédits constatés depuis
+    + toEUR(p.amine.uae.ibanqBairokAED || 0, 'AED', fx);   // v616 — sous-compte AED d'iBanq 2.0
   const amineBridgevale = p.amine.uae.bridgevaleWise || 0;
   // Weighted average yield for Cash UAE bucket (AED accounts only)
   const amineUaeYield = amineUae > 0
@@ -6360,7 +6363,7 @@ export const CASH_ACCOUNT_IDS = {
   'Mashreq NEO+': 'mashreq', 'Wio Savings': 'wio_savings', 'Wio Current': 'wio_current',
   'Wio Business (Bairok)': 'wio_business', 'Wio Credit (carte)': 'wio_credit', 'Revolut EUR': 'revolut_amine',
   'Banque Populaire': 'banque_populaire', 'Binance USDT': 'binance',
-  'iBanq (Bairok)': 'ibanq_bairok', 'Wise (Bridgevale)': 'wise_bridgevale',
+  'iBanq (Bairok)': 'ibanq_bairok', 'iBanq AED (Bairok)': 'ibanq_bairok_aed', 'Wise (Bridgevale)': 'wise_bridgevale',
   'Attijariwafa': 'attijari_amine', 'Nabd (ex-SOGE)': 'nabd', 'CIH Bank': 'cih',
   'IBKR Cash EUR': 'ibkr_cash_eur', 'IBKR Cash USD': 'ibkr_cash_usd', 'IBKR Cash JPY': 'ibkr_cash_jpy',
   'IBKR Cash AED': 'ibkr_cash_aed',
