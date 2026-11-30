@@ -25,8 +25,8 @@
 //
 // compute(portfolio, fx, stockSource) → STATE object
 
-import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=619';
-import { lireContratEnCache } from './facturation_contract.js?v=619';
+import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=620';
+import { lireContratEnCache } from './facturation_contract.js?v=620';
 
 /**
  * Convert a foreign amount to EUR using FX rates
@@ -6091,7 +6091,15 @@ function restaterFacturation(d, capturedAt, histo, fxStatic) {
   // v569 — une ligne qui a lu le contrat publié porte déjà la vraie position (le contrat a été
   // republié le 10/10/2026 avec −167 295 MAD : la table ne doit jamais l'écraser). v578 — sauf une
   // position `surContrat` : le contrat en ligne à ce moment-là était en retard sur les faits.
-  if (/^contrat 2048/.test((d.meta && d.meta.facturationSource) || '') && !pos.surContrat) return null;
+  const source = (d.meta && d.meta.facturationSource) || '';
+  if (/^contrat 2048/.test(source)) {
+    if (!pos.surContrat) return null;
+    // v620 — a `surContrat` line corrects a contract that lagged behind the facts. Once the row read a
+    // contract dated AFTER that line, the contract already carries it: the line must not override it
+    // (the 29/10 line was overriding the 25/11 and 30/11 contracts, and every later snapshot).
+    const m = /(\d{4}-\d{2}-\d{2})\)?\s*$/.exec(source);
+    if (m && m[1] > pos.depuis.slice(0, 10)) return null;
+  }
   const taux = (d.meta && d.meta.fx && d.meta.fx.MAD) || (fxStatic && fxStatic.MAD);
   if (!taux) return null;
   const deltaEUR = Math.round(pos.mad / taux - d.autres.facturation);

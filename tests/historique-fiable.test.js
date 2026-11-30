@@ -241,6 +241,30 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     assert.equal(fin.corrections, null, 'le contrat republié porte déjà la bonne position');
   });
 
+  t('facturation (v620) : une position « surContrat » n’écrase jamais un contrat plus récent qu’elle', () => {
+    const lire = (date, capture, mad, contrat) => {
+      const r = snapAutres(date, capture);
+      r.data.autres.facturation = Math.round(mad / 10.7);
+      r.data.meta.facturationSource = 'contrat 2048 1.0.0 (http, ' + contrat + ')';
+      E.appliquerSoldesRetroactifs([r], {}, D.FX_STATIC, { immo: {}, tva: null, villejuif: null, factures: [] });
+      return r.data.autres.facturation;
+    };
+    // Contrat au 25/11 lu le 27/11 : la ligne du 25/11 confirme la même position, rien ne bouge.
+    assert.equal(lire('2026-11-27', '2026-11-27T03:34:00Z', -280847, '2026-11-25'), Math.round(-280847 / 10.7));
+    // Contrat du 25/11 encore en ligne le 30/11 au matin : les dispatchs Bob du 29/11 sont appliqués.
+    assert.equal(lire('2026-11-30', '2026-11-30T02:35:00Z', -280847, '2026-11-25'), Math.round(-130847 / 10.7));
+    // Contrat publié APRÈS la dernière ligne de la table : il fait foi.
+    assert.equal(lire('2026-12-03', '2026-12-03T03:00:00Z', -50000, '2026-12-02'), Math.round(-50000 / 10.7));
+    // Encaissements du 05/11 : parts d'Augustin et de Bob dues dès le 05/11 au soir.
+    assert.equal(lire('2026-11-06', '2026-11-06T03:00:00Z', -168110, '2026-10-29'), Math.round(-380847 / 10.7));
+  });
+
+  t('facturation (v620) : la table finit sur le contrat 2048 en ligne', () => {
+    const H = D.FACTURATION_HISTORIQUE;
+    assert.equal(H[H.length - 1].mad, -80847);
+    for (let i = 1; i < H.length; i++) assert.ok(H[i - 1].depuis < H[i].depuis, 'ordre chronologique ' + H[i].depuis);
+  });
+
   t('chaque relevé finit sur le solde de data.js', () => {
     const R = D.RELEVES_QUOTIDIENS, u = D.PORTFOLIO.amine.uae, m = D.PORTFOLIO.amine.maroc;
     const fin = (c) => { const s = R[c].soldes; return s[Object.keys(s).sort().pop()]; };

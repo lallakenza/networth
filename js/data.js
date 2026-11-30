@@ -137,7 +137,7 @@ export const PORTFOLIO = {
     // ⚠️ Soldes datés du 12 avril 2026 — à rafraîchir manuellement
     // ──────────────────────────────────────────────────────
     maroc: {
-      attijari: 93.50,      // v618 — Attijarinet du 30/11/2026 au soir : −50 000 vers Azarkan le 30/11 (pont 2048 ; 350 000 MAD versés en novembre : 300 000 depuis Attijari — 03/11, 2×25/11, 29/11 ×3, 30/11 — et 50 000 depuis CIH le 29/11). v616 — 50 093,50 dans la journée, rapproché au centime depuis 88 135,70 (31/10) : +215 182 de ventes P2P (25, 26 et 29/11), −250 000 vers Azarkan dans la journée (03/11, 2×25/11, 3 virements le 29/11 ; pont 2048), −3 200 vers Chibi et −24,20 de commission (13/11). Avant : Attijariwafa MRA current account (0% rendement) — MAJ 31/10/2026 (relevé Attijarinet temps réel). 5 918,90 au soir du 09/10 (déclaré 5 000), puis : +127 400 de virements reçus le 12/10, −80 000 vers Azarkan le 12/10, +100 000 versés au guichet le 23/10, −50 000 vers Azarkan le 29/10, ≈ −15 200 de dépenses
+      attijari: 93.50,      // v618 — Attijarinet du 30/11/2026 au soir : −50 000 vers Azarkan le 30/11 (pont 2048 ; 350 000 MAD versés en novembre : 300 000 depuis Attijari — 03/11, 2×25/11, 29/11 ×3, 30/11 — et 50 000 depuis CIH le 29/11 ; v620 : 150 000 à Augustin — 03/11 et 2×25/11 — et 200 000 en dispatchs Bob, motif « Remboursement hamza » — 29/11 ×3, CIH 29/11 confirmé par Amine, 30/11). v616 — 50 093,50 dans la journée, rapproché au centime depuis 88 135,70 (31/10) : +215 182 de ventes P2P (25, 26 et 29/11), −250 000 vers Azarkan dans la journée (03/11, 2×25/11, 3 virements le 29/11 ; pont 2048), −3 200 vers Chibi et −24,20 de commission (13/11). Avant : Attijariwafa MRA current account (0% rendement) — MAJ 31/10/2026 (relevé Attijarinet temps réel). 5 918,90 au soir du 09/10 (déclaré 5 000), puis : +127 400 de virements reçus le 12/10, −80 000 vers Azarkan le 12/10, +100 000 versés au guichet le 23/10, −50 000 vers Azarkan le 29/10, ≈ −15 200 de dépenses
       nabd: 52304,          // Nabd (ex-Société Générale Maroc, 0% rendement) — MAJ 12/07/2026 (relevé app)
       cih: 4525.50,         // v616 — capture de l'app CIH du 30/11/2026 (envoyée par Amine). Virements émis en novembre : 250 vers un compte propre (01/11), 50 000 vers Azarkan (29/11, pont 2048). Ventes P2P payées hors Attijari les 26 et 29/11 : 31 000, dont 9 000 sur BMCE (déclaration d'Amine du 30/11) et donc 22 000 ici : 32 525,50 + 22 000 − 50 000 = 4 525,50, au centime. Avant : CIH Bank — compte chèques (0% rendement) — 29 275,50 au 28/08/2026 (capture app), confirmé inchangé le 19/09 (Amine) ; +2 500 le 10/10 et +1 000 le 11/10 : ventes P2P Binance payées sur CIH (historique des ordres relu le 31/10). Solde de 32 775 MAD confirmé par Amine le 01/11
       bmce: 9000,           // v617 — BMCE (Bank of Africa), compte d'Amine, 0 % : 9 000 MAD déclarés par Amine le 30/11/2026 = une vente P2P Binance du 29/11 (9 000 MAD). Solde antérieur non connu (compte non suivi jusqu'ici).
@@ -1890,7 +1890,7 @@ export const PRICE_REFS_AS_OF = {
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
 export const DATA_LAST_UPDATE = '11/11/2026';
-export const APP_VERSION = 'v619';
+export const APP_VERSION = 'v620';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322
@@ -3447,6 +3447,14 @@ export const FACTURATION_HISTORIQUE = [
   { depuis: '2026-10-10T14:00:00Z', mad: -87295, surContrat: true, source: 'contrat 2048 au 10/10 (−167 295) + 80 000 MAD virés à Augustin le 10/10 (valeur 12/10), imputés le 31/10' },
   { depuis: '2026-10-22T14:00:00Z', mad: -218110, surContrat: true, source: 'INVRTL020 encaissée le 22/10 : part d\'Augustin 130 815 MAD (12 750 € × 10,26)' },
   { depuis: '2026-10-29T14:00:00Z', mad: -168110, surContrat: true, source: '50 000 MAD virés à Augustin le 29/10 ; contrat 2048 republié le 31/10 (données au 29/10)' },
+  // v620 — November rebuilt from the 2048 contract history (git: 29/10 −168 110, 25/11 −280 847,
+  // 30/11 −80 847) and the bank dates of the relevés (Attijari, CIH, iBanq). A `surContrat` line
+  // no longer overrides a contract dated after it (restaterFacturation).
+  { depuis: '2026-11-03T14:00:00Z', mad: -118110, surContrat: true, source: '50 000 MAD virés à Augustin le 03/11 (Attijari, motif « Remboursement »)' },
+  { depuis: '2026-11-05T14:00:00Z', mad: -380847, surContrat: true, source: 'INVRTL021 (14 450 €) et INVBVL002 (13 000 €) encaissées sur iBanq le 05/11 : part d\'Augustin 148 257 MAD (14 450 € × 10,26), part de Bob 114 480 MAD' },
+  { depuis: '2026-11-25T14:00:00Z', mad: -280847, surContrat: true, source: '100 000 MAD virés à Augustin, débités d\'Attijari le 25/11 ; contrat 2048 au 25/11 (−280 847)' },
+  { depuis: '2026-11-29T14:00:00Z', mad: -130847, surContrat: true, source: 'dispatchs Bob du 29/11 : 100 000 MAD depuis Attijari, 50 000 depuis CIH (motif confirmé par Amine)' },
+  { depuis: '2026-11-30T14:00:00Z', mad: -80847, surContrat: true, source: 'dispatch Bob du 30/11 (50 000 MAD, Attijari) ; contrat 2048 au 30/11 (v7.41, −80 847)' },
 ];
 
 // ════════════════════════════════════════════════════════════
@@ -3511,8 +3519,8 @@ export const RELEVES_QUOTIDIENS = {
     source: 'Vente P2P Binance du 29/11/2026 (9 000 MAD) + déclaration d\'Amine du 30/11',
     soldes: { '2026-11-29': 9000 } },
   cih: { devise: 'MAD', proprietaire: 'A', du: '2026-10-10', au: '2026-11-30',
-    source: 'Ordres P2P Binance payés sur CIH (2 500 le 10/10, 1 000 le 11/10) ; solde de départ 29 275,50 (capture du 28/08, confirmé le 19/09)',
-    soldes: { '2026-10-10': 31775.50, '2026-10-11': 32775.50 , '2026-11-01': 32525.50, '2026-11-30': 4525.50} },
+    source: 'Ordres P2P Binance payés sur CIH (2 500 le 10/10, 1 000 le 11/10) ; solde de départ 29 275,50 (capture du 28/08, confirmé le 19/09) ; v620 : 4 525,50 après le virement de 50 000 MAD du 29/11 (capture de l\'app CIH du 30/11)',
+    soldes: { '2026-10-10': 31775.50, '2026-10-11': 32775.50 , '2026-11-01': 32525.50, '2026-11-29': 4525.50} },
   // v616 — novembre reconstitué : crédits des e-mails iBanq (03 et 05/11), sorties lues chez Wio Business
   // (11 et 23/11), puis soldes reportés sur iBanq 2.0 le 24/11 (6,65 € + 52 197,95 AED). La date de la
   // conversion EUR → AED n'est pas lue (ancien portail) : elle est portée au 24/11, date du report.
