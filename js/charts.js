@@ -5,12 +5,12 @@
 // architecture, and palette documentation.
 // Each function receives STATE, never reads DOM for data.
 
-import { fmt, fmtAxis } from './render.js?v=617';
-import { getGrandTotal, computeExitCostsAtYear, projectNW, buildDailySnapshot, expliquerVariation, projectionSortieRueil, regrouperTreemapActions, CLASSES_ACTIF } from './engine.js?v=617';
-import { IMMO_CONSTANTS, EQUITY_HISTORY, PORTFOLIO, FX_STATIC, DESIGN_TOKENS } from './data.js?v=617';
-import { PRICE_SNAPSHOT } from './price_snapshot.js?v=617';
-import { loadSnapshots } from './api.js?v=617'; // v387 — historique NW (snapshots quotidiens, base Neon depuis v582)
-import { CASH_ACCOUNT_IDS } from './engine.js?v=617'; // v388 — labels FR de l'explorateur de séries
+import { fmt, fmtAxis } from './render.js?v=618';
+import { getGrandTotal, computeExitCostsAtYear, projectNW, buildDailySnapshot, expliquerVariation, projectionSortieRueil, regrouperTreemapActions, CLASSES_ACTIF } from './engine.js?v=618';
+import { IMMO_CONSTANTS, EQUITY_HISTORY, PORTFOLIO, FX_STATIC, DESIGN_TOKENS } from './data.js?v=618';
+import { PRICE_SNAPSHOT } from './price_snapshot.js?v=618';
+import { loadSnapshots } from './api.js?v=618'; // v387 — historique NW (snapshots quotidiens, base Neon depuis v582)
+import { CASH_ACCOUNT_IDS } from './engine.js?v=618'; // v388 — labels FR de l'explorateur de séries
 
 let charts = {};
 let coupleSelectedCat = null;
