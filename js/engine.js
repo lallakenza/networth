@@ -25,8 +25,8 @@
 //
 // compute(portfolio, fx, stockSource) → STATE object
 
-import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=613';
-import { lireContratEnCache } from './facturation_contract.js?v=613';
+import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=614';
+import { lireContratEnCache } from './facturation_contract.js?v=614';
 
 /**
  * Convert a foreign amount to EUR using FX rates
@@ -36,10 +36,31 @@ function toEUR(amount, currency, fx) {
   return amount / (fx[currency] || 1);
 }
 
+// v614 — asset classes of the Actions section, in display order. One classifier (`classeActif`)
+// feeds the treemap grouping and the asset-class donut, so both always agree.
+export const CLASSES_ACTIF = [
+  { key: 'or', label: 'Or', color: '#b45309' },
+  { key: 'actions', label: 'Actions individuelles', color: '#1e40af' },
+  { key: 'etf', label: 'ETF', color: '#0e7490' },
+  { key: 'crypto', label: 'Crypto', color: '#7c3aed' },
+];
+// Physical-gold ETCs and gold ETFs (base ticker, exchange suffix stripped).
+const TICKERS_OR = ['GLD', 'SGOL', 'IAU', 'GOLD', 'PHAU', 'SGLD', 'IGLN', '4GLD', 'EGLN', 'GLDM', 'SGBS', 'XAD5'];
+
+/** Asset class of a position: 'or' | 'crypto' | 'etf' | 'actions' (default: individual stock). */
+export function classeActif(pos) {
+  const p = pos || {};
+  const base = String(p.ticker || '').split('.')[0].toUpperCase();
+  if (p.sector === 'gold' || p.assetClass === 'or' || TICKERS_OR.includes(base)) return 'or';
+  if (p.sector === 'crypto' || p.geo === 'crypto') return 'crypto';
+  if (p.sector === 'etf') return 'etf';
+  return 'actions';
+}
+
 /** Regroupement d'affichage uniquement : chaque position conserve une seule valeur. */
 export function regrouperTreemapActions(categories, mode = 'geo') {
   const choix = ['geo', 'type', 'combined'].includes(mode) ? mode : 'geo';
-  const types = { actions: { label: 'Actions', color: '#1e40af' },
+  const types = { actions: { label: 'Actions', color: '#1e40af' }, or: { label: 'Or', color: '#b45309' },
     etf: { label: 'ETF', color: '#0e7490' }, crypto: { label: 'Crypto', color: '#7c3aed' } };
   const groupes = new Map();
   for (const cat of (categories || [])) for (const sub of cat.sub) {
@@ -536,6 +557,20 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
   // camemberts affichés côte à côte ne totalisaient pas la même chose. SGTM = Société Générale des
   // Travaux du Maroc : BTP, comme Eiffage.
   sectorAllocation.industrials = (sectorAllocation.industrials || 0) + amineSgtm + nezhaSgtm;
+
+  // v614 — asset-class split (gold / individual stocks / ETF / crypto), same scope as the two
+  // donuts above: IBKR lines of both accounts + ESPP (Accenture) + SGTM, all individual stocks.
+  function _allocClasses(lignes, titresIndividuels) {
+    const out = Object.fromEntries(CLASSES_ACTIF.map((c) => [c.key, 0]));
+    lignes.forEach((p) => { out[classeActif(p)] += p.valEUR; });
+    out.actions += titresIndividuels;
+    return out;
+  }
+  const assetClassAllocation = _allocClasses(ibkrPositions.concat(_nzPos), amineEspp + nezhaEspp + amineSgtm + nezhaSgtm);
+  const assetClassAllocationOwner = {
+    amine: _allocClasses(ibkrPositions, amineEspp + amineSgtm),
+    nezha: _allocClasses(_nzPos, nezhaEspp + nezhaSgtm),
+  };
 
   // v378 — allocations géo/secteur PAR PROPRIÉTAIRE (le toggle owner filtre toute la vue Actions,
   // pas seulement le graphe/tableau). 'both' garde les objets ci-dessus INCHANGÉS (zéro régression) ;
@@ -1450,7 +1485,7 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
       recs.push({ priority: 2, icon: '✂️', title: 'Positions à -10%+ (' + enPerte.length + ')',
         detail: '€' + Math.round(enPerte.reduce((s2, p) => s2 + Math.abs(p.unrealizedPL), 0)).toLocaleString('fr-FR') + ' de perte latente. Vérifier si la thèse tient toujours pour chacune.' });
     }
-    if (!pos.some((p) => ['GLD', 'SGOL', 'IAU', 'GOLD', 'PHAU', 'SGLD', 'IGLN', '4GLD'].includes(String(p.ticker).split('.')[0]))) {
+    if (!pos.some((p) => classeActif(p) === 'or')) {
       recs.push({ priority: 3, icon: '🥇', title: 'Zéro exposition Or',
         detail: 'Aucune ligne or dans ce portefeuille.' });
     }
@@ -1720,6 +1755,8 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
     sectorAllocation,
     geoAllocationOwner,    // v378 — { amine:{...}, nezha:{...} } pour le toggle owner (donut géo)
     sectorAllocationOwner, // v378 — idem (donut secteur)
+    assetClassAllocation,      // v614 — { or, actions, etf, crypto } en EUR (donut classe d'actifs)
+    assetClassAllocationOwner, // v614 — idem par propriétaire
     insights,
     insightsOwner,         // v380 — { amine:[...], nezha:[...] } insights dédiés par propriétaire
     // ═══════════════════════════════════════════════════════════════════
@@ -5740,7 +5777,7 @@ export function compute(portfolio, fx, stockSource = 'statique') {
         const short = pos.label.replace(/\s*\(.*\)/, '');
         const pal = geoColorSubs[geo] || ['#94a3b8'];
         geoGroups[geo].push({ label: short, val: valEUR, color: pal[geoGroups[geo].length % pal.length], owner: 'IBKR', ticker: pos.ticker,
-          assetType: pos.sector === 'crypto' || geo === 'crypto' ? 'crypto' : pos.sector === 'etf' ? 'etf' : 'actions' });
+          assetType: classeActif({ ...pos, geo }) });
       });
     }
     if (inclNezha) {   // v545 — compte IBKR propre de Nezha
@@ -5749,7 +5786,7 @@ export function compute(portfolio, fx, stockSource = 'statique') {
         if (!geoGroups[geo]) geoGroups[geo] = [];
         const pal = geoColorSubs[geo] || ['#94a3b8'];
         geoGroups[geo].push({ label: pos.label.replace(/\s*\(.*\)/, ''), val: pos.valEUR, color: pal[geoGroups[geo].length % pal.length], owner: 'IBKR Nezha', ticker: pos.ticker,
-          assetType: pos.sector === 'crypto' || geo === 'crypto' ? 'crypto' : pos.sector === 'etf' ? 'etf' : 'actions' });
+          assetType: classeActif({ ...pos, geo }) });
       });
     }
     const espp = (inclAmine ? amineEspp : 0) + (inclNezha ? nezhaEspp : 0);

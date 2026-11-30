@@ -5,12 +5,12 @@
 // architecture, and palette documentation.
 // Each function receives STATE, never reads DOM for data.
 
-import { fmt, fmtAxis } from './render.js?v=613';
-import { getGrandTotal, computeExitCostsAtYear, projectNW, buildDailySnapshot, expliquerVariation, projectionSortieRueil, regrouperTreemapActions } from './engine.js?v=613';
-import { IMMO_CONSTANTS, EQUITY_HISTORY, PORTFOLIO, FX_STATIC, DESIGN_TOKENS } from './data.js?v=613';
-import { PRICE_SNAPSHOT } from './price_snapshot.js?v=613';
-import { loadSnapshots } from './api.js?v=613'; // v387 — historique NW (snapshots quotidiens, base Neon depuis v582)
-import { CASH_ACCOUNT_IDS } from './engine.js?v=613'; // v388 — labels FR de l'explorateur de séries
+import { fmt, fmtAxis } from './render.js?v=614';
+import { getGrandTotal, computeExitCostsAtYear, projectNW, buildDailySnapshot, expliquerVariation, projectionSortieRueil, regrouperTreemapActions, CLASSES_ACTIF } from './engine.js?v=614';
+import { IMMO_CONSTANTS, EQUITY_HISTORY, PORTFOLIO, FX_STATIC, DESIGN_TOKENS } from './data.js?v=614';
+import { PRICE_SNAPSHOT } from './price_snapshot.js?v=614';
+import { loadSnapshots } from './api.js?v=614'; // v387 — historique NW (snapshots quotidiens, base Neon depuis v582)
+import { CASH_ACCOUNT_IDS } from './engine.js?v=614'; // v388 — labels FR de l'explorateur de séries
 
 let charts = {};
 let coupleSelectedCat = null;
@@ -93,6 +93,7 @@ export function rebuildAllCharts(state, view) {
   if (view === 'actions') {
     buildActionsGeoDonut(state);
     buildActionsSectorDonut(state);
+    buildActionsClassDonut(state);
     buildActionsTreemap(state);
   }
   if (view === 'cash') {
@@ -677,6 +678,37 @@ function buildActionsSectorDonut(state) {
       plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 6 } },
         tooltip: { callbacks: { label: c => c.label + ': ' + fmt(c.parsed) + ' (' + (c.parsed/total*100).toFixed(1) + '%)' } } } }
   });
+}
+
+// ============ ACTIONS ASSET-CLASS DONUT (v614) ============
+// Gold / individual stocks / ETF / crypto. Every class stays in the legend, even at 0 %,
+// so an absent class (no gold today) reads as a fact rather than as a missing slice.
+function buildActionsClassDonut(state) {
+  const el = document.getElementById('actionsClassChart');
+  if (!el) return;
+  const _o = (typeof window !== 'undefined' && window._activeOwner) || 'both';
+  const av = state.actionsView || {};
+  const alloc = (_o !== 'both' && av.assetClassAllocationOwner && av.assetClassAllocationOwner[_o]) || av.assetClassAllocation;
+  if (!alloc) return;
+  const total = CLASSES_ACTIF.reduce((s, c) => s + (alloc[c.key] || 0), 0);
+  const pct = (v) => total > 0 ? v / total * 100 : 0;
+  const fmtPct = (v) => pct(v).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
+
+  charts.actionsClass = new Chart(el, {
+    type: 'doughnut',
+    data: {
+      labels: CLASSES_ACTIF.map((c) => c.label + ' — ' + fmtPct(alloc[c.key] || 0)),
+      datasets: [{ data: CLASSES_ACTIF.map((c) => Math.max(0, alloc[c.key] || 0)), backgroundColor: CLASSES_ACTIF.map((c) => c.color), borderWidth: 1 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 6 } },
+        tooltip: { callbacks: { label: (c) => CLASSES_ACTIF[c.dataIndex].label + ' : ' + fmt(c.parsed) + ' (' + fmtPct(c.parsed) + ')' } } } }
+  });
+  const legende = document.getElementById('actionsClassSummary');
+  if (legende) {
+    legende.textContent = CLASSES_ACTIF.map((c) => c.label + ' ' + fmtPct(alloc[c.key] || 0)).join(' · ')
+      + ' — actions individuelles : lignes IBKR hors ETF et crypto, plus Accenture (ESPP) et SGTM.';
+  }
 }
 
 // ============ CASH YIELD — RENDEMENT & MANQUE A GAGNER (v366) ============
