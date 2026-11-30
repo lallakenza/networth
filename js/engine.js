@@ -25,8 +25,8 @@
 //
 // compute(portfolio, fx, stockSource) → STATE object
 
-import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=620';
-import { lireContratEnCache } from './facturation_contract.js?v=620';
+import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=621';
+import { lireContratEnCache } from './facturation_contract.js?v=621';
 
 /**
  * Convert a foreign amount to EUR using FX rates
@@ -5953,7 +5953,10 @@ export function appliquerSoldesRetroactifs(rows, soldes, fxStatic, opts = {}) {
     if (reel) {
       for (const [compte, rel] of Object.entries(releves)) {
         const natif = soldeReleveA(rel, capturedAt);
-        if (natif != null) duReleve.push({ compte, natif, devise: rel.devise, proprietaire: rel.proprietaire, statut: 'établi', releve: true });
+        // v620 — `estimeDepuis`: from that reference day on, the series is an estimate (e.g. card spending
+        // spread over the days until the next statement), flagged as such on the correction.
+        const estime = rel.estimeDepuis && jourDeReference(capturedAt) >= rel.estimeDepuis;
+        if (natif != null) duReleve.push({ compte, natif, devise: rel.devise, proprietaire: rel.proprietaire, statut: estime ? 'estimé' : 'établi', releve: true });
       }
     }
     const actives = reel ? duReleve.concat(periodes.filter(dansLaFenetre)) : [];
@@ -5974,6 +5977,7 @@ export function appliquerSoldesRetroactifs(rows, soldes, fxStatic, opts = {}) {
     const notes = [];
     for (const c of actives) {
       if (c.titre) { const n = corrigerTitre(d, c); if (n) notes.push(n); continue; }
+      if (c.ajoutTitre) { const n = ajouterTitre(d, c, capturedAt); if (n) notes.push(n); continue; }
       const avant = d.cash.accounts[c.compte];
       const natifEnregistre = avant && typeof avant.native === 'number' ? avant.native : 0;
       const deltaNatif = c.natif - natifEnregistre;
@@ -6285,6 +6289,35 @@ function numVersion(v) { const m = /^v(\d+)/.exec(v || ''); return m ? Number(m[
 // v561 — correction d'une POSITION (période avec `titre` et `facteurValeur`) : la valeur
 // enregistrée de la ligne est multipliée par le facteur, et l'écart reporté sur les actions et le
 // patrimoine du titulaire et du couple. Une ligne absente du snapshot n'est pas inventée.
+// v620 — a position bought between two data.js updates is missing from the snapshots written in
+// between (the cash side is restated by the IBKR relevés). It is added at the close of the snapshot's
+// reference day (Dubai 18:00 rule), converted at the snapshot's own FX, only when the row lacks it.
+function ajouterTitre(d, c, capturedAt) {
+  if (!d.stocks || !c.cours || !(c.parts > 0)) return null;
+  if (!d.stocks.positions) d.stocks.positions = {};
+  if (d.stocks.positions[c.ajoutTitre]) return null;
+  const ref = jourDeReference(capturedAt);
+  if (!ref || ref < c.achatLe) return null;
+  let cours = null;
+  for (const j of Object.keys(c.cours).sort()) { if (j <= ref) cours = c.cours[j]; else break; }
+  if (cours == null) return null;
+  const taux = c.devise === 'EUR' ? 1 : (d.meta && d.meta.fx && d.meta.fx[c.devise]);
+  if (!taux) return null;
+  const eur = Math.round(c.parts * cours / taux);
+  const pl = eur - Math.round(c.coutEUR || 0);
+  const qui = c.proprietaire === 'N' ? 'nezha' : 'amine';
+  const ajoute = (o, k, v) => { if (o && typeof o[k] === 'number') o[k] = Math.round(o[k] + v); };
+  d.stocks.positions[c.ajoutTitre] = { eur, pl, corrige: true };
+  ajoute(d.stocks, 'total', eur); ajoute(d.stocks, 'unrealizedPL', pl);
+  ajoute(d.stocks, qui === 'nezha' ? 'ibkrNezhaNAV' : 'ibkrNAV', eur);
+  ajoute(d.total, 'couple', eur); ajoute(d.total, qui, eur);
+  for (const v of ['couple', qui]) {
+    if (d.views && d.views[v]) { ajoute(d.views[v], 'stocks', eur); ajoute(d.views[v], 'nwRef', eur); }
+  }
+  ajoute(d.kpis, 'liquid', eur);
+  return { compte: c.libelle || c.ajoutTitre, deltaEUR: eur, statut: c.statut || 'établi' };
+}
+
 function corrigerTitre(d, c) {
   const pos = d.stocks && d.stocks.positions && d.stocks.positions[c.titre];
   if (!pos || typeof pos.eur !== 'number' || !(c.facteurValeur > 0)) return null;

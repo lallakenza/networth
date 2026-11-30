@@ -259,6 +259,68 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     assert.equal(lire('2026-11-06', '2026-11-06T03:00:00Z', -168110, '2026-10-29'), Math.round(-380847 / 10.7));
   });
 
+  t('IBKR (v620) : dépôts et titres achetés entre deux mises à jour reportés sur les snapshots du 12 au 24/11', () => {
+    const ligne = (capturedAt, positions) => ({
+      date: capturedAt.slice(0, 10), capturedAt,
+      data: {
+        total: { couple: 700000, amine: 560000, nezha: 140000 },
+        views: { couple: { stocks: 300000, cash: 200000, nwRef: 700000 }, amine: { stocks: 290000, cash: 180000, nwRef: 560000 } },
+        stocks: { total: 300000, ibkrNAV: 230000, unrealizedPL: 50000, positions },
+        cash: { total: 200000, amine: 180000, accounts: {
+          ibkr_cash_eur: { native: 2141.89, eur: 2142, ccy: 'EUR', owner: 'A' },
+          ibkr_cash_usd: { native: -8511.67, eur: -7809, ccy: 'USD', owner: 'A' } } },
+        meta: { fx: { USD: 1.09 } },
+      },
+    });
+    const releves = { ibkr_cash_eur: D.RELEVES_QUOTIDIENS.ibkr_cash_eur, ibkr_cash_usd: D.RELEVES_QUOTIDIENS.ibkr_cash_usd };
+    const opts = { releves, immo: {}, tva: null, villejuif: null, facturation: [], factures: [], accruals: [] };
+    const soldes = { titres: D.SOLDES_RETROACTIFS.titresIbkrNovembre };
+    // 21/11 au matin (référence 20/11) : cash EUR −10 019,63, USD 0, NVDA et ANAU au cours du 20/11.
+    const r = ligne('2026-11-21T02:04:00Z', { 'AIR.PA': { eur: 13000, pl: 500 } });
+    E.appliquerSoldesRetroactifs([r], soldes, D.FX_STATIC, opts);
+    assert.equal(r.data.cash.accounts.ibkr_cash_eur.native, -10019.63);
+    assert.equal(r.data.cash.accounts.ibkr_cash_usd.native, 0);
+    assert.equal(r.data.stocks.positions.NVDA.eur, Math.round(120 * 125.53 / 1.09));
+    assert.equal(r.data.stocks.positions['ANAU.PA'].eur, Math.round(500 * 20.37));
+    const ajout = Math.round(120 * 125.53 / 1.09) + Math.round(500 * 20.37);
+    const cash = Math.round(-10019.63 - 2141.89) + Math.round(8511.67 / 1.09);
+    assert.ok(Math.abs(r.data.total.couple - (700000 + ajout + cash)) <= 2, 'le patrimoine reçoit titres et cash ' + r.data.total.couple);
+    assert.equal(r.data.views.couple.stocks, 300000 + ajout);
+    // 18/11 au matin (référence 17/11) : rien n'est encore acheté.
+    const avant = ligne('2026-11-18T02:49:00Z', {});
+    E.appliquerSoldesRetroactifs([avant], soldes, D.FX_STATIC, opts);
+    assert.ok(!avant.data.stocks.positions.NVDA, 'NVDA pas encore achetée');
+    // Une ligne qui porte déjà la position (écrite en v613) n'est pas doublée.
+    const apres = ligne('2026-11-25T04:03:00Z', { NVDA: { eur: 17031, pl: 538 } });
+    E.appliquerSoldesRetroactifs([apres], soldes, D.FX_STATIC, opts);
+    assert.equal(apres.data.stocks.positions.NVDA.eur, 17031);
+  });
+
+  t('Wio (v620) : épargne, carte et espace de Nezha suivent les e-mails ; la carte estimée est signalée', () => {
+    const R = D.RELEVES_QUOTIDIENS;
+    const a = (c, capturedAt) => E.soldeReleveA(R[c], capturedAt);
+    assert.equal(a('wio_savings', '2026-10-25T01:00:00Z'), 503140, 'espace de 50 000 ouvert le 20/10');
+    assert.equal(a('wio_savings', '2026-11-07T01:00:00Z'), 335000, 'fin du 06/11 : loyer payé');
+    assert.equal(a('wio_nezha', '2026-11-23T01:00:00Z'), 111043, 'retraits du 22/11 chez Nezha');
+    assert.equal(a('wio_credit', '2026-11-09T01:00:00Z'), 30.01, 'relevé du 08/11 créditeur');
+    // Somme des achats du relevé de novembre (12 913,66) moins les remboursements (12 959,95) = −30,01 de solde dû.
+    assert.ok(Math.abs(-7763.99 + 7694 + 100 - 30.01) < 0.01);
+    const ligne = (capturedAt) => ({ date: capturedAt.slice(0, 10), capturedAt, data: {
+      total: { couple: 700000, amine: 560000, nezha: 140000 }, views: { couple: { cash: 1, nwRef: 1 }, amine: { cash: 1, nwRef: 1 } },
+      cash: { total: 1, amine: 1, accounts: { wio_credit: { native: 0, eur: 0, ccy: 'AED', owner: 'A' } } }, meta: { fx: { AED: 4 } } } });
+    const opts = { releves: { wio_credit: R.wio_credit }, immo: {}, tva: null, villejuif: null, facturation: [], factures: [], accruals: [] };
+    const etabli = ligne('2026-11-07T01:00:00Z'), estime = ligne('2026-11-20T01:00:00Z');
+    E.appliquerSoldesRetroactifs([etabli, estime], {}, D.FX_STATIC, opts);
+    assert.equal(etabli.corrections[0].statut, 'établi');
+    assert.equal(estime.corrections[0].statut, 'estimé', 'achats du 09 au 29/11 répartis faute de relevé');
+  });
+
+  t('IBKR (v620) : la série de cash EUR finit sur le solde du connecteur', () => {
+    const s = D.RELEVES_QUOTIDIENS.ibkr_cash_eur.soldes;
+    assert.equal(s[Object.keys(s).sort().pop()], D.PORTFOLIO.amine.ibkr.cashEUR);
+    assert.ok(Math.abs(2141.89 + 25000 - 24246.97 - 1.81 - 2885.23 - 10027.51 + 20000 - 9980.37) < 0.01, 'chaîne du 11 au 24/11');
+  });
+
   t('facturation (v620) : la table finit sur le contrat 2048 en ligne', () => {
     const H = D.FACTURATION_HISTORIQUE;
     assert.equal(H[H.length - 1].mad, -80847);
@@ -275,6 +337,13 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     assert.ok(Math.abs(fin('ibanq_bairok') - u.ibanqBairok) < 0.01, 'iBanq');
     assert.ok(Math.abs(fin('ibanq_bairok_aed') - u.ibanqBairokAED) < 0.01, 'iBanq AED');
     assert.ok(Math.abs(fin('wio_business') - u.wioBusiness) < 0.01, 'Wio Business');
+    // v620 — Wio Personal reconstitué jusqu'au 30/11 (e-mails Wio + relevés de carte).
+    assert.ok(Math.abs(fin('wio_savings') - u.wioSavings) < 0.01, 'Wio épargne');
+    assert.ok(Math.abs(fin('wio_current') - u.wioCurrent) < 0.01, 'Wio courant');
+    assert.ok(Math.abs(fin('wio_credit') + u.wioCredit.soldeDuAED) < 0.01, 'carte Wio Credit (dette, négative)');
+    assert.ok(Math.abs(fin('wio_nezha') - D.PORTFOLIO.nezha.cash.wioAED) < 0.01, 'Wio de Nezha');
+    assert.equal(fin('wio_business_eur'), 0, 'aucun euro en transit sur Wio Business au 30/11');
+    assert.equal(fin('ibkr_cash_aed'), D.PORTFOLIO.amine.ibkr.cashAED, 'IBKR AED');
     assert.ok(Object.values(R.binance.soldes).every((v) => v >= 0), 'la chaîne Binance ne passe jamais sous zéro');
   });
 
@@ -287,7 +356,7 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     const ibkr = D.PORTFOLIO.amine.ibkr;
     assert.equal(D.RELEVES_QUOTIDIENS.ibkr_cash_aed.soldes['2026-10-31'], 30000, 'les 30 000 AED lus chez IBKR, même date que le débit Mashreq');
     // v613 — repartis vers Wio le 12/11 : un retrait, pas un second dépôt.
-    assert.equal(D.RELEVES_QUOTIDIENS.ibkr_cash_aed.soldes['2026-11-12'], ibkr.cashAED);
+    assert.equal(D.RELEVES_QUOTIDIENS.ibkr_cash_aed.soldes['2026-11-13'], ibkr.cashAED, 'v620 : compté chez IBKR jusqu\'à la réception sur Wio le 13/11');
     assert.ok(ibkr.deposits.some((x) => x.date === '2026-11-12' && x.amount === -30000 && x.currency === 'AED'), 'retrait du 12/11');
     assert.ok(ibkr.deposits.some((x) => x.date === '2026-10-31' && x.amount === 30000 && x.currency === 'AED'), 'dépôt compté dans le net déployé');
   });
@@ -311,7 +380,7 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
       r.data.cash = { total: 300000, amine: 250000, nezha: 50000, accounts: { ibanq_bairok: { eur: 12766, native: 12765.55, ccy: 'EUR', owner: 'A' } } }; return r; };
     const avant = mk('2026-11-03T06:00:00Z'), apres = mk('2026-11-04T06:00:00Z');
     const t0 = avant.data.total.couple;
-    E.appliquerSoldesRetroactifs([avant, apres], D.SOLDES_RETROACTIFS, D.FX_STATIC, { immo: {}, tva: null, villejuif: null, factures: items, accruals: D.ACCRUALS_HISTORIQUE });
+    E.appliquerSoldesRetroactifs([avant, apres], D.SOLDES_RETROACTIFS, D.FX_STATIC, { immo: {}, tva: null, villejuif: null, factures: items, accruals: D.ACCRUALS_HISTORIQUE, releves: { ibanq_bairok: D.RELEVES_QUOTIDIENS.ibanq_bairok } });
     assert.equal(avant.data.autres.creancesPro, 19110 + 11830, 'capturé le 03/11 avant 12:45 UTC : INVSNT009 encore due');
     assert.equal(apres.data.autres.creancesPro, 11830, 'après le crédit : seule INVSNT010');
     assert.equal(apres.data.cash.accounts.ibanq_bairok.native, 31850.55, 'iBanq reconstruit : 12 765,55 + 19 085');
