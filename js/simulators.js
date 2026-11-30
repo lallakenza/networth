@@ -3,9 +3,9 @@
 // ============================================================
 // See ARCHITECTURE.md for full documentation.
 
-import { fmt, fmtAxis, renderNezhaProjectionTable } from './render.js?v=621';
-import { IMMO_CONSTANTS } from './data.js?v=621';
-import { fluxLmnpMensuel, projectionSortieRueil } from './engine.js?v=621';
+import { fmt, fmtAxis, renderNezhaProjectionTable } from './render.js?v=622';
+import { IMMO_CONSTANTS } from './data.js?v=622';
+import { fluxLmnpMensuel, projectionSortieRueil } from './engine.js?v=622';
 
 const IC = IMMO_CONSTANTS;
 

@@ -4,7 +4,7 @@
 Static GitHub Pages app (zero backend) that computes and displays the net worth of couple Amine & Nezha.
 - **URL**: https://lallakenza.github.io/networth/
 - **Repo**: `lallakenza/networth` on GitHub Pages (main branch auto-deploys)
-- **Current version**: v621 (30 novembre 2026)
+- **Current version**: v622 (30 novembre 2026)
 
 ## Architecture
 
@@ -313,13 +313,13 @@ git -c user.name="Amine" -c user.email="amine.koraibi@gmail.com" commit -m "vN: 
 ## Account structure
 
 **Amine**:
-- IBKR (stocks: GOOGL, META, AMZN, MSFT, etc.)
-- ESPP (Microsoft employee stock purchase)
-- SGTM (Moroccan fund)
+- IBKR (AIR, BN, FGR, MC, OR, P911, RMS, SAN, SAP, 4911.T, IBIT, ETHA, VWCE, GOOGL, NVDA, ANAU + the ESPP ACN; cash EUR/USD/JPY/AED — verify against the IBKR connector)
+- ESPP (Accenture employee stock purchase plan: 167 ACN, held at IBKR since 09/10/2026 after leaving UBS; `espp.garde`)
+- SGTM (stock listed on the Casablanca exchange, 32 shares, live price via `data/sgtm_live.json`)
 - PEA Boursorama (closed 17/03/2025, `PORTFOLIO.amine.pea` + `allTrades` source `pea`; deposit dates estimated, total exact from IFU 2025)
-- UAE: Mashreq, Wio Savings, Wio Current, Wio Business (Bairok)
-- EUR: Revolut
-- Morocco: Attijari
+- UAE: Mashreq, Wio Savings, Wio Current, Wio Credit card (debt), Wio Business (Bairok), iBanq EUR + AED (Bairok), Binance USDT
+- EUR: Revolut, Wise (Bridgevale), Banque Populaire
+- Morocco: Attijari, CIH, BMCE, Nabd
 - Immo: Vitry (apartment, loan active)
 - Vehicles: Cayenne, Mercedes
 - Créances: SAP, Malt, loyers, personal loans
@@ -328,6 +328,6 @@ git -c user.name="Amine" -c user.email="amine.koraibi@gmail.com" commit -m "vN: 
 
 **Nezha**:
 - IBKR (her OWN account since v545, `PORTFOLIO.nezha.ibkr` — positions/trades/cash, same schema as Amine's; lines carry `owner: 'Nezha'`; not in the evolution chart yet)
-- ESPP (shared, from Nov 2023)
+- ESPP (her own Accenture plan from Nov 2023: 40 ACN at UBS)
 - Immo: Villejuif (reservation deposit), Rueil (caution/deposit)
 - Créances: Omar

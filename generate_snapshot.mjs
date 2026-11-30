@@ -9,17 +9,19 @@
 import { writeFileSync } from 'fs';
 
 const TICKERS = [
+  // v621 — aligned on the tickers the site charts (price store nw_hist_store_v1): positions held by
+  // Amine and Nezha at IBKR, ACN (ESPP), and the 2026 sales still needed for YTD/1Y P&L.
   // Current IBKR positions (EUR)
-  'AIR.PA', 'BN.PA', 'DG.PA', 'FGR.PA', 'MC.PA', 'OR.PA',
-  'P911.DE', 'RMS.PA', 'SAN.PA', 'SAP.DE',
+  'AIR.PA', 'BN.PA', 'FGR.PA', 'MC.PA', 'OR.PA', 'P911.DE', 'RMS.PA', 'SAN.PA', 'SAP.DE',
+  'VWCE.DE', 'ANAU.PA', 'MWRD.PA', 'SXR8.DE',
   // IBKR (JPY)
   '4911.T',
   // IBKR (USD)
-  'IBIT', 'ETHA',
+  'IBIT', 'ETHA', 'GOOGL', 'NVDA', 'IBKR',
   // ESPP
   'ACN',
-  // Sold 2026 (needed for YTD P&L)
-  'QQQM', 'GLE.PA', 'WLN.PA', 'EDEN.PA', 'NXI.PA',
+  // Sold 2026 (needed for YTD / 1Y P&L)
+  'DG.PA', 'QQQM', 'GLE.PA', 'WLN.PA', 'EDEN.PA', 'NXI.PA',
 ];
 
 const FX_PAIRS = [

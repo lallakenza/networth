@@ -1892,8 +1892,8 @@ export const PRICE_REFS_AS_OF = {
 // Utilisée pour afficher "données du XX" pendant le chargement
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
-export const DATA_LAST_UPDATE = '11/11/2026';
-export const APP_VERSION = 'v621';
+export const DATA_LAST_UPDATE = '30/11/2026';
+export const APP_VERSION = 'v622';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322
@@ -2142,10 +2142,10 @@ IBKR_CONFIG.jpyTiers = IBKR_CONFIG.marge.JPY.tiers;
 // ════════════════════════════════════════════════════════════
 export const FX_STATIC = {
   EUR: 1,                   // Base de référence
-  AED: 4.2111,              // Dirham des EAU (Dubai) — 31/03/2026
-  MAD: 10.7606,             // Dirham marocain (Maroc) — 31/03/2026
-  USD: 1.1467,              // Dollar US — 31/03/2026
-  JPY: 183.15,              // Yen japonais — 31/03/2026
+  AED: 3.9945,              // Dirham des EAU (Dubai) — 30/11/2026 : EURUSD × 3,6725 (parité fixe USD/AED). Avant : 4,2111 (31/03)
+  MAD: 10.958,              // Dirham marocain (Maroc) — 30/11/2026 (Yahoo EURMAD 26-27/11 à 10,635 : point aberrant écarté). Avant : 10,7606
+  USD: 1.0877,              // Dollar US — 30/11/2026 (clôture Yahoo EURUSD). Avant : 1,1467
+  JPY: 173.69,              // Yen japonais — 30/11/2026. Avant : 183,15
 };
 
 // Symboles devises pour affichage
@@ -3878,14 +3878,22 @@ export const EQUITY_HISTORY = [
   { date: '2025-08-31', degiro: 0,      espp: 55110, ibkr: 135000, total: 190110,  note: 'Flush 108K vers IBKR' },
   { date: '2025-09-30', degiro: 0,      espp: 55945, ibkr: 180000, total: 235945 },
   { date: '2025-10-31', degiro: 0,      espp: 56780, ibkr: 210000, total: 266780 },
-  { date: '2025-11-30', degiro: 0,      espp: 57615, ibkr: 220000, total: 277615 },
-  { date: '2025-12-31', degiro: 0,      espp: 58450, ibkr: 200000, total: 258450,  note: 'IPO SGTM (non inclus ici)' },
+  { date: '2025-11-30', degiro: 0,      espp: 35992, ibkr: 190739, total: 226731,  note: 'v622 — PA IBKR 28/11/2025 : NAV 221 255 USD / EURUSD 1.15999 ; espp = 167 ACN × 250.0 $ ; avant : espp 57 615, ibkr 220 000 (estimations)' },
+  { date: '2025-12-31', degiro: 0,      espp: 38142, ibkr: 209472, total: 247614,  note: 'v622 — PA IBKR 31/12/2025 : NAV 246 073 USD / EURUSD 1.17473 ; espp = 167 ACN × 268.3 $ ; avant : espp 58 450, ibkr 200 000 (estimations) ; IPO SGTM non incluse ici' },
 
   // ── 2026 ── (données live à partir d'ici)
   // espp = (Amine 167 + Nezha 40) × ACN_USD / fx_EURUSD + cash (€2000 + $109.56)
-  { date: '2026-01-31', degiro: 0,      espp: 53855, ibkr: 190000, total: 243855,  note: 'ACN~$260, fx~1.04' },
-  { date: '2026-02-28', degiro: 0,      espp: 43700, ibkr: 180000, total: 223700,  note: 'ACN~$209, fx~1.04' },
-  { date: '2026-03-31', degiro: 0,      espp: 37757, ibkr: 187700, total: 225457,  note: 'ACN=$197.55, fx=1.1467, IBKR NAV=185700+2000 retrait' },
+  { date: '2026-01-31', degiro: 0,      espp: 36795, ibkr: 202549, total: 239344,  note: 'v622 — PA IBKR 30/01 : NAV 242 364 USD / EURUSD 1.19657 ; espp = 167 ACN × 263.64 $ ; avant : espp 53 855, ibkr 190 000 (estimations)' },
+  { date: '2026-02-28', degiro: 0,      espp: 29532, ibkr: 203693, total: 233225,  note: 'v622 — PA IBKR 27/02 : NAV 240 419 USD / EURUSD 1.1803 ; espp = 167 ACN × 208.72 $ ; avant : espp 43 700, ibkr 180 000 (estimations)' },
+  { date: '2026-03-31', degiro: 0,      espp: 28896, ibkr: 187042, total: 215938,  note: 'v622 — PA IBKR 31/03 : NAV 214 350 USD / EURUSD 1.146 ; espp = 167 ACN × 198.29 $ ; avant : espp 37 757, ibkr 187 700 (estimations)' },
+  { date: '2026-04-30', degiro: 0,      espp: 25542, ibkr: 195463, total: 221005,  note: 'v622 — PA IBKR 30/04 : NAV 228 393 USD / EURUSD 1.16847 ; espp = 167 ACN × 178.71 $' },
+  { date: '2026-05-31', degiro: 0,      espp: 26810, ibkr: 195137, total: 221947,  note: 'v622 — PA IBKR 29/05 : NAV 227 389 USD / EURUSD 1.16528 ; espp = 167 ACN × 187.07 $' },
+  { date: '2026-06-30', degiro: 0,      espp: 18194, ibkr: 186986, total: 205180,  note: 'v622 — PA IBKR 30/06 : NAV 213 575 USD / EURUSD 1.1422 ; espp = 167 ACN × 124.44 $' },
+  { date: '2026-07-31', degiro: 0,      espp: 24045, ibkr: 192854, total: 216899,  note: 'v622 — PA IBKR 31/07 : NAV 222 235 USD / EURUSD 1.15235 ; espp = 167 ACN × 165.92 $' },
+  { date: '2026-08-31', degiro: 0,      espp: 27345, ibkr: 215689, total: 243034,  note: 'v622 — PA IBKR 31/08 : NAV 249 962 USD / EURUSD 1.1589 ; espp = 167 ACN × 189.76 $' },
+  { date: '2026-09-30', degiro: 0,      espp: 27002, ibkr: 211274, total: 238276,  note: 'v622 — PA IBKR 30/09 : NAV 239 602 USD / EURUSD 1.13408 ; espp = 167 ACN × 183.37 $' },
+  { date: '2026-10-31', degiro: 0,      espp: 38565, ibkr: 213431, total: 251996,  note: 'v622 — PA IBKR 30/10 : NAV 281 802 USD / EURUSD 1.11828 ; espp = 167 ACN × 258.24 $ ; ACN chez IBKR depuis le 28/10, retranché de la NAV' },
+  { date: '2026-11-30', degiro: 0,      espp: 35904, ibkr: 252767, total: 288671,  note: 'v622 — PA IBKR 30/11 : NAV 313 979 USD / EURUSD 1.08767 ; espp = 167 ACN × 233.84 $ ; ACN chez IBKR depuis le 28/10, retranché de la NAV' },
 ];
 
 // ════════════════════════════════════════════════════════════
@@ -3970,6 +3978,8 @@ export const DIV_YIELDS = {
   'SXR8.DE': 0,       // iShares Core S&P 500 Acc — capitalisant, AUCUNE distribution
   'ANAU.PA': 0,       // v613 — BNP Paribas Easy Nasdaq 100 USD Acc — capitalisant, AUCUNE distribution
   'NVDA': 0,          // v613 — NVIDIA : dividende symbolique (0,01 USD/trimestre, ≈ 0,02 %), négligé
+  'GOOGL': 0.003,     // v622 — Alphabet ~0,3 % (0,84 USD/an estimé sur ~290 USD) — à vérifier
+  'IBKR': 0,          // v622 — fraction d'action de Nezha, dividende négligé
 };
 
 // ════════════════════════════════════════════════════════════
@@ -4054,6 +4064,16 @@ export const DIV_CALENDAR = {
   'SXR8.DE': { dps: 0,     exDates: [], frequency: 'none', confirmed: true, source: 'part capitalisante (Acc) — dividendes réinvestis dans le fonds' },
   'ANAU.PA': { dps: 0,     exDates: [], frequency: 'none', confirmed: true, source: 'part capitalisante (Acc) — dividendes réinvestis dans le fonds' },
   'NVDA':    { dps: 0,     exDates: [], frequency: 'none', confirmed: false, note: 'dividende symbolique de 0,01 USD par trimestre (≈ 1,20 USD pour 120 actions), négligé ; dates non relevées' },
+  // v622 — GOOGL (40 actions) : dividende trimestriel ; montant et dates de 2025 reconduits, À VÉRIFIER (≈ 34 USD/an bruts).
+  'GOOGL':   { dps: 0.84,  exDates: [
+                 { date: '2026-12-08', estimee: true, confirmed: false, note: 'date calquée sur le rythme trimestriel (mars, juin, septembre, décembre), à confirmer' },
+                 { date: '2027-03-09', estimee: true, confirmed: false },
+                 { date: '2027-06-08', estimee: true, confirmed: false },
+                 { date: '2027-09-08', estimee: true, confirmed: false },
+               ], frequency: 'quarterly', confirmed: false,
+               source: 'estimation : 0,21 USD par trimestre (niveau 2025), non revérifié', note: 'montant et dates à confirmer' },
+  // v622 — IBKR (0,8906 action, compte de Nezha) : dividende trimestriel négligeable (< 1 USD/an), non suivi.
+  'IBKR':    { dps: 0,     exDates: [], frequency: 'none', confirmed: false, note: 'fraction d\'action (0,8906) : dividende < 1 USD par an, négligé' },
 };
 
 // ════════════════════════════════════════════════════════════
