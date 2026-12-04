@@ -1,8 +1,8 @@
 {
   "ticker": "SGTM",
-  "priceMAD": 588.0,
+  "priceMAD": 580.0,
   "currency": "MAD",
-  "lastUpdate": "2026-12-04T07:20:56Z",
+  "lastUpdate": "2026-12-04T17:14:37Z",
   "source": "casablanca-bourse.com",
-  "raw": "588"
+  "raw": "580"
 }
