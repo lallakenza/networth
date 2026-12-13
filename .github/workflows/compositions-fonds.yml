@@ -1,0 +1,70 @@
+name: ETF compositions refresh
+
+# Look-through exposure tool (Actions › Allocations, « Décomposer les ETF »).
+# Re-reads the public holdings published by the ETF issuers (Vanguard, Amundi, iShares) and the
+# public partial breakdowns (justETF, the only source for ANAU), then commits ONLY
+#   data/compositions_fonds.json  and  data/fonds_partiels.json.
+# Public fund data only: no position, balance or other personal figure is read or written.
+# The script keeps the last valid version of a fund when its download or a control fails
+# (line count, weights summing to 100 %, date, countries/sectors recognised); the job then turns
+# red after committing whatever did pass.
+
+on:
+  schedule:
+    # Weekdays, 06:17 UTC: Vanguard publishes month-end holdings, iShares and Amundi daily.
+    - cron: '17 6 * * 1-5'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: compositions-fonds
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Refresh compositions
+        id: refresh
+        run: |
+          set +e
+          node scripts/refresh_compositions_fonds.mjs
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      # Never commit a file that does not parse or fails the controls.
+      - name: Validate before commit
+        run: |
+          node -e "for (const f of ['data/compositions_fonds.json', 'data/fonds_partiels.json']) JSON.parse(require('fs').readFileSync(f, 'utf8'))"
+          node scripts/refresh_compositions_fonds.mjs --verifier
+
+      - name: Commit the composition cache only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/compositions_fonds.json data/fonds_partiels.json
+          if git diff --cached --quiet; then
+            echo "No change"
+          else
+            git commit -m "chore(fonds): compositions des ETF au $(date -u +%F)"
+            # Rebase if main moved during the run (otherwise the push is rejected).
+            git pull --rebase --quiet origin "${GITHUB_REF_NAME}"
+            git push
+          fi
+
+      - name: Report failed sources
+        if: steps.refresh.outputs.code != '0'
+        run: |
+          echo "::error::Au moins une source de composition a échoué — dernières versions valides conservées"
+          exit 1

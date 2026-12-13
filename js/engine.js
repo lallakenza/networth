@@ -25,8 +25,8 @@
 //
 // compute(portfolio, fx, stockSource) → STATE object
 
-import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=625';
-import { lireContratEnCache } from './facturation_contract.js?v=625';
+import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=626';
+import { lireContratEnCache } from './facturation_contract.js?v=626';
 
 /**
  * Convert a foreign amount to EUR using FX rates
@@ -539,7 +539,7 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
     const geo = p.geo || 'other';
     geoAllocation[geo] = (geoAllocation[geo] || 0) + p.valEUR;
   });
-  geoAllocation.us = (geoAllocation.us || 0) + amineEspp + nezhaEspp;
+  geoAllocation.us = (geoAllocation.us || 0) + esppCurrentVal + nezhaEsppCurrentVal;
   geoAllocation.morocco = (geoAllocation.morocco || 0) + amineSgtm + nezhaSgtm;
 
   // Sector allocation from IBKR positions
@@ -548,11 +548,11 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
     const sec = p.sector || 'other';
     sectorAllocation[sec] = (sectorAllocation[sec] || 0) + p.valEUR;
   });
-  // v493 (audit) — `geoAllocation.us` ajoutait amineEspp + nezhaEspp, mais le secteur n'ajoutait
-  // qu'amineEspp : les deux camemberts affichés côte à côte ne totalisaient pas la même chose
+  // v493 (audit) — `geoAllocation.us` ajoutait esppCurrentVal + nezhaEsppCurrentVal, mais le secteur n'ajoutait
+  // qu'esppCurrentVal : les deux camemberts affichés côte à côte ne totalisaient pas la même chose
   // (253 442 € contre 244 097 €), et les 5 140 € d'ESPP de Nezha n'apparaissaient nulle part en
   // vue Couple alors que la vue Nezha les montre.
-  sectorAllocation.tech = (sectorAllocation.tech || 0) + amineEspp + nezhaEspp; // ACN = tech/consulting
+  sectorAllocation.tech = (sectorAllocation.tech || 0) + esppCurrentVal + nezhaEsppCurrentVal; // ACN = tech/consulting
   // v493 (audit) — le SGTM était absent du camembert sectoriel (« sans secteur ») : les deux
   // camemberts affichés côte à côte ne totalisaient pas la même chose. SGTM = Société Générale des
   // Travaux du Maroc : BTP, comme Eiffage.
@@ -566,10 +566,10 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
     out.actions += titresIndividuels;
     return out;
   }
-  const assetClassAllocation = _allocClasses(ibkrPositions.concat(_nzPos), amineEspp + nezhaEspp + amineSgtm + nezhaSgtm);
+  const assetClassAllocation = _allocClasses(ibkrPositions.concat(_nzPos), esppCurrentVal + nezhaEsppCurrentVal + amineSgtm + nezhaSgtm);
   const assetClassAllocationOwner = {
-    amine: _allocClasses(ibkrPositions, amineEspp + amineSgtm),
-    nezha: _allocClasses(_nzPos, nezhaEspp + nezhaSgtm),
+    amine: _allocClasses(ibkrPositions, esppCurrentVal + amineSgtm),
+    nezha: _allocClasses(_nzPos, nezhaEsppCurrentVal + nezhaSgtm),
   };
 
   // v378 — allocations géo/secteur PAR PROPRIÉTAIRE (le toggle owner filtre toute la vue Actions,
@@ -585,7 +585,7 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
         sector[p.sector || 'other'] = (sector[p.sector || 'other'] || 0) + p.valEUR;
       });
     }
-    const espp = (inclAmine ? amineEspp : 0) + (inclNezha ? nezhaEspp : 0);
+    const espp = (inclAmine ? esppCurrentVal : 0) + (inclNezha ? nezhaEsppCurrentVal : 0);
     const sgtm = (inclAmine ? amineSgtm : 0) + (inclNezha ? nezhaSgtm : 0);
     if (espp) { geo.us = (geo.us || 0) + espp; sector.tech = (sector.tech || 0) + espp; }
     if (sgtm) { geo.morocco = (geo.morocco || 0) + sgtm; sector.industrials = (sector.industrials || 0) + sgtm; } // v493 — BTP, comme en 'both'
@@ -1678,7 +1678,7 @@ function computeActionsView(portfolio, fx, stockSource, ibkrNAV, ibkrPositions, 
     esppShares: espp.shares,
     esppPrice: m.acnPriceUSD,
     esppCostBasisEUR, esppCurrentVal, esppUnrealizedPL,
-    esppCashEUR: espp.cashEUR,
+    esppCashEUR,
     // Nezha ESPP
     nezhaEsppVal: nezhaEsppCurrentVal,
     nezhaEsppShares: nezhaEsppShares,
@@ -5793,7 +5793,9 @@ export function compute(portfolio, fx, stockSource = 'statique') {
           assetType: classeActif({ ...pos, geo }) });
       });
     }
-    const espp = (inclAmine ? amineEspp : 0) + (inclNezha ? nezhaEspp : 0);
+    // v626 (local) — securities only: the ESPP account cash already sits in the Cash category
+    // (nezhaBrokerCash), so the Actions treemap no longer shows it a second time.
+    const espp = (inclAmine ? amineEsppShares : 0) + (inclNezha ? nezhaEsppSharesVal : 0);
     const sgtm = (inclAmine ? amineSgtm : 0) + (inclNezha ? nezhaSgtm : 0);
     if (espp > 0) { if (!geoGroups['us']) geoGroups['us'] = []; geoGroups['us'].push({ label: 'ESPP Accenture', val: espp, color: '#10b981', owner: 'ESPP', assetType: 'actions' }); }
     if (sgtm > 0) { if (!geoGroups['morocco']) geoGroups['morocco'] = []; geoGroups['morocco'].push({ label: 'SGTM', val: sgtm, color: '#ca8a04', owner: 'Maroc', assetType: 'actions' }); }
@@ -5810,6 +5812,9 @@ export function compute(portfolio, fx, stockSource = 'statique') {
   }
   const actionsCategories = _buildActionsCategories(true, true);
   const actionsCategoriesOwner = { amine: _buildActionsCategories(true, false), nezha: _buildActionsCategories(false, true) };
+  // Look-through exposure tool: the same securities, one line per owner and account.
+  const expositionSupports = construireSupportsExposition(p, fx, nezhaIbkrPositions,
+    { amineEsppShares, nezhaEsppSharesVal, amineSgtm, nezhaSgtm });
 
   // ---- IBKR Positions sorted by value ----
   const ibkrPositions = computeIBKRPositions(p, fx);
@@ -5863,6 +5868,7 @@ export function compute(portfolio, fx, stockSource = 'statique') {
     nezhaCategories,
     actionsCategories,
     actionsCategoriesOwner, // v378 — { amine:[...], nezha:[...] } pour le treemap owner-filtré
+    expositionSupports,     // securities held per owner and account (look-through exposure tool)
     views,
     ibkrPositions,
     actionsView,
@@ -8057,4 +8063,498 @@ export function computeFiscaliteMRE(state) {
   };
 
   return result;
+}
+
+// ============================================================
+// LOOK-THROUGH EXPOSURE (Allocations: « Décomposer les ETF » / « Grouper les ETF »)
+// ============================================================
+// Pure functions, no DOM. Inputs:
+//   - the supports actually held (`state.expositionSupports`): securities only, in EUR, at the
+//     same prices and FX as the rest of the site — no cash, no debt, no cost basis, no P&L;
+//   - the fund compositions published by the issuers (data/compositions_fonds.json, written by
+//     scripts/refresh_compositions_fonds.mjs) or, failing that, the dated partial breakdowns of
+//     data/fonds_partiels.json.
+// Every exposure is a split of an existing support value. Each split sums back to that value to
+// the cent: whatever a composition does not explain stays visible as « Non ventilé ».
+
+/** Equity ETFs whose composition is looked through (base ticker, exchange suffix stripped). */
+export const FONDS_EXPOSITION = {
+  VWCE: { isin: 'IE00BK5BQT80', nom: 'Vanguard FTSE All-World', emetteur: 'Vanguard', domicile: 'IE', expo: 'Monde', zone: 'Monde' },
+  ANAU: { isin: 'IE000QDFFK00', nom: 'BNP Paribas Easy II Nasdaq 100', emetteur: 'BNP Paribas AM', domicile: 'IE', expo: 'États-Unis', zone: 'Amérique du Nord' },
+  MWRD: { isin: 'IE000BI8OT95', nom: 'Amundi Core MSCI World', emetteur: 'Amundi', domicile: 'IE', expo: 'Monde', zone: 'Monde' },
+  SXR8: { isin: 'IE00B5BMR087', nom: 'iShares Core S&P 500', emetteur: 'iShares (BlackRock)', domicile: 'IE', expo: 'États-Unis', zone: 'Amérique du Nord' },
+};
+
+// Issuer identity of the directly held securities. `pays` follows the site convention (Airbus in
+// France, Accenture in the United States); `isins` lists every share class merged into the issuer.
+const TITRES_EXPOSITION = {
+  AIR: { id: 'e:airbus', nom: 'Airbus', isins: ['NL0000235190'], pays: 'FR', secteur: 'Industrie' },
+  BN: { id: 'e:danone', nom: 'Danone', isins: ['FR0000120644'], pays: 'FR', secteur: 'Conso. de base' },
+  FGR: { id: 'e:eiffage', nom: 'Eiffage', isins: ['FR0000130452'], pays: 'FR', secteur: 'Industrie' },
+  MC: { id: 'e:lvmh', nom: 'LVMH', isins: ['FR0000121014'], pays: 'FR', secteur: 'Conso. discrétionnaire' },
+  OR: { id: 'e:loreal', nom: 'L’Oréal', isins: ['FR0000120321'], pays: 'FR', secteur: 'Conso. de base' },
+  P911: { id: 'e:porsche-ag', nom: 'Porsche AG', isins: ['DE000PAG9113'], pays: 'DE', secteur: 'Conso. discrétionnaire' },
+  RMS: { id: 'e:hermes', nom: 'Hermès', isins: ['FR0000052292'], pays: 'FR', secteur: 'Conso. discrétionnaire' },
+  SAN: { id: 'e:sanofi', nom: 'Sanofi', isins: ['FR0000120578'], pays: 'FR', secteur: 'Santé' },
+  SAP: { id: 'e:sap', nom: 'SAP', isins: ['DE0007164600'], pays: 'DE', secteur: 'Technologie' },
+  4911: { id: 'e:shiseido', nom: 'Shiseido', isins: ['JP3351600006'], pays: 'JP', secteur: 'Conso. de base' },
+  GOOGL: { id: 'e:alphabet', nom: 'Alphabet', isins: ['US02079K3059', 'US02079K1079'], pays: 'US', secteur: 'Communication' },
+  GOOG: { id: 'e:alphabet', nom: 'Alphabet', isins: ['US02079K3059', 'US02079K1079'], pays: 'US', secteur: 'Communication' },
+  NVDA: { id: 'e:nvidia', nom: 'NVIDIA', isins: ['US67066G1040'], pays: 'US', secteur: 'Technologie' },
+  IBKR: { id: 'e:interactive-brokers', nom: 'Interactive Brokers', isins: ['US45841N1072'], pays: 'US', secteur: 'Finance' },
+  ACN: { id: 'e:accenture', nom: 'Accenture', isins: ['IE00B4BNMY34'], pays: 'US', secteur: 'Technologie' },
+  SGTM: { id: 'e:sgtm', nom: 'SGTM', isins: [], pays: 'MA', secteur: 'Industrie' },
+};
+const CRYPTO_EXPOSITION = { IBIT: { id: 'c:bitcoin', nom: 'Bitcoin' }, ETHA: { id: 'c:ether', nom: 'Ether' } };
+
+/** Display labels of the buckets that are not a country, a company or a sector. */
+export const EXPO_LIBELLES = {
+  nonVentile: 'Non ventilé (ETF)',
+  liquidites: 'Liquidités et dérivés des ETF',
+  crypto: { pays: 'Crypto · sans pays', zone: 'Crypto · sans zone', secteur: 'Crypto · hors secteurs', classe: 'Crypto' },
+  or: { pays: 'Or · sans pays', zone: 'Or · sans zone', secteur: 'Or · hors secteurs', classe: 'Or' },
+};
+export const EXPO_AXES = ['entreprise', 'secteur', 'pays', 'zone', 'classe'];
+
+// GICS (iShares, Amundi, Vanguard) and justETF sector names → one French list.
+const SECTEURS_FR = {
+  'information technology': 'Technologie', technology: 'Technologie', 'technologie': 'Technologie',
+  financials: 'Finance', finance: 'Finance', financial: 'Finance',
+  'health care': 'Santé', healthcare: 'Santé',
+  industrials: 'Industrie', industrial: 'Industrie',
+  'consumer discretionary': 'Conso. discrétionnaire', 'consumer cyclicals': 'Conso. discrétionnaire',
+  'consumer staples': 'Conso. de base', 'consumer non-cyclicals': 'Conso. de base',
+  communication: 'Communication', 'communication services': 'Communication',
+  telecommunications: 'Communication', 'telecommunication services': 'Communication',
+  energy: 'Énergie', materials: 'Matériaux', 'basic materials': 'Matériaux',
+  'real estate': 'Immobilier', utilities: 'Services aux collectivités',
+};
+/** French sector label of an issuer's sector name, or null when unknown (never guessed). */
+export function normaliserSecteur(brut) {
+  const k = String(brut || '').trim().toLowerCase();
+  return SECTEURS_FR[k] || null;
+}
+
+const PAYS_ALIAS = {
+  'united states of america': 'US', usa: 'US', uae: 'AE', 'u.s.': 'US', uk: 'GB', 'great britain': 'GB',
+  'korea (south)': 'KR', 'korea, republic of': 'KR', 'south korea': 'KR', korea: 'KR',
+  'hong kong': 'HK', russia: 'RU', 'russian federation': 'RU', 'czech republic': 'CZ',
+  turkey: 'TR', 'taiwan, province of china': 'TW', macau: 'MO', macao: 'MO', curacao: 'CW',
+};
+const PAYS_FR = { US: 'États-Unis', GB: 'Royaume-Uni', KR: 'Corée du Sud', TW: 'Taïwan', HK: 'Hong Kong', MO: 'Macao', NL: 'Pays-Bas' };
+let _paysAnglais = null;
+const CODES_PAYS_EXCLUS = new Set(['FX', 'UK', 'EU', 'EZ', 'UN', 'QO', 'XA', 'XB', 'ZZ', 'AN', 'CS', 'DD', 'NT', 'SU', 'TP', 'YU', 'ZR', 'BU']);
+function _indexPaysAnglais() {
+  if (_paysAnglais) return _paysAnglais;
+  _paysAnglais = new Map();
+  try {
+    const en = new Intl.DisplayNames(['en'], { type: 'region' });
+    for (let a = 65; a <= 90; a++) for (let b = 65; b <= 90; b++) {
+      const cc = String.fromCharCode(a, b);
+      const nom = en.of(cc);
+      // First code wins: deprecated or reserved codes (FX « France », UK, EU…) come after the
+      // official one alphabetically or are skipped, so « France » stays FR.
+      if (nom && nom !== cc && !CODES_PAYS_EXCLUS.has(cc) && !_paysAnglais.has(nom.toLowerCase())) _paysAnglais.set(nom.toLowerCase(), cc);
+    }
+  } catch (_) { /* Intl without region names: aliases and ISO codes still work */ }
+  return _paysAnglais;
+}
+/** ISO 3166-1 alpha-2 code of a country given as a code or an English name; null if unknown. */
+export function codePays(brut) {
+  const s = String(brut || '').trim();
+  if (!s) return null;
+  if (/^[A-Z]{2}$/.test(s)) return s;
+  const k = s.toLowerCase();
+  return PAYS_ALIAS[k] || _indexPaysAnglais().get(k) || null;
+}
+let _paysFr = null;
+/** French country name of an ISO code. */
+export function nomPays(cc) {
+  if (!cc) return 'Pays non publié';
+  if (PAYS_FR[cc]) return PAYS_FR[cc];
+  try { _paysFr = _paysFr || new Intl.DisplayNames(['fr'], { type: 'region' }); return _paysFr.of(cc) || cc; }
+  catch (_) { return cc; }
+}
+const ZONES_PAYS = {
+  'Amérique du Nord': ['US', 'CA', 'BM'],
+  Europe: ['FR', 'DE', 'GB', 'NL', 'CH', 'IT', 'ES', 'SE', 'DK', 'FI', 'NO', 'BE', 'IE', 'AT', 'PT', 'PL', 'LU', 'GR', 'CZ', 'HU', 'IS', 'TR', 'JE', 'GG', 'IM', 'MT', 'CY', 'RO', 'SI', 'SK', 'EE', 'LT', 'LV', 'LI', 'MC', 'FO'],
+  Asie: ['JP', 'CN', 'HK', 'TW', 'KR', 'IN', 'SG', 'ID', 'TH', 'MY', 'PH', 'VN', 'PK', 'MO', 'BD', 'LK', 'KZ'],
+  'Océanie': ['AU', 'NZ', 'PG'],
+  'Amérique latine': ['BR', 'MX', 'CL', 'CO', 'PE', 'AR', 'UY', 'PA', 'KY', 'VG', 'PR', 'CW', 'BS'],
+  'Moyen-Orient': ['SA', 'AE', 'QA', 'KW', 'IL', 'BH', 'OM', 'JO'],
+  Afrique: ['ZA', 'EG', 'MA', 'NG', 'KE', 'MU', 'GH', 'TN'],
+};
+const ZONE_DU_PAYS = new Map(Object.entries(ZONES_PAYS).flatMap(([z, l]) => l.map((cc) => [cc, z])));
+/** Geographic zone of an ISO country code. */
+export function zonePays(cc) { return (cc && ZONE_DU_PAYS.get(cc)) || 'Autres pays'; }
+
+// Legal-form and share-class tokens dropped at the END of a name to identify the issuer.
+const SUFFIXES_SOCIETE = new Set(['INC', 'INCORPORATED', 'CORP', 'CORPORATION', 'CO', 'COMPANY', 'LTD', 'LIMITED',
+  'PLC', 'SA', 'SE', 'AG', 'NV', 'ASA', 'AB', 'SPA', 'OYJ', 'AS', 'CLASS', 'CL', 'HOLDINGS', 'HOLDING',
+  'REG', 'REGISTERED', 'SHS', 'ORD', 'PREF', 'PFD', 'ADR', 'NPV', 'COMMON', 'STOCK', 'SHARES', 'KGAA', 'SAB',
+  'CV', 'BHD', 'TBK', 'PCL', 'LP', 'LLC', 'USD', 'EUR', 'GBP', 'JPY', 'CHF', 'PAR', 'NON', 'VTG', 'ADS', 'GDR']);
+const ALIAS_SOCIETES = { AMD: 'ADVANCED MICRO DEVICES', TSMC: 'TAIWAN SEMICONDUCTOR MANUFACTURING', FACEBOOK: 'META PLATFORMS', GOOGLE: 'ALPHABET' };
+/** Issuer key of a security name: uppercase, no accents or punctuation, no legal form or class. */
+const PLACES_COTATION = new Set(['PARIS', 'XETRA', 'LONDON', 'LN', 'FP', 'GY', 'NA', 'SW']);
+export function cleSociete(nom) {
+  let t = String(nom || '').split(' / ')[0].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase()
+    .replace(/&/g, ' ').replace(/[^A-Z0-9]+/g, ' ').trim().split(/\s+/).filter(Boolean);
+  if (t[0] === 'THE' && t.length > 1) t = t.slice(1);
+  // Exchange qualifier after a legal form (« AIRBUS SE PARIS »): dropped with it.
+  if (t.length > 2 && PLACES_COTATION.has(t[t.length - 1]) && SUFFIXES_SOCIETE.has(t[t.length - 2])) t.pop();
+  while (t.length > 1) {
+    const d = t[t.length - 1];
+    if (SUFFIXES_SOCIETE.has(d) || d.length === 1 || /\d/.test(d)) t.pop(); else break;
+  }
+  const cle = t.join(' ');
+  return ALIAS_SOCIETES[cle] || cle;
+}
+function _titreCase(s) {
+  return String(s).toLowerCase().replace(/(^|[\s\-/.(])([a-z])/g, (m, p, c) => p + c.toUpperCase());
+}
+/** Display name of an issuer name: legal form and share class removed, original casing kept if mixed. */
+function nomAffichageSociete(nom) {
+  const brut = String(nom || '').split(' / ')[0].trim();
+  const mots = brut.replace(/[.,]+$/g, '').replace(/-(?=CLASS\b|CL\b)/gi, ' ').split(/\s+/);
+  if (mots.length > 2 && PLACES_COTATION.has(mots[mots.length - 1].toUpperCase())
+    && SUFFIXES_SOCIETE.has(mots[mots.length - 2].replace(/[^A-Za-z]/g, '').toUpperCase())) mots.pop();
+  while (mots.length > 1) {
+    const d = mots[mots.length - 1].replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+    if (SUFFIXES_SOCIETE.has(d) || d.length === 1 || /\d/.test(d)) mots.pop(); else break;
+  }
+  const s = mots.join(' ').replace(/[,]+$/g, '');
+  return s === s.toUpperCase() ? _titreCase(s) : s;
+}
+
+/**
+ * Securities held, one line per owner and account, valued exactly as the Actions treemap
+ * (same prices, same FX). Cash, margin and the ESPP account cash are excluded by construction.
+ */
+function construireSupportsExposition(p, fx, nezhaIbkrPositions, valeurs) {
+  const lignes = [];
+  const base = (t) => String(t || '').split('.')[0].toUpperCase();
+  const ajouter = (proprietaire, compte, pos, valeur) => {
+    if (!(valeur > 0)) return;
+    const b = base(pos.ticker);
+    lignes.push({ proprietaire, compte, ticker: pos.ticker, base: b,
+      libelle: String(pos.label || pos.ticker).replace(/\s*\(.*\)/, ''), valeur, devise: pos.currency || 'EUR',
+      parts: pos.shares, geo: pos.geo || null, classe: classeActif(pos), fonds: !!FONDS_EXPOSITION[b] || (classeActif(pos) === 'etf') });
+  };
+  (p.amine.ibkr.positions || []).forEach((pos) => ajouter('Amine', 'IBKR', pos, toEUR(pos.shares * pos.price, pos.currency, fx)));
+  (nezhaIbkrPositions || []).forEach((pos) => ajouter('Nezha', 'IBKR', pos, pos.valEUR));
+  const acn = { ticker: 'ACN', label: 'Accenture', currency: 'USD', geo: 'us', sector: 'tech' };
+  const garde = (p.amine.espp && p.amine.espp.garde && p.amine.espp.garde.courtier) || 'UBS';
+  ajouter('Amine', 'ESPP · ' + garde, { ...acn, shares: p.amine.espp.shares }, valeurs.amineEsppShares);
+  ajouter('Nezha', 'ESPP · ' + (((p.nezha.espp || {}).garde || {}).courtier || 'UBS'), { ...acn, shares: (p.nezha.espp || {}).shares || 0 }, valeurs.nezhaEsppSharesVal);
+  const sgtm = { ticker: 'SGTM', label: 'SGTM', currency: 'MAD', geo: 'morocco', sector: 'industrials' };
+  ajouter('Amine', 'Bourse de Casablanca', { ...sgtm, shares: p.amine.sgtm.shares }, valeurs.amineSgtm);
+  ajouter('Nezha', 'Bourse de Casablanca', { ...sgtm, shares: p.nezha.sgtm.shares }, valeurs.nezhaSgtm);
+  return lignes;
+}
+
+/**
+ * Turns the raw composition cache and the partial breakdowns into one model with stable issuer
+ * identities. Identity order: curated direct issuers, then ISIN, then same issuer name in the same
+ * country (share classes such as Alphabet A and C), then exchange ticker + country (Vanguard lists
+ * no ISIN), then a name that matches exactly one known issuer. Two issuers with the same name in two
+ * countries stay apart.
+ */
+export function preparerCompositions(cache, partiels) {
+  const directs = new Map(Object.values(TITRES_EXPOSITION).map(t => [t.id,t]));
+  const ids = { isin: new Map(), nomPays: new Map(), tickerPays: new Map(), nom: new Map() };
+  const noms = new Map(), nomsMixtes = new Set();
+  const enregistrer = (id, { isin, nom, cc, ticker }) => {
+    if (isin && !ids.isin.has(isin)) ids.isin.set(isin, id);
+    const cle = nom ? cleSociete(nom) : '';
+    if (cle && cc && !ids.nomPays.has(cle + '|' + cc)) ids.nomPays.set(cle + '|' + cc, id);
+    if (ticker && cc && !ids.tickerPays.has(ticker + '|' + cc)) ids.tickerPays.set(ticker + '|' + cc, id);
+    if (cle) { if (!ids.nom.has(cle)) ids.nom.set(cle, new Set()); ids.nom.get(cle).add(id); }
+  };
+  for (const [ticker, t] of Object.entries(TITRES_EXPOSITION)) {
+    noms.set(t.id, t.nom);
+    for (const isin of t.isins) enregistrer(t.id, { isin, nom: t.nom, cc: t.pays });
+    enregistrer(t.id, { nom: t.nom, cc: t.pays, ticker });
+  }
+  const resoudre = ({ isin, nom, cc, ticker }) => {
+    const cle = cleSociete(nom);
+    let id = (isin && ids.isin.get(isin)) || (cle && cc && ids.nomPays.get(cle + '|' + cc))
+      || (ticker && cc && ids.tickerPays.get(ticker + '|' + cc));
+    if (!id && !cc && cle && ids.nom.has(cle) && ids.nom.get(cle).size === 1) id = [...ids.nom.get(cle)][0];
+    if (!id) id = isin ? 'i:' + isin : 'n:' + cle + '|' + (cc || '?');
+    enregistrer(id, { isin, nom, cc, ticker });
+    // Display name: curated names win; otherwise a mixed-case issuer name (Vanguard) replaces an
+    // all-caps one (iShares, Amundi), so « Amazon.com » rather than « Amazon.Com ».
+    const mixte = /[a-z]/.test(String(nom || ''));
+    if (!noms.has(id) || (!id.startsWith('e:') && mixte && !nomsMixtes.has(id))) {
+      noms.set(id, nomAffichageSociete(nom));
+      if (mixte) nomsMixtes.add(id);
+    }
+    return id;
+  };
+
+  const fonds = {};
+  const brut = (cache && cache.fonds) || {};
+  const part = (partiels && (partiels.fonds || partiels)) || {};
+  // Funds with ISINs first, Vanguard (tickers only) next, partial top-10 names last.
+  const ordre = Object.keys(FONDS_EXPOSITION).sort((a, b) => {
+    const r = (k) => { const f = brut[k]; if (!f || f.type !== 'complete') return 3; return (f.lignes || []).some((l) => l[4]) ? 1 : 2; };
+    return r(a) - r(b);
+  });
+  for (const base of ordre) {
+    const f = brut[base];
+    // Une source invalide ne doit pas amputer le reliquat d'un autre fonds.
+    // Negative weights are legitimate on cash, FX forwards and swaps (VWCE: 129 such lines,
+    // −0.54 %), never on an equity line; the total must stay within ±0.5 pt of 100 %.
+    const colonnes = f?.colonnes || ['nom', 'poids', 'pays', 'secteur', 'isin', 'ticker', 'nature'];
+    const colonnePoids = colonnes.indexOf('poids'), colonneNature = colonnes.indexOf('nature');
+    const lignesBrutes = f?.type === 'complete' && Array.isArray(f.lignes) ? f.lignes : [];
+    const poidsBruts = lignesBrutes.map(l => Number(l?.[colonnePoids]));
+    const totalBrut = poidsBruts.reduce((s, w) => s+w, 0);
+    const poidsValides = lignesBrutes.length > 0 && poidsBruts.every((w, i) => Number.isFinite(w)
+      && (w >= 0 || lignesBrutes[i]?.[colonneNature] !== 'action'));
+    if (poidsValides && Math.abs(totalBrut - 100) <= 0.5) {
+      const col = Object.fromEntries((f.colonnes || ['nom', 'poids', 'pays', 'secteur', 'isin', 'ticker', 'nature']).map((c, i) => [c, i]));
+      const lignes = f.lignes.map((l) => {
+        const liquidite = l[col.nature] !== 'action';
+        const cc = liquidite ? null : codePays(l[col.pays]);
+        const id = liquidite ? null : resoudre({ isin: l[col.isin] || null, nom: l[col.nom], cc, ticker: l[col.ticker] || null });
+        const direct = directs.get(id);
+        return {
+          poids: Number(l[col.poids]) * (totalBrut > 100 ? 100/totalBrut : 1), liquidite, cc: direct?.pays || cc,
+          secteur: liquidite ? null : (direct?.secteur || normaliserSecteur(l[col.secteur])),
+          id,
+        };
+      });
+      fonds[base] = { type: 'complete', date: f.dateComposition, source: f.page || f.api, emetteur: f.emetteur,
+        lignes, nbLignes: lignes.length, controles: f.controles || null, recupere: f.recupere || null };
+    } else if (part[base]) {
+      const pf = part[base];
+      const liste = (k) => {
+        const l = (pf[k] || []).map(([nom, w, isin]) => ({ nom, isin, poids: Number(w) }));
+        const total = l.reduce((s, x) => s+x.poids, 0);
+        if (!(total > 0 && total <= 100.01) || l.some(x => !x.nom || x.poids < 0)) return [];
+        if (total > 100) l.forEach(x => { x.poids *= 100 / total; });
+        return l;
+      };
+      fonds[base] = { type: 'partielle', date: pf.date, source: pf.url, emetteur: 'justETF (ventilation partielle)',
+        pays: liste('pays').map((x) => ({ ...x, cc: codePays(x.nom) })),
+        secteur: liste('secteur').map((x) => ({ ...x, secteur: normaliserSecteur(x.nom) })),
+        entreprise: liste('entreprise').map((x) => ({ ...x, id: resoudre({ nom: x.nom, isin: x.isin }) })),
+        echec: f && f.erreur ? f.erreur : null };
+    } else {
+      fonds[base] = { type: 'absente', date: null, source: null };
+    }
+  }
+  // Chart.js groupe aussi sur le texte des feuilles. Donner des libellés
+  // distincts aux homonymes pour préserver leurs identités à l'affichage.
+  const comptes = new Map();
+  for (const nom of noms.values()) comptes.set(nom, (comptes.get(nom) || 0) + 1);
+  for (const [id,nom] of noms) {
+    if (comptes.get(nom) > 1 && !id.startsWith('e:')) noms.set(id, nom+' · '+(id.startsWith('i:') ? id.slice(2) : id.split('|').pop()));
+  }
+  return { fonds, noms };
+}
+
+/**
+ * Exposure rows for one owner filter, one axis and one ETF mode.
+ * @param {Array} supports   state.expositionSupports
+ * @param {Object} modele    preparerCompositions(...) — may be null in grouped mode
+ * @param {Object} opts      { proprietaire: 'both'|'amine'|'nezha', axe, decompose }
+ * @returns {{ total, totalEtf, direct, via, nonVentile, liquidites, lignes, fonds, couverture }}
+ */
+export function calculerExpositions(supports, modele, { proprietaire = 'both', axe = 'entreprise', decompose = false } = {}) {
+  const ax = EXPO_AXES.includes(axe) ? axe : 'entreprise';
+  const garde = (s) => proprietaire === 'both' || String(s.proprietaire).toLowerCase() === proprietaire;
+  const noms = (modele && modele.noms) || new Map();
+  const lignes = new Map();
+  const ajouter = (cle, libelle, valeur, contrib, special = null) => {
+    if (!valeur) return;
+    if (!lignes.has(cle)) lignes.set(cle, { cle, libelle, special, direct: 0, via: 0, nonVentile: 0, liquidites: 0, total: 0, contributions: new Map() });
+    const l = lignes.get(cle);
+    // 'support' = a fund kept whole (grouped mode): it is a holding, not an exposure through a fund.
+    l[(contrib.type === 'direct' || contrib.type === 'support') ? 'direct' : contrib.type === 'residuel' ? 'nonVentile' : contrib.type === 'liquidite' ? 'liquidites' : 'via'] += valeur;
+    l.total += valeur;
+    const k = contrib.type + '|' + contrib.base + '|' + contrib.proprietaire + '|' + contrib.compte;
+    if (!l.contributions.has(k)) l.contributions.set(k, { ...contrib, valeur: 0, poids: 0 });
+    const c = l.contributions.get(k);
+    c.valeur += valeur;
+    if (contrib.poids != null) c.poids += contrib.poids;
+  };
+  const NV = ['nv', EXPO_LIBELLES.nonVentile, 'nonVentile'], LQ = ['lq', EXPO_LIBELLES.liquidites, 'liquidites'];
+  const cleSecteur = (s) => s ? ['s:' + s, s, null] : NV;
+  const clePays = (cc) => cc ? ['p:' + cc, nomPays(cc), null] : NV;
+  const cleZone = (cc) => cc ? ['z:' + zonePays(cc), zonePays(cc), null] : NV;
+
+  // Row of a support that is not looked through (direct security, or any fund in grouped mode).
+  const cleSupport = (s) => {
+    const t = TITRES_EXPOSITION[s.base], cr = CRYPTO_EXPOSITION[s.base], fd = FONDS_EXPOSITION[s.base];
+    const special = s.classe === 'crypto' ? 'crypto' : s.classe === 'or' ? 'or' : null;
+    if (ax === 'classe') {
+      const lib = { actions: 'Actions en direct', etf: 'ETF actions (fonds détenus)', crypto: 'Crypto', or: 'Or' }[s.classe] || 'Actions en direct';
+      return ['k:' + s.classe, lib, special];
+    }
+    if (special) {
+      if (ax === 'entreprise') return [cr ? cr.id : 'x:' + s.base, cr ? cr.nom : s.libelle, special];
+      return ['x:' + special + ':' + ax, EXPO_LIBELLES[special][ax], special];
+    }
+    if (s.fonds) {
+      return ['f:' + s.base, s.base + ' · ' + (fd ? fd.nom : s.libelle), 'fonds'];
+    }
+    const cc = t ? t.pays : ({ france: 'FR', germany: 'DE', us: 'US', japan: 'JP', morocco: 'MA' }[s.geo] || null);
+    if (ax === 'entreprise') return [t ? t.id : 'x:' + s.base, t ? t.nom : s.libelle, null];
+    if (ax === 'secteur') return cleSecteur(t ? t.secteur : null);
+    if (ax === 'pays') return clePays(cc);
+    return cleZone(cc);
+  };
+
+  let total = 0, totalEtf = 0;
+  const fondsVus = new Map();
+  for (const s of (supports || [])) {
+    if (!garde(s) || !(s.valeur > 0)) continue;
+    total += s.valeur;
+    const base = { base: s.base, ticker: s.ticker, libelle: s.libelle, proprietaire: s.proprietaire, compte: s.compte };
+    if (s.fonds) {
+      totalEtf += s.valeur;
+      const f = fondsVus.get(s.base) || { base: s.base, valeur: 0 };
+      f.valeur += s.valeur; fondsVus.set(s.base, f);
+    }
+    const comp = decompose && s.fonds && modele && modele.fonds ? modele.fonds[s.base] : null;
+    if (!decompose || !s.fonds) {
+      const [cle, lib, special] = cleSupport(s);
+      ajouter(cle, lib, s.valeur, { ...base, type: decompose ? 'direct' : (s.fonds ? 'support' : 'direct'), poids: null }, special);
+      continue;
+    }
+    let reparti = 0;
+    const via = (cle, lib, special, poids, type = 'via') => {
+      const v = s.valeur * poids / 100;
+      if (!v) return;
+      reparti += v;
+      ajouter(cle, lib, v, { ...base, type, poids, date: comp && comp.date }, special);
+    };
+    if (comp && comp.type === 'complete') {
+      for (const l of comp.lignes) {
+        if (l.liquidite) { via(LQ[0], LQ[1], LQ[2], l.poids, 'liquidite'); continue; }
+        if (ax === 'entreprise') via(l.id, noms.get(l.id) || l.id, null, l.poids);
+        else if (ax === 'secteur') { const [c, lb, sp] = cleSecteur(l.secteur); via(c, lb, sp, l.poids, sp ? 'residuel' : 'via'); }
+        else if (ax === 'pays') { const [c, lb, sp] = clePays(l.cc); via(c, lb, sp, l.poids, sp ? 'residuel' : 'via'); }
+        else if (ax === 'zone') { const [c, lb, sp] = cleZone(l.cc); via(c, lb, sp, l.poids, sp ? 'residuel' : 'via'); }
+        else via('k:via', 'Actions via ETF', null, l.poids);
+      }
+    } else if (comp && comp.type === 'partielle') {
+      if (ax === 'entreprise') comp.entreprise.forEach((x) => via(x.id, noms.get(x.id) || x.nom, null, x.poids));
+      else if (ax === 'secteur') comp.secteur.forEach((x) => { const [c, lb, sp] = cleSecteur(x.secteur); via(c, lb, sp, x.poids, sp ? 'residuel' : 'via'); });
+      else if (ax === 'pays') comp.pays.forEach((x) => { const [c, lb, sp] = clePays(x.cc); via(c, lb, sp, x.poids, sp ? 'residuel' : 'via'); });
+      else if (ax === 'zone') comp.pays.forEach((x) => { const [c, lb, sp] = cleZone(x.cc); via(c, lb, sp, x.poids, sp ? 'residuel' : 'via'); });
+      // An equity fund is equity by mandate: the asset-class axis does not need its holdings.
+      else via('k:via', 'Actions via ETF', null, 100);
+    }
+    // Whatever the composition does not explain, by difference so that the fund is conserved.
+    const reste = s.valeur - reparti;
+    if (Math.abs(reste) > 1e-9) ajouter(NV[0], NV[1], reste, { ...base, type: 'residuel', poids: 100 * reste / s.valeur, date: comp && comp.date }, NV[2]);
+  }
+
+  const liste = [...lignes.values()].map((l) => ({ ...l, contributions: [...l.contributions.values()].sort((a, b) => b.valeur - a.valeur) }));
+  const ordre = (l) => (l.special === 'nonVentile' ? 2 : l.special === 'liquidites' ? 1 : 0);
+  liste.sort((a, b) => ordre(a) - ordre(b) || b.total - a.total || a.libelle.localeCompare(b.libelle, 'fr'));
+  const somme = (k) => liste.reduce((n, l) => n + l[k], 0);
+  const fondsInfo = [...fondsVus.values()].map((f) => {
+    const comp = modele && modele.fonds ? modele.fonds[f.base] : null;
+    const meta = FONDS_EXPOSITION[f.base] || {};
+    let couvert = null;
+    if (comp && comp.type === 'complete') couvert = comp.lignes.reduce((n, l) => n + l.poids, 0);
+    else if (comp && comp.type === 'partielle') {
+      const lst = ax === 'entreprise' ? comp.entreprise : ax === 'secteur' ? comp.secteur : (ax === 'classe' ? [{ poids: 100 }] : comp.pays);
+      couvert = lst.reduce((n, x) => n + x.poids, 0);
+    }
+    return { ...f, isin: meta.isin || null, nom: meta.nom || f.base, emetteur: comp ? comp.emetteur : null,
+      type: comp ? comp.type : 'absente', date: comp ? comp.date : null, source: comp ? comp.source : null, couvert };
+  }).sort((a, b) => b.valeur - a.valeur);
+  return {
+    axe: ax, decompose, proprietaire, total, totalEtf,
+    direct: somme('direct'), via: somme('via'), nonVentile: somme('nonVentile'), liquidites: somme('liquidites'),
+    lignes: liste, fonds: fondsInfo,
+  };
+}
+
+/** Rows matching a search on the row label, a ticker, a support or an account (accents and case ignored). */
+export function filtrerExpositions(lignes, requete) {
+  // Accents, case, apostrophes, dots and hyphens ignored: « loreal » finds « L’Oréal ».
+  const n = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’'`´.-]/g, '').toLowerCase();
+  const q = n(requete).trim();
+  if (!q) return lignes || [];
+  return (lignes || []).filter((l) => n(l.libelle).includes(q)
+    || l.contributions.some((c) => n(c.base).includes(q) || n(c.ticker).includes(q) || n(c.libelle).includes(q)));
+}
+
+/**
+ * Rows drawn in the treemap: the `max` largest ordinary rows, then one « Autres » row summing the
+ * rest contribution by contribution (same source keys), then the unexplained and fund-cash rows.
+ * The total is unchanged.
+ */
+export function lignesTreemapExposition(res, max = 40) {
+  const speciales = (l) => l.special === 'nonVentile' || l.special === 'liquidites';
+  const ord = res.lignes.filter((l) => !speciales(l)), spe = res.lignes.filter(speciales);
+  if (ord.length <= max + 1) return res.lignes;
+  const reste = ord.slice(max), contrib = new Map();
+  const autres = { cle: 'autres', libelle: '', special: 'autres', nb: reste.length, direct: 0, via: 0, nonVentile: 0, liquidites: 0, total: 0, contributions: [] };
+  for (const l of reste) {
+    for (const k of ['direct', 'via', 'nonVentile', 'liquidites', 'total']) autres[k] += l[k];
+    for (const c of l.contributions) {
+      const k = c.type + '|' + c.base + '|' + c.proprietaire + '|' + c.compte;
+      if (!contrib.has(k)) contrib.set(k, { ...c, valeur: 0, poids: 0 });
+      const a = contrib.get(k);
+      a.valeur += c.valeur;
+      if (c.poids != null) a.poids += c.poids;
+    }
+  }
+  autres.contributions = [...contrib.values()].sort((a, b) => b.valeur - a.valeur);
+  return [...ord.slice(0, max), autres, ...spe];
+}
+
+// Périmètre unique du portefeuille coté. Les titres mesurent les poids,
+// le coût historique mesure le latent, les soldes réconcilient la NAV.
+export function perimetreActions(state, owner='both', scope='all') {
+  const a=state.actionsView;
+  const prend = (titulaire,compte) => (owner==='both' || owner===titulaire.toLowerCase())
+    && (scope==='all' || scope===compte);
+  const plan = o => a['acnCourtier'+o]==='IBKR' ? 'ibkr' : 'espp';
+  const supports = state.expositionSupports.filter(s => prend(s.proprietaire,
+    s.base==='SGTM' ? 'maroc' : s.compte.includes('UBS') ? 'espp' : 'ibkr'));
+  const am = prend('Amine','ibkr'), nz = prend('Nezha','ibkr'), clos=prend('Amine','degiro');
+  const soldes=[];
+  const solde=(devise,montant)=>{if (montant) soldes.push({devise,montant});};
+  if (am) {
+    for (const d of ['EUR','USD','JPY','AED']) solde(d,(a['ibkrCash'+d]||0)/(state.fx[d]||1));
+  }
+  if (nz) for (const d of ['EUR','USD']) solde(d,(state.portfolio.nezha.ibkr?.['cash'+d]||0)/(state.fx[d]||1));
+  if (prend('Amine',plan('Amine'))) solde('EUR',a.esppCashEUR);
+  if (prend('Nezha',plan('Nezha'))) solde('USD',a.nezhaEsppCashEUR);
+  const somme = l => l.reduce((s,x)=>s+x.montant,0);
+  const cashCourtier = somme(soldes.filter(s=>s.montant>0));
+  const detteMarge = somme(soldes.filter(s=>s.montant<0));
+  const devisesDette = [...new Set(soldes.filter(s=>s.montant<0).map(s=>s.devise))];
+  const positions = [...(am?a.ibkrPositions:[]),...(nz?a.nezhaIbkrPositions:[])];
+  let coutTitres = positions.reduce((v,p)=>v+p.costEUR_hist,0);
+  if (prend('Amine',plan('Amine'))) coutTitres+=a.esppCostBasisEUR-a.esppCashEUR;
+  if (prend('Nezha',plan('Nezha'))) coutTitres+=a.nezhaEsppCostBasisEUR-a.nezhaEsppCashEUR;
+  const parts = (prend('Amine','maroc')?a.sgtmAmineShares:0)+(prend('Nezha','maroc')?a.sgtmNezhaShares:0);
+  coutTitres += (a.sgtmCostBasisEUR||0)*parts/(a.sgtmAmineShares+a.sgtmNezhaShares||1);
+  const valTitres=supports.reduce((t,s)=>t+s.valeur,0), plLatent=valTitres-coutTitres;
+  const depots=a.depositHistory.filter(d=>prend(d.owner, d.platform==='ESPP (UBS)'?plan(d.owner):
+    d.platform==='IBKR'?'ibkr':d.platform==='Attijari (SGTM)'?'maroc':'degiro'));
+  const baseEstimee=nz ? a.nezhaIbkrNAV-a.nezhaIbkrLatent : 0;
+  const capitalDeploye = depots.reduce((t,d)=>t+d.amountEUR,0)+baseEstimee;
+  return {owner,scope,supports,am,nz,clos,depots,baseEstimee,capitalDeploye,coutTitres,valTitres,cashCourtier,detteMarge,devisesDette,
+    plLatent,plLatentPct:coutTitres>0?100*plLatent/coutTitres:null, nav:valTitres+cashCourtier+detteMarge,
+    plRealise:(am?a.combinedRealizedPL-a.comptesClosRealizedPL:0)+(clos?a.comptesClosRealizedPL:0),dividendes:am?a.dividends:0,
+    nbTitres:new Set(supports.map(s=>s.ticker)).size,
+    libelle:({all:'Tous',ibkr:'IBKR',espp:'UBS',degiro:'Degiro + PEA',maroc:'Maroc'})[scope],
+  };
+}
+
+export function classificationTitre(ticker) {
+  const base = ticker.split('.')[0];
+  const t = TITRES_EXPOSITION[base], fd=FONDS_EXPOSITION[base];
+  return t ? {pays:nomPays(t.pays),secteur:t.secteur} : fd ? {pays:fd.expo,secteur:'ETF'} :
+    CRYPTO_EXPOSITION[base] ? {pays:'Sans pays',secteur:'Crypto'} : {};
 }

@@ -5,12 +5,13 @@
 // architecture, and palette documentation.
 // Each function receives STATE, never reads DOM for data.
 
-import { fmt, fmtAxis } from './render.js?v=625';
-import { getGrandTotal, computeExitCostsAtYear, projectNW, buildDailySnapshot, expliquerVariation, projectionSortieRueil, regrouperTreemapActions, CLASSES_ACTIF } from './engine.js?v=625';
-import { IMMO_CONSTANTS, EQUITY_HISTORY, PORTFOLIO, FX_STATIC, DESIGN_TOKENS } from './data.js?v=625';
-import { PRICE_SNAPSHOT } from './price_snapshot.js?v=625';
-import { loadSnapshots } from './api.js?v=625'; // v387 — historique NW (snapshots quotidiens, base Neon depuis v582)
-import { CASH_ACCOUNT_IDS } from './engine.js?v=625'; // v388 — labels FR de l'explorateur de séries
+import { fmt, fmtAxis } from './render.js?v=626';
+import { perimetreActions, classificationTitre, getGrandTotal, computeExitCostsAtYear, projectNW, buildDailySnapshot, expliquerVariation, projectionSortieRueil, regrouperTreemapActions, CLASSES_ACTIF } from './engine.js?v=626';
+import { SOLDES_RETROACTIFS, RELEVES_QUOTIDIENS, IMMO_CONSTANTS, EQUITY_HISTORY, PORTFOLIO, FX_STATIC, DESIGN_TOKENS } from './data.js?v=626';
+import { PRICE_SNAPSHOT } from './price_snapshot.js?v=626';
+import { loadSnapshots } from './api.js?v=626'; // v387 — historique NW (snapshots quotidiens, base Neon depuis v582)
+import { CASH_ACCOUNT_IDS } from './engine.js?v=626'; // v388 — labels FR de l'explorateur de séries
+import { afficherExposition } from './exposition.js?v=626'; // v626 (local) — Actions treemap = exposure tool
 
 let charts = {};
 let coupleSelectedCat = null;
@@ -91,10 +92,21 @@ export function rebuildAllCharts(state, view) {
   }
 
   if (view === 'actions') {
-    buildActionsGeoDonut(state);
-    buildActionsSectorDonut(state);
-    buildActionsClassDonut(state);
-    buildActionsTreemap(state);
+    const r = perimetreActions(state,window._activeOwner || 'both',window._currentScope || 'all');
+    const geo = {}, sector = {}, classes = {};
+    for (const s of r.supports) {
+      const c = classificationTitre(s.ticker);
+      for (const [m,k] of [[geo,c.pays || s.geo || 'Autres'],[sector,c.secteur || 'Autres'],[classes,s.classe]]) {
+        m[k] = (m[k] || 0)+s.valeur;
+      }
+    }
+    const vue = { ...state, expositionSupports:r.supports, actionsView:{...state.actionsView,
+      geoAllocation:geo, sectorAllocation:sector, assetClassAllocation:classes,
+      geoAllocationOwner:null, sectorAllocationOwner:null, assetClassAllocationOwner:null} };
+    buildActionsGeoDonut(vue);
+    buildActionsSectorDonut(vue);
+    buildActionsClassDonut(vue);
+    buildActionsTreemap(vue);
   }
   if (view === 'cash') {
     buildCashYieldPotential(state);
@@ -648,7 +660,7 @@ function buildActionsGeoDonut(state) {
     type: 'doughnut',
     data: {
       labels: entries.map(([k]) => labels[k] || k),
-      datasets: [{ data: entries.map(([,v]) => v), backgroundColor: entries.map(([k]) => colors[k] || '#718096'), borderWidth: 1 }]
+      datasets: [{ data: entries.map(([,v]) => v), backgroundColor: entries.map(([k],i) => colors[k] || ['#22466d','#108378','#6d28d9','#b45309','#3b82ae','#bb536a','#526b42','#8c6838','#657384'][i%9]), borderWidth: 1 }]
     },
     options: { responsive: true, maintainAspectRatio: false,
       plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 6 } },
@@ -672,7 +684,7 @@ function buildActionsSectorDonut(state) {
     type: 'doughnut',
     data: {
       labels: entries.map(([k]) => labels[k] || k),
-      datasets: [{ data: entries.map(([,v]) => v), backgroundColor: entries.map(([k]) => colors[k] || '#718096'), borderWidth: 1 }]
+      datasets: [{ data: entries.map(([,v]) => v), backgroundColor: entries.map(([k],i) => colors[k] || ['#22466d','#108378','#6d28d9','#b45309','#3b82ae','#bb536a','#526b42','#8c6838','#657384'][i%9]), borderWidth: 1 }]
     },
     options: { responsive: true, maintainAspectRatio: false,
       plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 6 } },
@@ -1688,33 +1700,23 @@ function buildNezhaTreemap(state) {
   const total = state.nezhaCategories.reduce((s, c) => s + c.total, 0);
   buildGenericTreemap('nezhaTreemap', 'nezhaTreemap', state.nezhaCategories, total, 'du NW Nezha');
 }
-let actionsTreemapMode = (() => {
-  try { const mode = localStorage.getItem('nw_actions_treemap_mode'); return ['geo', 'type', 'combined'].includes(mode) ? mode : 'geo'; }
-  catch (_) { return 'geo'; }
-})();
 export function buildActionsTreemap(state) {
-  // v378 — le toggle owner filtre aussi le treemap. 'both' → catégories inchangées.
-  const _o = (typeof window !== 'undefined' && window._activeOwner) || 'both';
-  const source = (_o !== 'both' && state.actionsCategoriesOwner && state.actionsCategoriesOwner[_o]) || state.actionsCategories;
-  const regroupement = regrouperTreemapActions(source, actionsTreemapMode);
-  const cats = regroupement.categories;
-  const total = cats.reduce((s, c) => s + c.total, 0);
-  const commandes = document.getElementById('actionsTreemapModes');
-  commandes?.querySelectorAll('button[data-treemap-mode]').forEach(btn => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.treemapMode === actionsTreemapMode));
-    if (btn.dataset.bound) return;
-    btn.dataset.bound = 'true';
-    btn.addEventListener('click', () => {
-      actionsTreemapMode = btn.dataset.treemapMode;
-      try { localStorage.setItem('nw_actions_treemap_mode', actionsTreemapMode); } catch (_) { /* préférence facultative */ }
-      buildActionsTreemap(_state || state);
-    });
-  });
-  const legende = document.getElementById('actionsTreemapDescription');
-  if (legende) legende.textContent = (actionsTreemapMode === 'combined' ? 'Zone → type d’actif → position.'
-    : actionsTreemapMode === 'type' ? 'Actions, ETF et crypto, puis les positions.' : 'Pays ou zone, puis les positions.')
-    + ' Crypto inclut IBIT et ETHA ; les ETF diversifiés gardent leur zone d’exposition.';
-  buildGenericTreemap('actionsTreemap', 'actionsTreemap', cats, total, 'du portefeuille', regroupement.groups);
+  // v626 (local) — the Actions treemap is drawn by the exposure tool (js/exposition.js): one
+  // computation for the treemap and the table, owner toggle honoured, ETFs grouped or looked
+  // through. The pre-v626 groupings map onto its axes (geo → Pays, type → Classe d'actif,
+  // combined → Zone). If the tool fails, fall back to the previous country grouping.
+  try {
+    afficherExposition(state);
+  } catch (e) {
+    console.error('[exposition] treemap fallback', e);
+    const canvas = document.getElementById('actionsTreemap');
+    try { if (canvas && Chart.getChart(canvas)) Chart.getChart(canvas).destroy(); } catch (_) { /* nothing drawn */ }
+    const _o = (typeof window !== 'undefined' && window._activeOwner) || 'both';
+    const source = (_o !== 'both' && state.actionsCategoriesOwner && state.actionsCategoriesOwner[_o]) || state.actionsCategories;
+    const regroupement = regrouperTreemapActions(source, 'geo');
+    const cats = regroupement.categories;
+    buildGenericTreemap('actionsTreemap', 'actionsTreemap', cats, cats.reduce((s, c) => s + c.total, 0), 'du portefeuille', regroupement.groups);
+  }
 }
 
 // ============ AMORTIZATION CHART ============
@@ -2995,7 +2997,7 @@ function computeAbsoluteTooltipPerOwnerESPP(chartLabels, navESPPAmine, navESPPNe
 // ══════════════════════════════════════════════════════════════════════════════════════════
 // FILTRE PAR PROPRIÉTAIRE (v374) — source unique de la combinaison owner, partagée graphe + KPIs
 // ══════════════════════════════════════════════════════════════════════════════════════════
-// Règles (identiques au filtre inline du graphe, charts.js §owner) : IBKR + Degiro = 100% Amine ;
+// Règles (identiques au filtre inline du graphe, charts.js §owner) : IBKR par compte, Degiro = 100% Amine ;
 // ESPP = séries par-owner (pas un ratio) ; SGTM = proportionnel aux parts (50/50).
 // GARANTIE ANTI-RÉGRESSION : owner==='both' → renvoie null ⇒ les appelants gardent leur chemin
 // « both » actuel (byte-identique à v373). Toute la logique owner est layerée par-dessus.
@@ -3005,14 +3007,63 @@ function computeAbsoluteTooltipPerOwnerESPP(chartLabels, navESPPAmine, navESPPNe
 // lot (contributions, décote, FRAC) ; seul l'objet AFFICHÉ range la part d'Amine dans les séries IBKR,
 // sur tout l'historique, et ne laisse dans les séries « ESPP » (bouton UBS) que ce qui est encore chez
 // UBS. Sommes, total et invariants inchangés. Copies uniquement : les séries de calcul (TWR) ne
-// bougent pas. Nezha : son ACN reste dans la série UBS tant que son propre compte IBKR n'est pas dans
-// le graphe (la série « ibkr » est celle du compte d'Amine).
+// bougent pas. Le plan salarié de Nezha reste chez UBS.
 // ══════════════════════════════════════════════════════════════════════════════════════════
 function acnAmineChezIBKR() {
   return !!(PORTFOLIO.amine && PORTFOLIO.amine.espp && PORTFOLIO.amine.espp.garde
     && PORTFOLIO.amine.espp.garde.courtier === 'IBKR');
 }
+// Le compte de Nezha n'a pas de journal complet de versements. La base engagée
+// suit le coût des lignes + le solde connu, comme dans computeActionsView.
+// Le premier constat d'un actif ne doit jamais créer une performance de sa valeur.
+export function historiqueIbkrNezha(compte, date, prix, taux) {
+  if (!compte) return { nav: 0, base: 0 };
+  const depuis = compte._lastUpdate;
+  let nav = 0, base = 0;
+  for (const p of compte.positions || []) {
+    const trades = (compte.trades || []).filter(t => t.ticker === p.ticker);
+    // Une ligne sans historique (action IBKR) apparaît au premier relevé connu.
+    const q = trades.length ? trades.filter(t => t.date <= date).reduce((n,t) =>
+      n + (t.type === 'buy' ? t.qty : t.type === 'sell' ? -t.qty : 0), 0)
+      : date >= (p.premierConstat || depuis) ? p.shares : 0;
+    if (!(q > 0)) continue;
+    const fx = taux(p.currency, date);
+    const cours = prix(p.ticker, date);
+    const achats = trades.filter(t => t.type === 'buy' && t.date <= date && t.fxRate > 0);
+    const natif = achats.reduce((n,t) => n + (t.cost || t.qty*t.price), 0);
+    const eur = achats.reduce((n,t) => n + (t.cost || t.qty*t.price)/t.fxRate, 0);
+    const cout = q*p.costBasis/(eur ? natif/eur : fx);
+    base += cout;
+    nav += cours > 0 ? q*cours/fx : cout;
+  }
+  const soldes = Object.entries(compte.historiqueCashEUR || {}).filter(([d]) => d <= date).sort();
+  const cash = date >= depuis ? (compte.cashEUR || 0) + (compte.cashUSD || 0)/taux('USD',date)
+    : (soldes.at(-1)?.[1] || 0);
+  return { nav: nav + cash, base: base + cash };
+}
+
+// Rattachement unique après le calcul des séries Amine. Les séries longues
+// utilisent les mêmes points, sans jamais réinjecter le compte dans la simulation.
+function inclureCompteNezha(d) {
+  const nz = d.ibkrValuesNezha;
+  if (!nz || d._inclutNezha) return d;
+  const base = d.baseIBKRNezha;
+  const pl = nz.map((v,i) => v - base[i]);
+  const plus = (a,b) => (a || []).map((v,i) => v + b[i]);
+  const dep = d._isEquityHistory ? base : base.map(x => x - (base[0] || 0));
+  const t = d._absoluteTooltip;
+  return { ...d, _inclutNezha: true,
+    ibkrValues: plus(d.ibkrValues,nz), totalValues: plus(d.totalValues,nz),
+    plValuesIBKRNezha: pl, plValuesIBKR: plus(d.plValuesIBKR,pl), plValuesTotal: plus(d.plValuesTotal,pl),
+    cumDepositsIBKRNezha: dep, cumDepositsAtPoint: plus(d.cumDepositsAtPoint,dep),
+    cumDepositsAtPointTotal: plus(d.cumDepositsAtPointTotal,dep),
+    _absoluteTooltip: { ...t, absDepsIBKR: plus(t.absDepsIBKR,base), absDepsTotal: plus(t.absDepsTotal,base),
+      absPLIBKR: plus(t.absPLIBKR,pl), absPLTotal: plus(t.absPLTotal,pl) },
+  };
+}
+
 function regrouperParCourtier(d) {
+  if (d) d = inclureCompteNezha(d);
   if (!d || !acnAmineChezIBKR() || d._regroupeCourtier) return d;
   const plus = (a, b) => (a || []).map((v, i) => Math.round((v || 0) + ((b && b[i]) || 0)));
   const moins = (a, b) => (a || []).map((v, i) => Math.round((v || 0) - ((b && b[i]) || 0)));
@@ -3050,7 +3101,6 @@ function ownerRatios(owner) {
   const aS = PORTFOLIO.amine?.sgtm?.shares || 32;
   const nS = PORTFOLIO.nezha?.sgtm?.shares || 32;
   return {
-    ibkr: owner === 'amine' ? 1 : 0,
     degiro: owner === 'amine' ? 1 : 0,
     sgtm: (owner === 'amine' ? aS : nS) / (aS + nS),
   };
@@ -3067,6 +3117,9 @@ function ownerEsppArrays(data, owner) {
 window.ownerScopedSeries = function ownerScopedSeries(data, scope, owner) {
   if (!data || !owner || owner === 'both') return null; // ← court-circuit « both » = zéro régression
   const r = ownerRatios(owner), e = ownerEsppArrays(data, owner);
+  const part = (t,n) => (t || []).map((v,i) => owner === 'nezha' ? (n?.[i] || 0) : v - (n?.[i] || 0));
+  const ib = { nav: part(data.ibkrValues,data.ibkrValuesNezha), pl: part(data.plValuesIBKR,data.plValuesIBKRNezha),
+    cumDeposits: part(data.cumDepositsAtPoint,data.cumDepositsIBKRNezha) };
   const sc = (arr, k) => (arr || []).map(v => Math.round((v || 0) * k));
   switch (scope) {
     case 'espp':   return { nav: e.nav || [], pl: e.pl || [], cumDeposits: e.dep || [] };
@@ -3075,14 +3128,14 @@ window.ownerScopedSeries = function ownerScopedSeries(data, scope, owner) {
     case 'all': { // somme élément-par-élément — miroir exact des lignes du graphe (slicedTotal/slicedPLTotal)
       const N = (data.labels || []).length, nav = [], pl = [], dep = [];
       for (let i = 0; i < N; i++) {
-        nav[i] = Math.round((data.ibkrValues?.[i] || 0) * r.ibkr) + (e.nav?.[i] || 0) + Math.round((data.sgtmValues?.[i] || 0) * r.sgtm) + Math.round((data.degiroValues?.[i] || 0) * r.degiro);
-        pl[i]  = Math.round((data.plValuesIBKR?.[i] || 0) * r.ibkr) + (e.pl?.[i] || 0) + Math.round((data.plValuesSGTM?.[i] || 0) * r.sgtm) + Math.round((data.plValuesDegiro?.[i] || 0) * r.degiro);
-        dep[i] = Math.round((data.cumDepositsAtPoint?.[i] || 0) * r.ibkr) + (e.dep?.[i] || 0) + Math.round((data.cumDepositsSGTM?.[i] || 0) * r.sgtm) + Math.round((data.cumDepositsDegiro?.[i] || 0) * r.degiro);
+        nav[i] = (ib.nav[i] || 0) + (e.nav?.[i] || 0) + Math.round((data.sgtmValues?.[i] || 0) * r.sgtm) + Math.round((data.degiroValues?.[i] || 0) * r.degiro);
+        pl[i]  = (ib.pl[i] || 0) + (e.pl?.[i] || 0) + Math.round((data.plValuesSGTM?.[i] || 0) * r.sgtm) + Math.round((data.plValuesDegiro?.[i] || 0) * r.degiro);
+        dep[i] = (ib.cumDeposits[i] || 0) + (e.dep?.[i] || 0) + Math.round((data.cumDepositsSGTM?.[i] || 0) * r.sgtm) + Math.round((data.cumDepositsDegiro?.[i] || 0) * r.degiro);
       }
       return { nav, pl, cumDeposits: dep };
     }
     case 'ibkr': default:
-      return { nav: sc(data.ibkrValues, r.ibkr), pl: sc(data.plValuesIBKR, r.ibkr), cumDeposits: sc(data.cumDepositsAtPoint, r.ibkr) };
+      return ib;
   }
 };
 
@@ -3139,41 +3192,16 @@ export function renderPortfolioChart(overrides = {}) {
 
   if (slicedLabels.length === 0) return;
 
-  // v276: Owner filter (Amine / Nezha / Both)
-  // ESPP: uses per-owner NAV/P&L computed from actual lots (different shapes per owner).
-  // SGTM: proportional 50/50 (same shares, same cost basis, same dates — ratio is correct).
-  // IBKR & Degiro: 100% Amine.
   const owner = window._activeOwner || 'both';
+  const ibOwner = window.ownerScopedSeries(data,'ibkr',owner);
   if (owner !== 'both') {
-    // SGTM ratio (proportional is correct for SGTM — same purchase date/price for both owners)
-    const amineSGTMShares = PORTFOLIO.amine?.sgtm?.shares || 32;
-    const nezhaSGTMShares = PORTFOLIO.nezha?.sgtm?.shares || 32;
-    const totalSGTMShares = amineSGTMShares + nezhaSGTMShares;
-    const sgtmRatio = owner === 'amine'
-      ? amineSGTMShares / totalSGTMShares
-      : nezhaSGTMShares / totalSGTMShares;
-    const ibkrRatio = owner === 'amine' ? 1 : 0;
-    const degiroRatio = owner === 'amine' ? 1 : 0;
-
-    // Per-owner ESPP: use actual per-owner arrays instead of proportional ratio
-    const ownerESPPValues = owner === 'amine'
-      ? (data.esppValuesAmine || []).slice(startIdx)
-      : (data.esppValuesNezha || []).slice(startIdx);
-    const ownerPLESPP = owner === 'amine'
-      ? (data.plValuesESPPAmine || []).slice(startIdx)
-      : (data.plValuesESPPNezha || []).slice(startIdx);
-
-    for (let i = 0; i < slicedLabels.length; i++) {
-      slicedIBKR[i] = Math.round(slicedIBKR[i] * ibkrRatio);
-      slicedESPP[i] = ownerESPPValues[i] || 0;  // v276: actual per-owner value
-      slicedSGTM[i] = Math.round((slicedSGTM[i] || 0) * sgtmRatio);
-      slicedDegiro[i] = Math.round((slicedDegiro[i] || 0) * degiroRatio);
-      slicedTotal[i] = slicedIBKR[i] + slicedESPP[i] + slicedSGTM[i] + slicedDegiro[i];
-      slicedPLIBKR[i] = Math.round((slicedPLIBKR[i] || 0) * ibkrRatio);
-      slicedPLESPP[i] = ownerPLESPP[i] || 0;  // v276: actual per-owner P&L
-      slicedPLSGTM[i] = Math.round((slicedPLSGTM[i] || 0) * sgtmRatio);
-      slicedPLDegiro[i] = Math.round((slicedPLDegiro[i] || 0) * degiroRatio);
-      slicedPLTotal[i] = slicedPLIBKR[i] + slicedPLESPP[i] + slicedPLSGTM[i] + slicedPLDegiro[i];
+    for (const [k,values,pl] of [['ibkr',slicedIBKR,slicedPLIBKR],['espp',slicedESPP,slicedPLESPP],
+      ['maroc',slicedSGTM,slicedPLSGTM],['degiro',slicedDegiro,slicedPLDegiro],['all',slicedTotal,slicedPLTotal]]) {
+      const part = k === 'ibkr' ? ibOwner : window.ownerScopedSeries(data,k,owner);
+      for (let i = 0; i < slicedLabels.length; i++) {
+        values[i] = part.nav[startIdx+i] || 0;
+        pl[i] = part.pl[startIdx+i] || 0;
+      }
     }
   }
 
@@ -3267,53 +3295,9 @@ export function renderPortfolioChart(overrides = {}) {
   const plEUR = plForTitle;
   // Compute % relative to start NAV + cumulative deposits (= capital deployed)
   const slicedCumDep = displayMode !== 'pl' ? (() => {
-    let depSeries;
-    // v276: Use per-owner ESPP deposits when owner filter is active
-    if (owner !== 'both' && (scope === 'espp' || scope === 'all')) {
-      const ownerESPPDeps = owner === 'amine'
-        ? (data.cumDepositsESPPAmine || []).slice(startIdx)
-        : (data.cumDepositsESPPNezha || []).slice(startIdx);
-      if (scope === 'espp') {
-        depSeries = ownerESPPDeps;
-      } else {
-        // 'all' scope: IBKR + per-owner ESPP + SGTM ratio + Degiro
-        const ibkrDeps = (data.cumDepositsAtPoint || []).slice(startIdx);
-        const sgtmDeps = (data.cumDepositsSGTM || []).slice(startIdx);
-        const ibkrRatio = owner === 'amine' ? 1 : 0;
-        const sgtmRatio = owner === 'amine'
-          ? (PORTFOLIO.amine?.sgtm?.shares || 32) / ((PORTFOLIO.amine?.sgtm?.shares || 32) + (PORTFOLIO.nezha?.sgtm?.shares || 32))
-          : (PORTFOLIO.nezha?.sgtm?.shares || 32) / ((PORTFOLIO.amine?.sgtm?.shares || 32) + (PORTFOLIO.nezha?.sgtm?.shares || 32));
-        depSeries = ownerESPPDeps.map((v, i) =>
-          (ibkrDeps[i] || 0) * ibkrRatio + v + (sgtmDeps[i] || 0) * sgtmRatio
-        );
-      }
-    } else {
-      switch (scope) {
-        case 'espp': depSeries = (data.cumDepositsESPP || []).slice(startIdx); break;
-        case 'maroc': depSeries = (data.cumDepositsSGTM || []).slice(startIdx); break;
-        case 'degiro': depSeries = (data.cumDepositsDegiro || []).slice(startIdx); break;
-        case 'all': depSeries = (data.cumDepositsAtPointTotal || []).slice(startIdx); break;
-        case 'ibkr': default: depSeries = (data.cumDepositsAtPoint || []).slice(startIdx); break;
-      }
-      // BUG-046 (v297): apply owner ratio for non-ESPP scopes. Previously the per-owner filter
-      // only fired when scope was espp/all, so selecting Nezha + IBKR/SGTM/Degiro fed the header
-      // capitalDeployed the full couple-level deposits while refValue was owner-filtered — plPct
-      // wildly off. IBKR/Degiro are Amine-only; SGTM splits by share ratio.
-      if (owner !== 'both' && depSeries) {
-        let ownerRatio = 1;
-        if (scope === 'ibkr' || scope === 'degiro') {
-          ownerRatio = owner === 'amine' ? 1 : 0;
-        } else if (scope === 'maroc') {
-          const aSh = (PORTFOLIO.amine?.sgtm?.shares || 32);
-          const nSh = (PORTFOLIO.nezha?.sgtm?.shares || 32);
-          const total = aSh + nSh;
-          ownerRatio = total > 0 ? (owner === 'amine' ? aSh / total : nSh / total) : 0;
-        }
-        if (ownerRatio !== 1) {
-          depSeries = depSeries.map(v => (v || 0) * ownerRatio);
-        }
-      }
-    }
+    const part = window.ownerScopedSeries(data,scope,owner);
+    const depSeries = (part?.cumDeposits || ({espp:data.cumDepositsESPP,maroc:data.cumDepositsSGTM,
+      degiro:data.cumDepositsDegiro,all:data.cumDepositsAtPointTotal})[scope] || data.cumDepositsAtPoint || []).slice(startIdx);
     return depSeries;
   })() : null;
   const depositsInPeriod = slicedCumDep && slicedCumDep.length > 0
@@ -3486,11 +3470,11 @@ export function renderPortfolioChart(overrides = {}) {
 
   // ── Period-relative references (for hover tooltip — must match chart line) ──
   const chartLabelsRef = data.labels;
-  const plIBKR = data.plValuesIBKR;
+  const plIBKR = ibOwner?.pl || data.plValuesIBKR;
   const plTotal = data.plValuesTotal;
   const plESPP = data.plValuesESPP;
   const plSGTM = data.plValuesSGTM;
-  const navIBKR = data.ibkrValues;
+  const navIBKR = ibOwner?.nav || data.ibkrValues;
   const navTotal = data.totalValues;
   const navESPP = data.esppValues;
   const navSGTM = data.sgtmValues;
@@ -3505,12 +3489,12 @@ export function renderPortfolioChart(overrides = {}) {
 
   // ── ABSOLUTE lifetime references (for click detail panel — P&L = NAV − Déposé) ──
   const abs = data._absoluteTooltip || {};
-  const absPlIBKR = abs.absPLIBKR || plIBKR;
+  const absPlIBKR = ibOwner?.pl || abs.absPLIBKR || plIBKR;
   const absPlTotal = abs.absPLTotal || plTotal;
   const absPlESPP = abs.absPLESPP || plESPP;
   const absPlSGTM = abs.absPLSGTM || plSGTM;
   const absPlDegiro = abs.absPLDegiro || plDegiro;
-  const absCumDepsIBKR = abs.absDepsIBKR || cumDepsIBKR;
+  const absCumDepsIBKR = ibOwner ? navIBKR.map((v,i) => v - absPlIBKR[i]) : abs.absDepsIBKR || cumDepsIBKR;
   const absCumDepsTotal = abs.absDepsTotal || cumDepsTotal;
   const absCumDepsESPP = abs.absDepsESPP || cumDepsESPP;
   const absCumDepsSGTM = abs.absDepsSGTM || cumDepsSGTM;
@@ -3533,7 +3517,7 @@ export function renderPortfolioChart(overrides = {}) {
 
     // Use ABSOLUTE lifetime data for the click detail panel
     // v276: use per-owner ESPP arrays (not ratios) for true owner-specific data
-    let _oIR = 1, _oDR = 1, _oSR = 1;
+    let _oDR = 1, _oSR = 1;
     if (owner !== 'both') {
       // v488 (audit) — `window.PORTFOLIO` n'a jamais existé (PORTFOLIO est importé en tête de
       // module) : les 6 lectures retombaient sur le fallback 32/32, figeant la répartition SGTM
@@ -3542,11 +3526,10 @@ export function renderPortfolioChart(overrides = {}) {
       const _asS = PORTFOLIO?.amine?.sgtm?.shares || 32;
       const _nsS = PORTFOLIO?.nezha?.sgtm?.shares || 32;
       _oSR = owner === 'amine' ? _asS / (_asS + _nsS) : _nsS / (_asS + _nsS);
-      _oIR = owner === 'amine' ? 1 : 0;
       _oDR = owner === 'amine' ? 1 : 0;
     }
     const _r = v => Math.round(v);
-    // v276: ESPP uses per-owner actual arrays; IBKR/Degiro/SGTM use ratios (correct for those)
+    // IBKR et ESPP sont ventilés séparément pour chaque titulaire.
     const absPerOwner = data._absoluteTooltipPerOwner || {};
     const ownerESPPNav = owner !== 'both'
       ? (owner === 'amine' ? (data.esppValuesAmine || navESPP) : (data.esppValuesNezha || navESPP))
@@ -3557,11 +3540,11 @@ export function renderPortfolioChart(overrides = {}) {
     const ownerESPPDep = owner !== 'both'
       ? (owner === 'amine' ? (absPerOwner.absDepsESPPAmine || absCumDepsESPP) : (absPerOwner.absDepsESPPNezha || absCumDepsESPP))
       : absCumDepsESPP;
-    const nav = { degiro: _r((navDegiro[idx]||0)*_oDR), espp: _r(ownerESPPNav[idx]||0), ibkr: _r((navIBKR[idx]||0)*_oIR), sgtm: _r((navSGTM[idx]||0)*_oSR) };
+    const nav = { degiro: _r((navDegiro[idx]||0)*_oDR), espp: _r(ownerESPPNav[idx]||0), ibkr: _r((navIBKR[idx]||0)), sgtm: _r((navSGTM[idx]||0)*_oSR) };
     nav.total = nav.ibkr + nav.espp + nav.sgtm + nav.degiro;
-    const pl = { degiro: _r((absPlDegiro[idx]||0)*_oDR), espp: _r(ownerESPPPl[idx]||0), ibkr: _r((absPlIBKR[idx]||0)*_oIR), sgtm: _r((absPlSGTM[idx]||0)*_oSR) };
+    const pl = { degiro: _r((absPlDegiro[idx]||0)*_oDR), espp: _r(ownerESPPPl[idx]||0), ibkr: _r((absPlIBKR[idx]||0)), sgtm: _r((absPlSGTM[idx]||0)*_oSR) };
     pl.total = pl.ibkr + pl.espp + pl.sgtm + pl.degiro;
-    const dep = { degiro: _r((absCumDepsDegiro[idx]||0)*_oDR), espp: _r(ownerESPPDep[idx]||0), ibkr: _r((absCumDepsIBKR[idx]||0)*_oIR), sgtm: _r((absCumDepsSGTM[idx]||0)*_oSR) };
+    const dep = { degiro: _r((absCumDepsDegiro[idx]||0)*_oDR), espp: _r(ownerESPPDep[idx]||0), ibkr: _r((absCumDepsIBKR[idx]||0)), sgtm: _r((absCumDepsSGTM[idx]||0)*_oSR) };
     dep.total = dep.ibkr + dep.espp + dep.sgtm + dep.degiro;
 
     const fmtPL = v => (v >= 0 ? '+' : '') + fmt(v);
@@ -3645,7 +3628,6 @@ export function renderPortfolioChart(overrides = {}) {
         const _asS = PORTFOLIO?.amine?.sgtm?.shares || 32;
         const _nsS = PORTFOLIO?.nezha?.sgtm?.shares || 32;
         const _oSR = owner === 'amine' ? _asS / (_asS + _nsS) : _nsS / (_asS + _nsS);
-        const _oIR = owner === 'amine' ? 1 : 0;
         const _oDR = owner === 'amine' ? 1 : 0;
         // Per-owner ESPP from actual per-owner arrays
         const _ownerESPPNav = owner === 'amine' ? (data.esppValuesAmine || []) : (data.esppValuesNezha || []);
@@ -3660,11 +3642,11 @@ export function renderPortfolioChart(overrides = {}) {
         else if (scope === 'degiro') { nav *= _oDR; pl *= _oDR; absPl *= _oDR; absDep *= _oDR; }
         else if (scope === 'all') {
           // Recompute total from per-platform owner-filtered values (ESPP from per-owner arrays)
-          nav = Math.round((navIBKR[idx]||0)*_oIR + (_ownerESPPNav[idx]||0) + (navSGTM[idx]||0)*_oSR + (navDegiro[idx]||0)*_oDR);
-          pl = Math.round((plIBKR[idx]||0)*_oIR + (_ownerESPPPl[idx]||0) + (plSGTM[idx]||0)*_oSR + (plDegiro[idx]||0)*_oDR);
-          absPl = Math.round((absPlIBKR[idx]||0)*_oIR + (_ownerAbsPlESPP[idx]||0) + (absPlSGTM[idx]||0)*_oSR + (absPlDegiro[idx]||0)*_oDR);
-          absDep = Math.round((absCumDepsIBKR[idx]||0)*_oIR + (_ownerAbsDepESPP[idx]||0) + (absCumDepsSGTM[idx]||0)*_oSR + (absCumDepsDegiro[idx]||0)*_oDR);
-        } else { nav *= _oIR; pl *= _oIR; absPl *= _oIR; absDep *= _oIR; }
+          nav = Math.round((navIBKR[idx]||0) + (_ownerESPPNav[idx]||0) + (navSGTM[idx]||0)*_oSR + (navDegiro[idx]||0)*_oDR);
+          pl = Math.round((plIBKR[idx]||0) + (_ownerESPPPl[idx]||0) + (plSGTM[idx]||0)*_oSR + (plDegiro[idx]||0)*_oDR);
+          absPl = Math.round((absPlIBKR[idx]||0) + (_ownerAbsPlESPP[idx]||0) + (absPlSGTM[idx]||0)*_oSR + (absPlDegiro[idx]||0)*_oDR);
+          absDep = Math.round((absCumDepsIBKR[idx]||0) + (_ownerAbsDepESPP[idx]||0) + (absCumDepsSGTM[idx]||0)*_oSR + (absCumDepsDegiro[idx]||0)*_oDR);
+        }
         nav = Math.round(nav); pl = Math.round(pl); absPl = Math.round(absPl); absDep = Math.round(absDep);
       }
 
@@ -3686,17 +3668,16 @@ export function renderPortfolioChart(overrides = {}) {
           const _asS = PORTFOLIO?.amine?.sgtm?.shares || 32;
           const _nsS = PORTFOLIO?.nezha?.sgtm?.shares || 32;
           const _oSR = owner === 'amine' ? _asS / (_asS + _nsS) : _nsS / (_asS + _nsS);
-          const _oIR = owner === 'amine' ? 1 : 0;
-          const _oDR = owner === 'amine' ? 1 : 0;
+            const _oDR = owner === 'amine' ? 1 : 0;
           const _ownerESPPNav = owner === 'amine' ? (data.esppValuesAmine || []) : (data.esppValuesNezha || []);
           switch (scope) {
             case 'espp':  startV = _ownerESPPNav[startIdx] || 0; break;
             case 'maroc': startV = Math.round((navSGTM[startIdx] || 0) * _oSR); break;
             case 'degiro': startV = Math.round((navDegiro[startIdx] || 0) * _oDR); break;
             case 'all':
-              startV = Math.round((navIBKR[startIdx]||0)*_oIR + (_ownerESPPNav[startIdx]||0) + (navSGTM[startIdx]||0)*_oSR + (navDegiro[startIdx]||0)*_oDR);
+              startV = Math.round((navIBKR[startIdx]||0) + (_ownerESPPNav[startIdx]||0) + (navSGTM[startIdx]||0)*_oSR + (navDegiro[startIdx]||0)*_oDR);
               break;
-            default: startV = Math.round((navIBKR[startIdx] || 0) * _oIR); break;
+            default: startV = Math.round((navIBKR[startIdx] || 0)); break;
           }
         }
         if (!startV) startV = nav; // fallback to prevent NaN
@@ -3897,7 +3878,9 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
   // Tolérance 25 % : le plus petit facteur étant 2, un écart close-vs-exécution
   // normal (< 10 %) ne peut jamais déclencher de faux positif.
   const SPLIT_FACTORS = [2, 3, 4, 5, 6, 7, 8, 10, 12, 15, 20, 25, 50, 100];
-  function splitUnitFactor(ticker, date, price) {
+  function splitUnitFactor(ticker, date, price, splitFactor) {
+    // La parité renseignée dans le journal prime sur un ratio de cours approximatif.
+    if (Number.isFinite(splitFactor) && splitFactor > 0) return 1 / splitFactor;
     if (!(price > 0)) return 1;
     const close = getClose(ticker, date, true);
     if (close == null || !(close > 0)) return 1;
@@ -3927,7 +3910,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
       if (!startHoldings[yahoo]) startHoldings[yahoo] = { shares: 0, currency: t.currency };
       // v471 (BUG-089) : mêmes unités que la simulation — un trade en unités
       // pré-split est converti vers la base Yahoo ajustée via le facteur partagé.
-      const f = splitUnitFactor(yahoo, t.date, t.price);
+      const f = splitUnitFactor(yahoo, t.date, t.price, t.splitFactor);
       if (t.type === 'buy') startHoldings[yahoo].shares -= t.qty / f;
       else if (t.type === 'sell') startHoldings[yahoo].shares += t.qty / f;
     });
@@ -3982,10 +3965,10 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
 
   function getFxRate(currency, date) {
     if (currency === 'EUR') return 1;
-    const fxMap = { USD: 'usd', JPY: 'jpy', MAD: 'mad' };
+    const fxMap = { USD: 'usd', JPY: 'jpy', MAD: 'mad', AED: 'aed' };
     const fxKey = fxMap[currency];
     const fxData = fxKey ? historicalData.fx[fxKey] : null;
-    const fallbacks = { USD: fxStatic.USD || 1.04, JPY: fxStatic.JPY || 161, MAD: fxStatic.MAD || 10.85 };
+    const fallbacks = { AED: fxStatic.AED || 4, USD: fxStatic.USD || 1.04, JPY: fxStatic.JPY || 161, MAD: fxStatic.MAD || 10.85 };
     if (!fxData) return fallbacks[currency] || 1;
     const idx = fxData.dates.indexOf(date);
     if (idx >= 0 && fxData.closes[idx]) return fxData.closes[idx];
@@ -4136,7 +4119,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     const yahoo = reverseMap[t.ticker] || t.ticker;
     allEvents.push({
       date: t.date, eventType: t.type, ticker: yahoo, currency: t.currency,
-      qty: t.qty, cost: t.cost, proceeds: t.proceeds,
+      qty: t.qty, cost: t.cost, proceeds: t.proceeds, splitFactor: t.splitFactor,
       price: t.price, commission: t.commission || 0,
     });
   });
@@ -4216,6 +4199,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
   let cashEUR = IBKR_EUR_START;
   let cashUSD = IBKR_USD_START;
   let cashJPY = IBKR_JPY_START;
+  let cashAED = 0;
   let eventIdx = 0;
 
   const chartLabels = [];
@@ -4266,7 +4250,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     for (const e of allEvents) {
       if (e.eventType !== 'buy' && e.eventType !== 'sell') continue;
       if (!(e.price > 0) || !(e.qty > 0)) continue;
-      const f = splitUnitFactor(e.ticker, e.date, e.price);
+      const f = splitUnitFactor(e.ticker, e.date, e.price, e.splitFactor);
       if (f !== 1) {
         e.qty = e.qty / f;
         e.price = e.price * f;
@@ -4339,19 +4323,16 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
           // AED→EUR conversion: user deposits AED then buys EUR
           // IBKR statement shows positive qty = EUR bought (paying AED)
           // So this ADDS to cashEUR (buying EUR with AED)
-          // AED cash is not tracked in the chart (goes to 0 after conversion)
+          cashAED -= (e.targetAmount || e.qty * e.price);
           cashEUR += e.qty;
           cashEUR += comm;
         }
 
       } else if (e.eventType === 'deposit') {
-        if (e.currency && e.currency !== 'EUR') {
-          // Non-EUR deposits (e.g. AED): don't add to cashEUR directly.
-          // The corresponding FX conversion trade (EUR.AED) handles the EUR credit.
-          // This avoids double-counting.
-        } else {
-          cashEUR += e.amount;
-        }
+        if (e.currency === 'USD') cashUSD += e.amount;
+        else if (e.currency === 'JPY') cashJPY += e.amount;
+        else if (e.currency === 'AED') cashAED += e.amount;
+        else if (e.currency === 'EUR') cashEUR += e.amount;
 
       } else if (e.eventType === 'cost') {
         // Interest, FTT, dividends — affect cash in respective currencies
@@ -4384,7 +4365,32 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     // Cash value in EUR
     const fxUSD = getFxRate('USD', date);
     const fxJPY = getFxRate('JPY', date);
-    const cashValue = cashEUR + cashUSD / fxUSD + cashJPY / fxJPY;
+    // Soldes natifs datés prioritaires. Un relevé remplace le solde simulé,
+    // sans devenir un flux ou un gain de change. Rien n'est reporté en arrière.
+    const solde = (dev, sim) => {
+      const id = 'ibkr_cash_' + dev.toLowerCase();
+      const compte = portfolio.amine.ibkr;
+      const releve = RELEVES_QUOTIDIENS[id];
+      if (releve && date >= releve.du && date <= releve.au) {
+        const jour = Object.keys(releve.soldes).filter(j => j <= date).sort().at(-1);
+        if (jour) sim = releve.soldes[jour];
+      }
+      const borne = SOLDES_RETROACTIFS[id]?.find(b => !b.avantVersion && date >= b.du && date <= b.au);
+      if (borne && Number.isFinite(borne.natif)) sim = borne.natif;
+      const observe = portfolio.provenanceSoldes?.[id]?.le || compte.cashObserveLe;
+      if (observe && date >= observe && !compte.trades?.some(t => t.date > observe && t.date <= date)
+          && !compte.deposits?.some(t => t.date > observe && t.date <= date)
+          && !compte.costs?.some(t => t.date > observe && t.date <= date)) {
+        return compte['cash'+dev] ?? sim;
+      }
+      return sim;
+    };
+    cashEUR = solde('EUR',cashEUR);
+    cashJPY = solde('JPY',cashJPY);
+    cashUSD = solde('USD',cashUSD);
+    cashAED = solde('AED',cashAED);
+    const fxAED = historicalData.fx.aed ? getFxRate('AED',date) : fxUSD * 3.6725;
+    const cashValue = cashEUR + cashUSD / fxUSD + cashJPY / fxJPY + cashAED / fxAED;
 
     const nav = Math.round(posValue + cashValue);
     chartLabels.push(date);
@@ -4395,8 +4401,8 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     // These are used after the loop to compute per-period M2M breakdowns
     _simSnapshots[date] = {
       posBreakdown: { ...posBreakdown }, // shallow copy per-ticker objects
-      cashEUR, cashUSD, cashJPY,
-      fxUSD, fxJPY,
+      cashEUR, cashUSD, cashJPY, cashAED,
+      fxUSD, fxJPY, fxAED,
       cashValueEUR: Math.round(cashValue),
       posValueEUR: Math.round(posValue),
       nav,
@@ -4457,27 +4463,6 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     chartValuesTotal.push(navTotal);
   }
 
-  // NAV du GRAPHE, publiée pour le pont de réconciliation de la page Actions.
-  // Ce n'est pas la même grandeur que la NAV canonique : ici le cash est RECONSTRUIT à
-  // partir des flux enregistrés (versements, opérations, dividendes en EUR/USD/JPY), là-bas
-  // il est LU au solde du compte. Les deux sont justes ; leur écart doit être écrit.
-  //
-  // MAIS : cette fonction est aussi appelée en SILENCE (`skipRender`) pour préparer les
-  // séries 1 an et « tout l'historique » sans toucher au canvas. Publier la NAV à chaque
-  // appel faisait gagner le DERNIER exécuté, qui n'est pas celui qu'on voit : le pont
-  // annonçait 253 392 € en face d'un graphe affichant 252 990 €. Seule la construction
-  // RENDUE publie, et elle dit sur quel périmètre elle porte.
-  if (typeof window !== 'undefined' && !(options && options.skipRender) && mode !== 'alltime') {
-    window._navGraphe = chartValuesTotal.length ? {
-      valeur: chartValuesTotal[chartValuesTotal.length - 1],
-      mode,
-      scope: (options && options.scope) || 'ibkr',
-      date: chartLabels[chartLabels.length - 1] || null,
-    } : null;
-    // Le panneau de réconciliation est rendu AVANT le graphe : on le complète maintenant.
-    if (typeof window._majPontGraphe === 'function') { try { window._majPontGraphe(); } catch (e) { /* non bloquant */ } }
-  }
-
   if (chartLabels.length === 0) return;
 
   // ── Weekly sampling for 1Y/alltime mode (reduce ~250 points → ~52) ──
@@ -4516,6 +4501,9 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     chartValuesESPPAmine.length = 0; chartValuesESPPAmine.push(...weeklyESPPAmine);
     chartValuesESPPNezha.length = 0; chartValuesESPPNezha.push(...weeklyESPPNezha);
   }
+
+  const nzPoints = chartLabels.map(date => historiqueIbkrNezha(portfolio.nezha?.ibkr,date,getClose,getFxRate));
+  const nzSeries = { ibkrValuesNezha: nzPoints.map(x => Math.round(x.nav)), baseIBKRNezha: nzPoints.map(x => Math.round(x.base)) };
 
   // ── Compute P&L series: P&L(t) = NAV(t) - startNAV - cumDeposits_after_start(t) ──
   // Only count deposits STRICTLY AFTER START_DATE — deposits on or before
@@ -4948,13 +4936,13 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
         + Math.round(periodCosts.dividends);
       const pureFxOnCash = fxOnCash - displayedCosts;
 
-      if (Math.abs(pureFxOnCash) >= 1) {
+      {
         // Compute pure FX effect per currency: day-by-day iteration
         // "If the cash balance stayed the same as yesterday, how much did the
         //  EUR value change due to FX rate movement?" — this IS P&L.
         // Excluded: flow effects (new borrowing, deposits, trade flows) — NOT P&L.
         let jpyFxEffect = 0;
-        let usdFxEffect = 0;
+        let usdFxEffect = 0, aedFxEffect = 0;
         // ⚠ v261 fix: use ALL daily snapshot dates, not weekly-sampled chartLabels
         // In 1Y/alltime mode, chartLabels are thinned to ~38 weekly points,
         // but FX decomposition needs daily precision to avoid large residuals.
@@ -4967,6 +4955,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
           // Pure FX: same cash balance (yesterday's), new rate
           jpyFxEffect += prevSnap.cashJPY / curSnap.fxJPY - prevSnap.cashJPY / prevSnap.fxJPY;
           usdFxEffect += prevSnap.cashUSD / curSnap.fxUSD - prevSnap.cashUSD / prevSnap.fxUSD;
+          aedFxEffect += prevSnap.cashAED / curSnap.fxAED - prevSnap.cashAED / prevSnap.fxAED;
           prevSnap = curSnap;
         }
 
@@ -4974,7 +4963,8 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
         // Balancing line captures rounding & cross-effects
         const jpyFxRound = Math.round(jpyFxEffect);
         const usdFxRound = Math.round(usdFxEffect);
-        const balancing = pureFxOnCash - jpyFxRound - usdFxRound;
+        const aedFxRound = Math.round(aedFxEffect);
+        const balancing = pureFxOnCash - jpyFxRound - usdFxRound - aedFxRound;
 
         const detailItems = [];
         if (Math.abs(jpyFxRound) >= 1) {
@@ -4992,20 +4982,11 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
             amount: usdFxRound,
           });
         }
-        if (Math.abs(balancing) >= 1) {
-          detailItems.push({
-            label: 'Autres (arrondis)',
-            amount: balancing,
-          });
-        }
-
-        items.push({
-          label: 'Effet de change',
-          ticker: '_FX_CASH',
-          pl: pureFxOnCash,
-          _isCost: true,
-          _detail: detailItems,
-        });
+        if (aedFxRound) detailItems.push({label:'EUR/AED',amount:aedFxRound});
+        if (detailItems.length) items.push({label:'Effet de change sur les soldes', ticker:'_FX_CASH',
+          pl:jpyFxRound+usdFxRound+aedFxRound, _isCost:true, _detail:detailItems});
+        if (Math.abs(balancing) >= 1) items.push({label:'Écart non attribué · soldes et flux',
+          ticker:'_ECART_CASH', pl:balancing, _isCost:true });
       }
 
       // Sort: worst first (like engine.js)
@@ -5044,7 +5025,17 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
       const _acnIBKR = acnAmineChezIBKR();
       const scopeHasESPP = (_scope === 'all' || _scope === 'espp' || (_scope === 'ibkr' && _acnIBKR));
       const scopeHasSGTM = (_scope === 'all' || _scope === 'maroc');
-      if (!scopeHasESPP && !scopeHasSGTM) return; // scope IBKR/Degiro : rien à injecter
+      if (_scope === 'ibkr' || _scope === 'all') {
+        const valeur = d => arrayValAtDate(nzSeries.ibkrValuesNezha,d);
+        const base = d => arrayValAtDate(nzSeries.baseIBKRNezha,d);
+        const pl = valeur(endDate)-valeur(startDate)-base(endDate)+base(startDate);
+        if (pl) {
+          bd.breakdown.push({ label: 'IBKR Nezha · base estimée', ticker: 'IBKR-NZ', owner:'Nezha', pl, pct:null,
+            startVal:valeur(startDate), endVal:valeur(endDate), valEUR:valeur(endDate), _isExternal:true });
+          bd.total += pl;
+        }
+      }
+      if (!scopeHasESPP && !scopeHasSGTM) return;
 
       // ESPP P&L for this period
       if (scopeHasESPP) {
@@ -5279,6 +5270,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     // Source de calcul du graphe 5 ans (P&L par plateforme recalculé depuis les dépôts) : NON
     // regroupée — le regroupement par courtier se fait à l'affichage de ce graphe.
     window._simulationAllTimeCache = ({
+      ...nzSeries,
       labels: chartLabels.slice(),
       ibkrValues: chartValues.slice(),
       totalValues: chartValuesTotal.slice(),
@@ -5292,6 +5284,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     // v276: includes per-owner ESPP data
     // v303: plValues* now unified (lifetime P&L from absTooltip)
     window._chartDataByMode.alltime = regrouperParCourtier({
+      ...nzSeries,
       labels: chartLabels.slice(),
       ibkrValues: chartValues.slice(),
       totalValues: chartValuesTotal.slice(),
@@ -5319,7 +5312,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
     console.log('[sim-alltime] Cached all-time simulation: ' + chartLabels.length + ' pts, ' + chartLabels[0] + ' → ' + chartLabels[chartLabels.length - 1]);
     console.log('[sim-alltime] IBKR NAV first: €' + chartValues[0] + ', last: €' + chartValues[chartValues.length - 1]);
     console.log('[sim-alltime] Lifetime P&L Total: €' + Math.round(plValuesTotalUnified[plValuesTotalUnified.length - 1]));
-    return { labels: chartLabels, ibkrValues: chartValues, totalValues: chartValuesTotal };
+    return { labels: chartLabels, ibkrValues: window._chartDataByMode.alltime.ibkrValues, totalValues: window._chartDataByMode.alltime.totalValues };
   }
 
   // Store full data for period filtering and mode switching
@@ -5333,6 +5326,7 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
   // This guarantees cross-mode parity: YTD / 1Y / alltime all expose the same
   // canonical P&L for any given date t.
   const _chartFullData = regrouperParCourtier({
+    ...nzSeries,
     labels: chartLabels,
     ibkrValues: chartValues,
     totalValues: chartValuesTotal,
@@ -5402,6 +5396,11 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
   // v269: store per-mode — never overwrite another mode's data
   const modeKey = mode === '1y' ? '1y' : (mode === 'alltime' ? 'alltime' : 'ytd');
   window._chartDataByMode[modeKey] = _chartFullData;
+  // Le pont rapproche le couple entier, y compris Nezha. Une préparation silencieuse ne le change pas.
+  if (!(options && options.skipRender)) {
+    window._navGraphe = { valeur: _chartFullData.totalValues.at(-1), mode, scope, date: chartLabels.at(-1) };
+    window._majPontGraphe?.();
+  }
 
   // Compatibility: _ytdChartFullData always points to the ACTIVE mode's data
   // Only update _ytdChartFullData + _activeChartMode for non-silent builds
@@ -5443,11 +5442,16 @@ export function buildPortfolioYTDChart(portfolio, historicalData, fxStatic, opti
       depositsByDate[d.date] = (depositsByDate[d.date] || 0) + amountEUR;
     });
 
+  // Base estimée de Nezha, indépendante du journal de versements du courtier.
+  for (let i=1; i<chartLabels.length; i++) {
+    const delta = nzSeries.baseIBKRNezha[i] - nzSeries.baseIBKRNezha[i-1];
+    if (delta) depositsByDate[chartLabels[i]] = (depositsByDate[chartLabels[i]] || 0) + delta;
+  }
   // Return NAV series so KPIs can be computed from chart data
   return {
     labels: chartLabels,          // ['2026-01-02', '2026-01-03', ...]
-    ibkrValues: chartValues,      // IBKR-only NAV per day
-    totalValues: chartValuesTotal, // IBKR+ESPP+SGTM NAV per day
+    ibkrValues: _chartFullData.ibkrValues,
+    totalValues: _chartFullData.totalValues,
     depositsByDate: depositsByDate,  // { '2026-01-09': 3000 }
     startingNAV: STARTING_NAV,
     scope: showAll ? 'all' : 'ibkr',
@@ -5545,6 +5549,7 @@ export function buildEquityHistoryChart(period, options) {
         esppAmine: (sim.esppValuesAmine || [])[i] || 0,  // v276
         esppNezha: (sim.esppValuesNezha || [])[i] || 0,  // v276
         ibkr: sim.ibkrValues[i],
+        ibkrNezha: sim.ibkrValuesNezha?.[i], baseNezha: sim.baseIBKRNezha?.[i],
         sgtm: sim.sgtmValues[i] || 0,
       });
     }
@@ -5759,6 +5764,8 @@ export function buildEquityHistoryChart(period, options) {
   const modeKey = period === '5Y' ? '5y' : 'max';
   const chartData = {
     labels,
+    ibkrValuesNezha: dataPoints.map(p => p.ibkrNezha || 0),
+    baseIBKRNezha: dataPoints.map(p => p.baseNezha || 0),
     ibkrValues,
     totalValues,
     esppValues,

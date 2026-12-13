@@ -31,8 +31,8 @@
 //
 // No computation here. Only formatting and DOM manipulation.
 
-import { CURRENCY_CONFIG, CASH_YIELDS, IBKR_CONFIG, IMMO_CONSTANTS, EXIT_COSTS, VITRY_CONSTRAINTS, IMMO_PRESETS, FX_STATIC, DECLARED_MONTHLY_SAVINGS_EUR, DESIGN_TOKENS, MARGIN_RATES, IMMO_PASSIFS_DOCUMENTES, INFLATION_RATE, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, RESIDENCE_FISCALE, WHT_RATES, PROJECTION_HYPOTHESES } from './data.js?v=625';
-import { getGrandTotal, computeImmoFinancing, computeCashFlow, computeAlerts, computeObjectifs, computeSensibilite, computeFiscaliteMRE, computeExitCostsAtYear, computeScenarioTauxImmo, projectNW, sadevFenetre, tvaPonderee, coutEmpruntAnnuel, SEVERITES_ALERTE, amortImmoLmnpPourAnnee, projectionSortieRueil } from './engine.js?v=625';
+import { CURRENCY_CONFIG, CASH_YIELDS, IBKR_CONFIG, IMMO_CONSTANTS, EXIT_COSTS, VITRY_CONSTRAINTS, IMMO_PRESETS, FX_STATIC, DECLARED_MONTHLY_SAVINGS_EUR, DESIGN_TOKENS, MARGIN_RATES, IMMO_PASSIFS_DOCUMENTES, INFLATION_RATE, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, RESIDENCE_FISCALE, WHT_RATES, PROJECTION_HYPOTHESES } from './data.js?v=626';
+import { perimetreActions, classificationTitre, getGrandTotal, computeImmoFinancing, computeCashFlow, computeAlerts, computeObjectifs, computeSensibilite, computeFiscaliteMRE, computeExitCostsAtYear, computeScenarioTauxImmo, projectNW, sadevFenetre, tvaPonderee, coutEmpruntAnnuel, SEVERITES_ALERTE, amortImmoLmnpPourAnnee, projectionSortieRueil } from './engine.js?v=626';
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -269,22 +269,24 @@ export { fmt };
 function scopePeriodPLByOwner(data, av) {
   const items = (data && data.breakdown) || [];
   const _o = window._activeOwner || 'both';
-  if (_o === 'both' || !items.length) return { items, total: data ? data.total : 0 };
-  const esppTot = (av.esppShares || 0) + (av.nezhaEsppShares || 0);
-  const sgtmTot = (av.sgtmAmineShares || 0) + (av.sgtmNezhaShares || 0);
-  const esppRatio = esppTot > 0 ? (_o === 'amine' ? av.esppShares : (av.nezhaEsppShares || 0)) / esppTot : 0;
-  const sgtmRatio = sgtmTot > 0 ? (_o === 'amine' ? av.sgtmAmineShares : av.sgtmNezhaShares) / sgtmTot : 0;
+  const scope = window._currentScope || 'all';
+  if (_o==='both' && scope==='all') return {items,total:data?.total || 0};
+  const am = _o !== 'nezha', nz = _o !== 'amine';
+  const ib = scope==='ibkr' || scope==='all';
+  const plan = o => scope==='all' || scope===(av['acnCourtier'+o]==='IBKR'?'ibkr':'espp');
   const scoped = [];
   for (const it of items) {
-    const tk = it.ticker || '';
-    if (tk === 'ACN') { const pl = it.pl * esppRatio; if (Math.abs(pl) >= 0.5) scoped.push({ ...it, pl }); }
-    else if (tk === 'SGTM') { const pl = it.pl * sgtmRatio; if (Math.abs(pl) >= 0.5) scoped.push({ ...it, pl }); }
-    else if (it.owner === 'Nezha') { if (_o === 'nezha') scoped.push(it); }   // v545 — son compte IBKR
-    else if (_o === 'amine') { scoped.push(it); }
-    // nezha : on saute l'IBKR d'Amine, ses coûts et son réalisé
+    if (it.ticker==='ACN') {
+      const a = av.esppShares || 0, n = av.nezhaEsppShares || 0;
+      const den = it._isExternal ? (plan('Amine')?a:0)+(plan('Nezha')?n:0) : a+n;
+      const parts = (am&&plan('Amine')?a:0)+(nz&&plan('Nezha')?n:0);
+      if (parts && den) scoped.push({...it,pl:it.pl*parts/den});
+    } else if (it.ticker==='SGTM') {
+      const a=av.sgtmAmineShares, n=av.sgtmNezhaShares;
+      if (scope==='all'||scope==='maroc') scoped.push({...it,pl:it.pl*((am?a:0)+(nz?n:0))/(a+n||1)});
+    } else if (ib && (it.owner==='Nezha'?nz:am)) scoped.push(it);
   }
-  // Effet FX du cash IBKR : 100 % Amine, et sans ligne dédiée (il ne vit que dans le total).
-  const cfx = (_o === 'amine' && data && data.cashFxPL) ? data.cashFxPL : 0;
+  const cfx = am && ib ? data?.cashFxPL || 0 : 0;
   // Total = Σ des lignes RÉELLEMENT comptées (cf. `_notInTotal`, v413) — même convention que
   // le moteur, sinon les coûts affichés « pour info » gonfleraient le total en vue filtrée.
   return { items: scoped, total: scoped.filter(i => !i._notInTotal).reduce((s, i) => s + i.pl, 0) + cfx };
@@ -1706,23 +1708,22 @@ function pontGraphe(r) {
     // quand la valeur arrive (voir `window._majPontGraphe`).
     return '<div id="pontGrapheNav"></div>';
   }
+  const note = '<div style="font-size:12px;margin-top:6px">IBKR Nezha · historique partiel. Capital estimé au coût des titres et au solde connu. Les soldes datés priment sur les flux reconstitués. Un écart de rapprochement ne constitue pas une opération.</div>';
   const ecart = r.nav - navG;
   if (Math.abs(ecart) < 1) {
     return '<div id="pontGrapheNav" style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:8px;color:#718096;">'
-      + 'NAV du graphe identique \u00e0 la NAV canonique.</div>';
+      + 'NAV du graphe identique \u00e0 la NAV canonique.' + note + '</div>';
   }
-  const aed = Math.round(r.cashAEDeur || 0);
-  const reste = Math.round(ecart) - aed;
+  const reste = Math.round(ecart);
   const li = (t, v) => '<div style="display:flex;justify-content:space-between;gap:12px;">'
     + '<span>' + t + '</span><span style="font-variant-numeric:tabular-nums;">'
     + (v < 0 ? '\u2212' : '+') + fmt(Math.abs(Math.round(v))) + '</span></div>';
   return '<div id="pontGrapheNav" style="border-top:1px solid #e2e8f0;margin-top:10px;padding-top:8px;color:#4a5568;">'
     + '<div style="font-weight:600;margin-bottom:4px;">Pont avec la NAV du graphe</div>'
     + '<div style="display:flex;justify-content:space-between;gap:12px;"><span>NAV du graphe '
-    + '<span style="color:#a0aec0;">(cash reconstruit depuis les flux EUR/USD/JPY, prix de cl\u00f4ture'
+    + '<span style="color:#a0aec0;">(soldes disponibles et flux EUR/USD/JPY/AED, prix de cl\u00f4ture'
     + (_ng && _ng.date ? ' du ' + _ng.date : '') + (_ng && _ng.mode ? ', vue ' + _ng.mode.toUpperCase() : '') + ')</span></span>'
     + '<strong style="font-variant-numeric:tabular-nums;">' + fmt(Math.round(navG)) + '</strong></div>'
-    + li('Solde AED du compte (conversion interne, hors flux)', aed)
     // Le reste n'est PAS attribué. L'appeler « arrondis » serait une explication inventée :
     // il vient de deux reconstitutions différentes (prix de clôture de la veille contre prix
     // du moment, cash rejoué depuis les flux contre solde lu) dont on ne sait pas, ici,
@@ -1730,7 +1731,7 @@ function pontGraphe(r) {
     + (Math.abs(reste) >= 1 ? li('Reste non attribu\u00e9 (dates de prix et reconstitution des flux)', reste) : '')
     + '<div style="display:flex;justify-content:space-between;gap:12px;border-top:1px solid #e2e8f0;margin-top:4px;padding-top:4px;">'
     + '<span><strong>= NAV canonique (soldes lus, prix du moment)</strong></span>'
-    + '<strong style="font-variant-numeric:tabular-nums;">' + fmt(Math.round(r.nav)) + '</strong></div>'
+    + '<strong style="font-variant-numeric:tabular-nums;">' + fmt(Math.round(r.nav)) + '</strong></div>' + note
     + '</div>';
 }
 
@@ -2329,7 +2330,7 @@ function renderAllPositions(allPositions, sortKey, sortDir) {
     pctPL_periode: () => '<td class="num ' + totalEvoC + '"><strong>' + (totalEvoPL != null && totalVal ? (totalEvoPL >= 0 ? '+' : '') + (totalEvoPL / (totalVal - totalEvoPL) * 100).toFixed(1) : '\u2014') + '%</strong></td>',
     fxPL:    () => { const fC = totalFxPL >= 0 ? 'pl-pos' : 'pl-neg'; return '<td class="num ' + fC + '"><strong>' + (totalFxPL >= 0 ? '+' : '') + fmt(Math.round(totalFxPL)) + '</strong></td>'; },
     evo:     () => '<td class="num ' + totalEvoC + '"><strong>' + (totalEvoTxt || '\u2014') + '</strong></td>',
-    weight:  () => '<td class="num">100%</td>',
+    weight:  () => '<td class="num">'+(totalVal?'100%':'—')+'</td>',
     sector:  () => '<td></td>',
     geo:     () => '<td></td>',
   };
@@ -2513,11 +2514,12 @@ function renderActionsView(state) {
     // IBKR appartient à 100 % à Amine : en vue Nezha, cette bande affichait IBIT et ETHA,
     // qu'elle ne détient pas. Le filtre propriétaire existait dix lignes plus haut sans lui
     // être appliqué.
-    const bouge = [...(showAmine ? (av.ibkrPositions || []) : []), ...(showNezha ? (av.nezhaIbkrPositions || []) : [])]
+    const bouge = ['ibkr','all'].includes(window._currentScope || 'all') ? [...(showAmine ? (av.ibkrPositions || []) : []), ...(showNezha ? (av.nezhaIbkrPositions || []) : [])] : [];
+    const mouvements = bouge
       .filter(p => typeof p.dailyPL === 'number' && p.dailyPL !== 0);
-    if (!bouge.length) { tmEl.innerHTML = ''; }
+    if (!mouvements.length) { tmEl.innerHTML = ''; }
     else {
-      const top = [...bouge].sort((a, b) => Math.abs(b.dailyPL) - Math.abs(a.dailyPL)).slice(0, 5);
+      const top = [...mouvements].sort((a, b) => Math.abs(b.dailyPL) - Math.abs(a.dailyPL)).slice(0, 5);
       let html = '<div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 4px;">';
       for (const p of top) {
         const pos = p.dailyPL >= 0;
@@ -2536,26 +2538,34 @@ function renderActionsView(state) {
     }
   }
 
-  setEur('kpiActionsTotal', av.totalStocks);
-  const plCls = av.combinedUnrealizedPL >= 0 ? 'pl-pos' : 'pl-neg';
-  const plSign = av.combinedUnrealizedPL >= 0 ? '+' : '';
-  setText('kpiActionsUnrealizedPL', plSign + fmt(av.combinedUnrealizedPL));
-  document.getElementById('kpiActionsUnrealizedPL')?.classList.add(plCls);
-  // Le latent était rapporté au capital DÉPLOYÉ (−4,5 %), qui inclut au dénominateur le
-  // capital des positions déjà vendues alors que le numérateur ne porte que sur les
-  // positions vivantes. Dénominateur canonique : le coût des titres détenus.
-  setSubPct('kpiActionsUnrealizedPL', av.reconciliation ? av.reconciliation.plLatentPct : 0);
-
-  const rplCls = av.combinedRealizedPL >= 0 ? 'pl-pos' : 'pl-neg';
-  const rplSign = av.combinedRealizedPL >= 0 ? '+' : '';
-  setText('kpiActionsRealizedPL', rplSign + fmt(av.combinedRealizedPL));
-  document.getElementById('kpiActionsRealizedPL')?.classList.add(rplCls);
-  // Add % vs deposits for realized P/L
-  const realPct = av.totalDeposits > 0 ? (av.combinedRealizedPL / av.totalDeposits * 100) : 0;
-  setSubPct('kpiActionsRealizedPL', realPct);
-
-  setText('kpiActionsTotalDeposits', fmt(av.totalDeposits));
-  setText('kpiActionsDividends', fmt(av.dividends));
+  const scope = window._currentScope || 'all';
+  const r = perimetreActions(state,owner,scope);
+  const titre = ({both:'Couple',amine:'Amine',nezha:'Nezha'})[owner]+' · '+r.libelle;
+  setText('actionsPerimetre',titre);
+  document.querySelectorAll('#ytdScopeToggle button').forEach(b=>{
+    const actif=b.dataset.scope===scope;
+    b.setAttribute('aria-pressed',String(actif));
+    b.style.background=actif?'#2d3748':'#fff';
+    b.style.color=actif?'#fff':'#4a5568';
+  });
+  setEur('kpiActionsTotal',r.nav);
+  setText('kpiActionsTotalLabel','Valeur nette');
+  for (const [id,val,pct] of [['kpiActionsUnrealizedPL',r.plLatent,r.plLatentPct],
+    ['kpiActionsRealizedPL',r.plRealise,r.capitalDeploye>0?100*r.plRealise/r.capitalDeploye:null]]) {
+    const el=document.getElementById(id);
+    if (el) { el.textContent=(val>=0?'+':'')+fmt(val); el.className='value '+(val>=0?'pl-pos':'pl-neg'); }
+    setSubPct(id,pct);
+  }
+  setText('kpiActionsUnrealizedLabel','Latent économique');
+  setText('kpiActionsRealizedLabel','Réalisé net');
+  setText('kpiActionsDepositsLabel','Capital net déployé');
+  setText('kpiActionsTotalDeposits',fmt(r.capitalDeploye));
+  setText('kpiActionsDepositsSub',r.baseEstimee?'Dont '+fmt(r.baseEstimee)+' estimés · IBKR Nezha':'');
+  setText('kpiActionsDividends',fmt(r.dividendes));
+  const comp = r.am ? window.comparaisonLatent?.(state) : null;
+  setText('plMethodNote','Titres '+fmt(r.valTitres)+' · Liquidités '+fmt(r.cashCourtier)+' · Marge '+fmt(r.detteMarge)
+    +(r.devisesDette.length?' ('+r.devisesDette.join(', ')+')':'')
+    +(comp?'   |   IBKR Amine estimé '+fmt(comp.courtier)+' · Ouvrir le latent pour comparer':''));
   const _twrDisp = window._chartKPIData?.twr ?? av.twr;
   setText('kpiActionsTWR', 'TWR ' + (_twrDisp >= 0 ? '+' : '') + _twrDisp.toFixed(1) + '%');
   const _twrEl = document.getElementById('kpiActionsTWR');
@@ -2598,7 +2608,7 @@ function renderActionsView(state) {
         setSubPct(p.id, null);
         return;
       }
-      if (!p.data.hasData) { el.textContent = '--'; return; }
+      if (!p.data.hasData || !r.supports.length) { el.textContent = '--'; return; }
       // v413 (BUG-082) — même portée propriétaire que le widget (fonction partagée).
       const _scoped = scopePeriodPLByOwner(p.data, av);
       const v = Math.round(_scoped.total);
@@ -2606,25 +2616,22 @@ function renderActionsView(state) {
       el.textContent = sign + fmt(v);
       el.className = 'value ' + (v >= 0 ? 'pl-pos' : 'pl-neg');
       // Add % vs period-start NAV (not current total — that inflates/deflates %)
-      // En vue filtrée, `av.totalStocks` reste au niveau COUPLE : le % serait faux. On préfère
-      // ne rien afficher plutôt qu'un pourcentage calculé sur une mauvaise base.
-      const _ownerAll = (window._activeOwner || 'both') === 'both';
-      const periodStartNAV = av.totalStocks - p.data.total;
-      const pct = (_ownerAll && periodStartNAV > 0) ? (p.data.total / periodStartNAV * 100) : null;
+      const debut = r.nav - _scoped.total;
+      const pct = debut > 0 ? _scoped.total / debut * 100 : null;
       setSubPct(p.id, pct);
     });
   }
 
   // Build unified positions array (IBKR + ESPP + SGTM)
-  const totalAllVal = av.totalStocks;
+  const totalAllVal = r.valTitres;
   const pctFromRef = (price, ref) => (ref && ref > 0 && price > 0) ? ((price - ref) / ref * 100) : null;
   const allTrades = av.trades || [];
   // v545 — chaque compte IBKR à son titulaire : celui d'Amine, et celui, PROPRE, de Nezha.
   const _nzTrades = ((state.portfolio.nezha && state.portfolio.nezha.ibkr && state.portfolio.nezha.ibkr.trades) || [])
     .map(t => ({ ...t, owner: 'Nezha' }));
   const allPositions = [
-    ...(showAmine ? av.ibkrPositions : []).map(p => ({ ...p, broker: 'IBKR', _tradesSrc: allTrades, _ownerLbl: 'Amine' })),
-    ...(showNezha ? (av.nezhaIbkrPositions || []) : []).map(p => ({ ...p, label: p.label + ' — Nezha', broker: 'IBKR Nezha', _tradesSrc: _nzTrades, _ownerLbl: 'Nezha' })),
+    ...(r.am ? av.ibkrPositions : []).map(p => ({ ...p, broker: 'IBKR', _tradesSrc: allTrades, _ownerLbl: 'Amine' })),
+    ...(r.nz ? (av.nezhaIbkrPositions || []) : []).map(p => ({ ...p, label: p.label + ' — Nezha', broker: 'IBKR Nezha', _tradesSrc: _nzTrades, _ownerLbl: 'Nezha' })),
   ].map(p => ({
     ...p,
     weight: totalAllVal > 0 ? (p.valEUR / totalAllVal * 100) : 0,
@@ -2664,19 +2671,14 @@ function renderActionsView(state) {
   ].filter(Boolean);
   // v588 — UBS n'apparaît que s'il garde encore des ACN pour le titulaire affiché (Nezha, en attendant
   // son transfert) : titre du tableau et bouton « UBS » du graphe d'évolution.
-  const _ubsAffiche = _membresACN.some((m) => m.courtier === 'UBS');
+  const _ubsAffiche = av.acnCourtierAmine === 'UBS' || av.acnCourtierNezha === 'UBS';
   const _titrePos = document.getElementById('allPositionsTitle');
-  if (_titrePos) _titrePos.textContent = 'Toutes les Positions — IBKR' + (_ubsAffiche ? ' + UBS (plan ESPP)' : '') + ' + SGTM (Attijari)';
+  if (_titrePos) _titrePos.textContent = 'Positions · '+titre;
   const _btnUBS = document.querySelector('#ytdScopeToggle button[data-scope="espp"]');
-  if (_btnUBS) {
-    _btnUBS.style.display = _ubsAffiche ? '' : 'none';
-    if (!_ubsAffiche && window._currentScope === 'espp') {
-      const _btnTous = document.querySelector('#ytdScopeToggle button[data-scope="all"]');
-      if (_btnTous) _btnTous.click();
-    }
-  }
+  if (_btnUBS) _btnUBS.style.display = _ubsAffiche ? '' : 'none';
   const _parCourtier = new Map();
   for (const m of _membresACN) {
+    if (scope !== 'all' && scope !== (m.courtier === 'IBKR' ? 'ibkr' : 'espp')) continue;
     if (!_parCourtier.has(m.courtier)) _parCourtier.set(m.courtier, []);
     _parCourtier.get(m.courtier).push(m);
   }
@@ -2731,7 +2733,7 @@ function renderActionsView(state) {
   const _sgtmAllShares = av.sgtmAmineShares + av.sgtmNezhaShares;
   const sgtmCostBasis = (av.sgtmCostBasisEUR && _sgtmAllShares > 0) ? (av.sgtmCostBasisEUR * sgtmShares / _sgtmAllShares) : null;
   const sgtmPL = sgtmCostBasis ? sgtmTotalVal - sgtmCostBasis : null;
-  if (sgtmShares > 0) allPositions.push({
+  if (sgtmShares > 0 && ['maroc','all'].includes(scope)) allPositions.push({
     label: 'SGTM (' + sgtmShares + ' actions)',
     broker: 'Attijari',
     ticker: 'SGTM',
@@ -2761,71 +2763,26 @@ function renderActionsView(state) {
     ],
   });
 
-  // Add pruEUR for sorting
-  // v374 — recalcul des poids sur le sous-ensemble du propriétaire actif (somme = 100% par owner).
-  // GATÉ sur owner!=='both' : pour 'both', totalOwnerVal (Σ valEUR des lignes) ≠ av.totalStocks
-  // (qui inclut le cash IBKR/ESPP) → on garde les poids d'origine (base av.totalStocks) intacts.
-  const totalOwnerVal = allPositions.reduce((s, p) => s + (p.valEUR || 0), 0);
-  // Les panneaux de détail (clic sur une carte KPI) reconstruisaient LEUR PROPRE liste, sans
-  // filtre : la vue Nezha annonçait 8 315 € sur la carte et 253 663 € dans le détail. On leur
-  // donne la liste déjà filtrée plutôt que de laisser deux constructions cohabiter.
   window._positionsAffichees = allPositions;
-  window._totalPositionsAffichees = totalOwnerVal;
-
-  // ── Réconciliation visible du compte-titres (v528) ────────────────────────────────────
-  // Le tableau ne liste que des titres ; la carte « Total » porte la NAV. La différence,
-  // c'est le cash des comptes et la dette de marge en yens — deux faits qui n'étaient
-  // écrits nulle part, ce qui laissait « Cash 0 % » et une somme de lignes inférieure au
-  // total sans explication. Le contrôle est fait à l'écran plutôt qu'en commentaire.
-  (function () {
-    const el = document.getElementById('actionsReconciliation');
-    if (!el) return;
-    const r = av.reconciliation;
-    if (typeof window !== 'undefined') window._reconciliationActions = r;
-    if (!r || owner !== 'both') { el.innerHTML = ''; return; }
-    const li = (lib, v, note) => '<div style="display:flex;justify-content:space-between;gap:12px;padding:2px 0;">'
-      + '<span>' + lib + (note ? ' <span style="color:#a0aec0;">' + note + '</span>' : '') + '</span>'
-      + '<strong style="font-variant-numeric:tabular-nums;">' + (v < 0 ? '\u2212' : '') + fmt(Math.abs(Math.round(v))) + '</strong></div>';
-    const ecart = Math.abs(totalOwnerVal - r.valTitres);
-    el.innerHTML = '<div style="border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;max-width:520px;">'
-      + '<div style="font-weight:600;margin-bottom:6px;">Du tableau au total</div>'
-      + li('Titres (' + av.concentration.nbLignes + ' lignes ci-dessus)', r.valTitres)
-      + li('Cash des comptes-titres', r.cashCourtier, 'IBKR EUR/AED + ESPP')
-      + li('Dette de marge', r.detteMarge, 'emprunt en yens')
-      + '<div style="border-top:1px solid #e2e8f0;margin-top:6px;padding-top:6px;">'
-      + li('<strong>NAV = carte « Total »</strong>', r.nav) + '</div>'
-      + '<div style="margin-top:8px;color:#718096;">Latent \u2212' + fmt(Math.abs(Math.round(r.plLatent)))
-      + ' = titres \u2212 co\u00fbt des titres d\u00e9tenus (' + fmt(Math.round(r.coutTitres)) + '), soit '
-      + r.plLatentPct.toFixed(1) + '%. Le capital net d\u00e9ploy\u00e9 (' + fmt(Math.round(r.capitalDeploye))
-      + ') comprend les positions revendues : il sert de base au r\u00e9alis\u00e9, pas au latent.</div>'
-      + (ecart > 1 ? '<div style="margin-top:6px;color:#c05621;">\u26a0 \u00c9cart de ' + fmt(Math.round(ecart))
-        + ' entre la somme des lignes et les titres \u2014 signaler.</div>' : '')
-      + pontGraphe(r)
-      + '</div>';
-  })();
-  if (owner !== 'both') {
-    allPositions.forEach(p => { p.weight = totalOwnerVal > 0 ? (p.valEUR / totalOwnerVal * 100) : 0; });
+  window._totalPositionsAffichees = r.valTitres;
+  window._reconciliationActions = r;
+  allPositions.forEach(pos => {
+    pos.pruEUR = pos.shares > 0 ? (pos.costEUR_hist ?? pos.costEUR)/pos.shares : 0;
+    const cat = classificationTitre(pos.ticker);
+    pos.sector = cat.secteur || pos.sector;
+    pos.geo = cat.pays || pos.geo;
+  });
+  const rapprochement = document.getElementById('actionsReconciliation');
+  if (rapprochement) {
+    const li = (lib,v) => '<div style="display:flex;justify-content:space-between;gap:12px;padding:3px 0"><span>'+lib+'</span><strong>'+fmt(v)+'</strong></div>';
+    rapprochement.innerHTML = '<div style="max-width:610px;border:1px solid var(--border,#e2e8f0);border-radius:9px;padding:12px">'
+      + li('Titres · '+allPositions.length+' lignes · '+r.nbTitres+' instruments',r.valTitres)
+      + li('Liquidités disponibles chez les courtiers',r.cashCourtier)
+      + li('Dette de marge '+r.devisesDette.join(' / '),r.detteMarge)
+      + li('Valeur nette · '+titre,r.nav)
+      + (r.coutTitres>0?'<p>Latent économique '+fmt(r.plLatent)+' ('+r.plLatentPct.toFixed(1)+' %) sur un coût historique de '+fmt(r.coutTitres)+'.</p>':'')
+      + (owner==='both' && scope==='all'?pontGraphe(r):'')+'</div>';
   }
-
-  // v374 — top-5 KPIs owner-aware, DÉRIVÉS du sous-ensemble filtré (⇒ KPI == Σ lignes visibles).
-  // Pour 'both' on ne touche rien (cartes déjà posées lignes ~1915-1933, byte-identique v373).
-  // IBKR/Degiro = 100% Amine ⇒ Réalisé/Dividendes = 0 pour Nezha (règle de propriété).
-  if (owner !== 'both') {
-    const oUnreal = allPositions.reduce((s, p) => s + (p.unrealizedPL || 0), 0);
-    const oCost = allPositions.reduce((s, p) => s + (p.costEUR || 0), 0);
-    const oReal = showAmine ? av.combinedRealizedPL : 0;
-    setEur('kpiActionsTotal', totalOwnerVal);
-    const _uEl = document.getElementById('kpiActionsUnrealizedPL');
-    if (_uEl) { _uEl.textContent = (oUnreal >= 0 ? '+' : '') + fmt(oUnreal); _uEl.className = 'value ' + (oUnreal >= 0 ? 'pl-pos' : 'pl-neg'); }
-    setSubPct('kpiActionsUnrealizedPL', oCost > 0 ? (oUnreal / oCost * 100) : 0);
-    const _rEl = document.getElementById('kpiActionsRealizedPL');
-    if (_rEl) { _rEl.textContent = (oReal >= 0 ? '+' : '') + fmt(oReal); _rEl.className = 'value ' + (oReal >= 0 ? 'pl-pos' : 'pl-neg'); }
-    setSubPct('kpiActionsRealizedPL', oCost > 0 ? (oReal / oCost * 100) : 0);
-    setText('kpiActionsTotalDeposits', fmt(oCost)); // sous-ensemble : coût de base (approx. du déployé net)
-    setText('kpiActionsDividends', fmt(showAmine ? av.dividends : 0));
-  }
-
-  allPositions.forEach(p => { p.pruEUR = p.costEUR && p.shares > 0 ? p.costEUR / p.shares : 0; });
 
   // ════════════════════════════════════════════════════════════
   //  CHART-DERIVED PERIOD P&L OVERRIDE
@@ -2859,6 +2816,7 @@ function renderActionsView(state) {
     });
 
     allPositions.forEach(pos => {
+      if (pos._ownerLbl === 'Nezha' || pos.ticker === 'ACN' || pos.ticker === 'SGTM') return;
       periodKeys.forEach(({ cbKey, plField, pctField }) => {
         const match = tickerMaps[cbKey]?.[pos.ticker];
         if (match) {
@@ -2884,7 +2842,7 @@ function renderActionsView(state) {
     const ibkrClosed = (av.closedPositions || []).map(cp => ({ ...cp, source: 'ibkr', hasCost: true }));
     const degiroClosed = (av.degiroClosedPositions || []).map(cp => ({ ...cp, source: 'degiro' }));
     const peaClosed = (av.peaClosedPositions || []).map(cp => ({ ...cp, source: 'pea' }));
-    const allClosedData = [...ibkrClosed, ...degiroClosed, ...peaClosed].map(cp => ({
+    const allClosedData = [...(r.am?ibkrClosed:[]), ...(r.clos?degiroClosed:[]), ...(r.clos?peaClosed:[])].map(cp => ({
       ...cp, label: cp.label + ' (' + cp.ticker + ')'
     }));
     let _expandedClosed = null;
@@ -3078,6 +3036,8 @@ function renderActionsView(state) {
   // v574 — comparaison à montant égal : emprunter 10 000 (devise d'affichage) dans la devise de
   // la ligne, contre placer 10 000 sur Wio — au lieu du coût annuel du solde réel.
   const cashTbody = document.getElementById('actionsCashTbody');
+  const cashPanel = document.getElementById('secActCash')?.parentElement;
+  if (cashPanel) cashPanel.hidden = !r.am;
   if (cashTbody) {
     cashTbody.innerHTML = '';
     const fx = state.fx;
@@ -3229,10 +3189,10 @@ function renderActionsView(state) {
   // (Degiro closed positions table removed — merged into unified allClosedTable above)
 
   // Combined realized P/L
-  const cSign = av.combinedRealizedPL >= 0 ? '+' : '';
-  setText('actionsCombinedPL', cSign + fmt(av.combinedRealizedPL));
+  const cSign = r.plRealise >= 0 ? '+' : '';
+  setText('actionsCombinedPL', cSign + fmt(r.plRealise));
   const combinedEl = document.getElementById('actionsCombinedPL');
-  if (combinedEl) combinedEl.classList.add(av.combinedRealizedPL >= 0 ? 'pl-pos' : 'pl-neg');
+  if (combinedEl) combinedEl.className = r.plRealise >= 0 ? 'pl-pos' : 'pl-neg';
 
   // Metrics
   setText('actionsCommissions', fmt(Math.abs(av.commissions)));
@@ -3241,8 +3201,8 @@ function renderActionsView(state) {
   setText('actionsDeposits', fmt(av.ibkrDepositsTotal));
   // Degiro deposits are now exact (back-computed from annual reports)
   // Previous warning "⚠ dep. est." removed in v243
-  setText('actionsNAV', fmt(av.ibkrNAV));
-  const _twrMetrics = window._chartKPIData?.twr ?? av.twr;
+  if (r.am) setText('actionsNAV', fmt(perimetreActions(state,'amine','ibkr').nav));
+  const _twrMetrics = av.twr;
   setText('actionsTWR', (_twrMetrics >= 0 ? '+' : '') + _twrMetrics.toFixed(1) + '%');
 
   // Insights — v380 : dédiés par propriétaire quand le toggle owner n'est pas 'both'.
@@ -3251,6 +3211,7 @@ function renderActionsView(state) {
   const _insOwner = window._activeOwner || 'both';
   const insightsList = (_insOwner !== 'both' && av.insightsOwner && av.insightsOwner[_insOwner]) || av.insights;
   const insightsContainer = document.getElementById('actionsInsights');
+  if (insightsContainer?.parentElement) insightsContainer.parentElement.hidden = scope !== 'all';
   if (insightsContainer && insightsList) {
     insightsContainer.innerHTML = '';
     insightsList.forEach(ins => {
@@ -3549,6 +3510,17 @@ function renderActionsView(state) {
  * Setup clickable KPI detail panels for Actions view
  * Each KPI card expands a panel showing per-ticker breakdown
  */
+function panneauCourtier(c) {
+  const montant = v => '<b>'+fmt(v)+'</b>';
+  const rows = c.lignes.slice().sort((a,b)=>Math.abs(b.economique-b.courtier)-Math.abs(a.economique-a.courtier));
+  return '<section class="latent-courtier"><strong>IBKR Amine uniquement · estimation aux cours du site</strong>'
+    +'<div class="latent-pont"><span>Économique'+montant(c.economique)+'</span><span>Courtier estimé'+montant(c.courtier)+'</span><span>Écart'+montant(c.ecart)+'</span></div>'
+    +'Change sur les coûts '+fmt(c.effetChange)+' · Plan salarié '+fmt(c.effetPlan)+' · Prix de revient '+fmt(c.effetPRU)
+    +'<details><summary>Détail des '+rows.length+' lignes</summary><div style="overflow:auto"><table><thead><tr><th>Titre</th><th>Quantité</th><th>Économique</th><th>Courtier estimé</th><th>Écart</th><th>Coût courtier</th></tr></thead><tbody>'
+    +rows.map(l=>'<tr><td>'+escapeHTML(l.ticker)+'</td><td>'+l.quantite+'</td><td>'+fmt(l.economique)+'</td><td>'+fmt(l.courtier)+'</td><td>'+fmt(l.economique-l.courtier)+'</td><td>'+escapeHTML(l.methode)+'</td></tr>').join('')
+    +'</tbody></table></div></details><small>Le site conserve le change historique des achats et les retenues salariales. L’estimation convertit le coût au change courant et privilégie les premiers lots achetés lors des ventes partielles. Vérifier les lots et les cours sur le relevé IBKR.</small></section>';
+}
+
 function setupKPIDetailPanels(state) {
   const av = state.actionsView;
   const panel = document.getElementById('kpiDetailPanel');
@@ -3564,6 +3536,7 @@ function setupKPIDetailPanels(state) {
   // quelle. La reconstruction ci-dessous ne sert plus que de repli (panneau ouvert avant que le
   // tableau n'ait été rendu une première fois) ; sans elle, le détail affichait les 12 positions
   // IBKR d'Amine et un total de couple sous une carte scopée sur Nezha.
+  const cadrage = window._reconciliationActions || perimetreActions(state);
   const _scopees = (typeof window !== 'undefined' && window._positionsAffichees) || null;
   const _ownerPanneau = (typeof window !== 'undefined' && window._activeOwner) || 'both';
   const allPos = _scopees ? _scopees.slice() : av.ibkrPositions.map(p => ({ ...p, broker: 'IBKR' }))
@@ -3607,9 +3580,10 @@ function setupKPIDetailPanels(state) {
   // Helper: render a P&L breakdown in two columns (losers | gainers)
   function renderPLBreakdown(items, total, footer) {
     const _o = window._activeOwner || 'both';
-    if (_o !== 'both' && items && items.length) {
+    if ((_o !== 'both' || cadrage.scope !== 'all') && items && items.length) {
       const _sc = scopePeriodPLByOwner({ breakdown: items, total, cashFxPL: 0 }, av);
       items = _sc.items;
+      footer = cadrage.libelle;
       total = _sc.total;
     }
     if (!items || items.length === 0) return '<div style="padding:20px;text-align:center;color:#718096;">Pas de données</div>';
@@ -3889,8 +3863,7 @@ function setupKPIDetailPanels(state) {
       // pourcentage annoncé ne correspondait ni à la liste au-dessus, ni à la carte cliquée.
       const base = _totalAffiche || items.reduce((s2, i) => s2 + i.value, 0);
       const top3Pct = base > 0 ? (top3.reduce((s2, i) => s2 + i.value, 0) / base * 100).toFixed(0) : '0';
-      items._footer = 'Top 3 = ' + top3Pct + '% des positions list\u00e9es : ' + top3.map(i => i.label.split(' (')[0]).join(', ')
-        + '. Diversification ' + (parseFloat(top3Pct) > 50 ? '\u26a0 concentr\u00e9e' : '\u2713 correcte') + '.';
+      items._footer = 'Top 3 · '+top3Pct+' % des titres. Liquidités '+fmt(cadrage.cashCourtier)+' · Dette '+fmt(cadrage.detteMarge)+' · Valeur nette '+fmt(cadrage.nav);
       return renderValueBreakdown(items, 'R\u00e9partition par position', allPos.length + ' positions | Total ' + fmt(Math.round(base)));
     },
     detailUnrealized: function() {
@@ -3915,7 +3888,7 @@ function setupKPIDetailPanels(state) {
       if (losers.length === 0) { html += '<div style="color:#718096;padding:10px 0;font-size:12px;">Aucune perte</div>'; }
       losers.forEach(function(p) {
         var barW = Math.round(Math.abs(p.unrealizedPL) / maxAbs * 100);
-        var tipText = p.label + ' | P&L: ' + fmt(Math.round(p.unrealizedPL)) + ' \u20ac (' + p.pctPL.toFixed(1) + '%) | Valeur: ' + fmt(Math.round(p.value || 0)) + ' \u20ac';
+        var tipText = p.label + ' | P&L: ' + fmt(Math.round(p.unrealizedPL)) + ' \u20ac (' + p.pctPL.toFixed(1) + '%) | Valeur: ' + fmt(Math.round(p.valEUR || 0)) + ' \u20ac';
         html += '<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid #edf2f7;font-size:12px;cursor:pointer;" title="' + tipText + '">';
         html += '<span style="flex:1;font-weight:500;">' + p.label + ' <span style="color:#718096;font-size:10px;">' + p.pctPL.toFixed(1) + '%</span></span>';
         html += '<span style="min-width:75px;text-align:right;font-weight:700;color:#c53030;">' + fmt(Math.round(p.unrealizedPL)) + '</span>';
@@ -3932,7 +3905,7 @@ function setupKPIDetailPanels(state) {
       if (gainers.length === 0) { html += '<div style="color:#718096;padding:10px 0;font-size:12px;">Aucun gain</div>'; }
       gainers.forEach(function(p) {
         var barW = Math.round(Math.abs(p.unrealizedPL) / maxAbs * 100);
-        var tipText = p.label + ' | P&L: +' + fmt(Math.round(p.unrealizedPL)) + ' \u20ac (+' + p.pctPL.toFixed(1) + '%) | Valeur: ' + fmt(Math.round(p.value || 0)) + ' \u20ac';
+        var tipText = p.label + ' | P&L: +' + fmt(Math.round(p.unrealizedPL)) + ' \u20ac (+' + p.pctPL.toFixed(1) + '%) | Valeur: ' + fmt(Math.round(p.valEUR || 0)) + ' \u20ac';
         html += '<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid #edf2f7;font-size:12px;cursor:pointer;" title="' + tipText + '">';
         html += '<span style="flex:1;font-weight:500;">' + p.label + ' <span style="color:#718096;font-size:10px;">+' + p.pctPL.toFixed(1) + '%</span></span>';
         html += '<span style="min-width:75px;text-align:right;font-weight:700;color:#276749;">+' + fmt(Math.round(p.unrealizedPL)) + '</span>';
@@ -3947,23 +3920,25 @@ function setupKPIDetailPanels(state) {
       const worst = losers[0];
       const best = gainers[0];
       html += '<div class="detail-footer">Pire : ' + (worst?.label || '--') + ' (' + fmt(Math.round(worst?.unrealizedPL || 0)) + ') | Meilleure : ' + (best?.label || '--') + ' (+' + fmt(Math.round(best?.unrealizedPL || 0)) + ')</div>';
+      const comparaison = cadrage.am && window.comparaisonLatent?.(state);
+      if (comparaison) html = panneauCourtier(comparaison) + html;
       return html;
     },
     detailRealized: function() {
       // IBKR et Degiro appartiennent à 100 % à Amine (règle de propriété du projet, appliquée
       // partout ailleurs). En vue Nezha, la carte affichait donc 0 € et le panneau +60 187 €
       // sur 50 opérations qui ne sont pas les siennes.
-      if (_ownerPanneau === 'nezha') {
+      if (_ownerPanneau === 'nezha' || (!cadrage.am && !cadrage.clos)) {
         return '<div class="detail-header"><h4>P/L R\u00e9alis\u00e9</h4></div>'
           + '<div style="padding:20px;text-align:center;color:#718096;">'
-          + 'Aucune op\u00e9ration cl\u00f4tur\u00e9e pour Nezha \u2014 les comptes IBKR, Degiro et PEA sont ceux d\u2019Amine.</div>';
+          + 'Aucune op\u00e9ration cl\u00f4tur\u00e9e sur ce périmètre.</div>';
       }
       // IBKR closed + Degiro closed
-      const ibkrClosed = av.closedPositions || [];
-      const degiroClosed = av.degiroClosedPositions || [];
+      const ibkrClosed = cadrage.am ? av.closedPositions || [] : [];
+      const degiroClosed = cadrage.clos ? av.degiroClosedPositions || [] : [];
       const allClosed = ibkrClosed.map(t => ({ label: t.label || t.ticker, pl: t.pl || 0, source: 'IBKR' }))
         .concat(degiroClosed.map(t => ({ label: t.label || t.ticker, pl: t.pl || 0, source: 'Degiro' })))
-        .concat((av.peaClosedPositions || []).map(t => ({ label: t.label || t.ticker, pl: t.pl || 0, source: 'PEA' })));
+        .concat((cadrage.clos ? av.peaClosedPositions || [] : []).map(t => ({ label: t.label || t.ticker, pl: t.pl || 0, source: 'PEA' })));
       allClosed.sort((a, b) => b.pl - a.pl); // best first
       const items = allClosed.map(t => ({
         label: t.label + ' (' + t.source + ')',
@@ -3973,7 +3948,7 @@ function setupKPIDetailPanels(state) {
         color: t.pl >= 0 ? '#48bb78' : '#fc8181',
       }));
       let html = '<div class="detail-header"><h4>P/L Réalisé — Positions clôturées</h4>';
-      html += '<div class="detail-summary">' + allClosed.length + ' trades | Total ' + (av.combinedRealizedPL >= 0 ? '+' : '') + fmt(Math.round(av.combinedRealizedPL)) + '</div></div>';
+      html += '<div class="detail-summary">' + allClosed.length + ' trades | Total ' + (cadrage.plRealise >= 0 ? '+' : '') + fmt(Math.round(cadrage.plRealise)) + '</div></div>';
       html += '<div class="detail-body">';
       const maxVal = Math.max(...allClosed.map(t => Math.abs(t.pl)), 1);
       allClosed.forEach(t => {
@@ -3988,16 +3963,18 @@ function setupKPIDetailPanels(state) {
         html += '</div>';
       });
       html += '</div>';
+      const ajustements = cadrage.plRealise-allClosed.reduce((v,t)=>v+t.pl,0);
+      if (Math.abs(ajustements)>0.01) html += '<div class="detail-footer">Écart au total net (dont revenus et frais) '+fmt(ajustements)+'</div>';
       const bestTrade = allClosed[0];
       html += '<div class="detail-footer">🏆 Meilleur trade : ' + (bestTrade?.label || '--') + ' (+' + fmt(Math.round(bestTrade?.pl || 0)) + ')</div>';
       return html;
     },
     detailDeposits: function() {
-      const deps = av.depositHistory || [];
-      const totalPL = av.combinedUnrealizedPL + av.combinedRealizedPL;
-      const roi = av.totalDeposits > 0 ? (totalPL / av.totalDeposits * 100).toFixed(1) : '0.0';
+      const deps = cadrage.depots;
+      const totalPL = cadrage.plLatent + cadrage.plRealise;
+      const roi = cadrage.capitalDeploye > 0 ? (totalPL / cadrage.capitalDeploye * 100).toFixed(1) : '0.0';
       const totalFxGain = deps.reduce((s, d) => s + (d.fxGainEUR || 0), 0);
-      const totalInvested = deps.reduce((s, d) => s + d.amountEUR, 0);
+      const totalInvested = cadrage.capitalDeploye;
       let html = '<div class="detail-header"><h4>Historique des dépôts</h4>';
       html += '<div class="detail-summary">Total investi : ' + fmt(Math.round(totalInvested)) + ' | ROI : ' + (totalPL >= 0 ? '+' : '') + roi + '%</div></div>';
       html += '<div class="detail-body" style="max-height:500px;">';
@@ -4060,13 +4037,15 @@ function setupKPIDetailPanels(state) {
         html += '<div style="text-align:center;color:#718096;padding:10px;">Pas de dépôts enregistrés</div>';
       }
       html += '</div>';
-      var footer = 'Capital investi : ' + fmt(Math.round(totalInvested)) + ' → Valeur actuelle : ' + fmt(Math.round(av.totalStocks));
+      var footer = 'Capital investi : ' + fmt(Math.round(totalInvested)) + ' → Valeur actuelle : ' + fmt(Math.round(cadrage.nav));
+      if (cadrage.baseEstimee) footer += '<br>Inclut '+fmt(cadrage.baseEstimee)+' estimés pour IBKR Nezha, sans journal complet des versements.';
       if (Math.abs(totalFxGain) > 10) footer += ' | Impact FX total : ' + (totalFxGain >= 0 ? '+' : '') + fmt(Math.round(totalFxGain));
       footer += '<br>💡 "EUR (ajd)" = si vous aviez gardé la devise sans investir, sa valeur en EUR aujourd\'hui.';
       html += '<div class="detail-footer">' + footer + '</div>';
       return html;
     },
     detailDividends: function() {
+      if (!cadrage.am) return '<div class="detail-footer">Aucun dividende renseigné sur ce périmètre.</div>';
       const chartTWR = window._chartKPIData?.twr;
       const twrVal = chartTWR != null ? chartTWR : av.twr;
       let html = '<div class="detail-header"><h4>Dividendes & Performance</h4>';
@@ -4090,7 +4069,7 @@ function setupKPIDetailPanels(state) {
 
   // Click handler for all KPI cards
   document.querySelectorAll('.kpi-clickable[data-detail]').forEach(kpi => {
-    kpi.addEventListener('click', function() {
+    kpi.onclick = function() {
       const detailId = this.dataset.detail;
       // Toggle off if already active
       if (activeKPI === detailId) {
@@ -4110,7 +4089,7 @@ function setupKPIDetailPanels(state) {
         panel.style.display = 'block';
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
-    });
+    };
   });
 
   // Expose a global refresh function so app.js can re-render the active
@@ -7777,22 +7756,20 @@ function attachKPIInsights(state, view) {
     // (ESPP et SGTM compris), et le total inclut le cash des comptes-titres sans le dire.
     // Le compteur est dérivé de la collection RÉELLEMENT affichée, et le périmètre est nommé.
     (function () {
-      const r = av.reconciliation;
+      const r = window._reconciliationActions || av.reconciliation;
       const listees = (typeof window !== 'undefined' && window._positionsAffichees)
         ? window._positionsAffichees.length
         : av.concentration.nbLignes;
       insights['kpiActionsTotal'] = listees + ' lignes de titres pour \u20ac' + f(r.valTitres)
         + ', plus \u20ac' + f(r.cashCourtier) + ' de cash aux comptes-titres, moins \u20ac'
-        + f(Math.abs(r.detteMarge)) + ' de dette de marge en yens \u2014 soit la NAV affich\u00e9e.';
+        + f(Math.abs(r.detteMarge)) + ' de dette de marge \u2014 soit la NAV affich\u00e9e.';
     })();
     // v596 — les deux comptes IBKR (celui de Nezha depuis la v545), comme le tableau des positions.
-    const _lignesIbkr = av.ibkrPositions.concat(av.nezhaIbkrPositions || []);
-    const losers = _lignesIbkr.filter(p => p.unrealizedPL < 0);
-    const winners = _lignesIbkr.filter(p => p.unrealizedPL >= 0);
-    insights['kpiActionsUnrealizedPL'] = winners.length + ' positions en gain, ' + losers.length + ' en perte. Perte latente totale : \u20ac' + f(losers.reduce((s,p) => s + p.unrealizedPL, 0)) + '.';
-    insights['kpiActionsRealizedPL'] = '+\u20ac' + f(av.combinedRealizedPL) + ' r\u00e9alis\u00e9 (IBKR + Degiro + PEA).';
-    insights['kpiActionsTotalDeposits'] = 'Total inject\u00e9 dans les march\u00e9s. P/L total = ' + (av.combinedUnrealizedPL + av.combinedRealizedPL >= 0 ? '+' : '') + '\u20ac' + f(av.combinedUnrealizedPL + av.combinedRealizedPL) + ' (' + ((av.combinedUnrealizedPL + av.combinedRealizedPL) / av.totalDeposits * 100).toFixed(1) + '% du capital).';
-    insights['kpiActionsDividends'] = '\u20ac' + f(av.dividends) + ' de dividendes bruts re\u00e7us. Retenue \u00e0 la source selon le pays de l\u2019\u00e9metteur : '
+    const cadrage = window._reconciliationActions || av.reconciliation;
+    insights['kpiActionsUnrealizedPL'] = 'Valeur des titres moins coût historique. '+fmt(cadrage.plLatent)+' sur '+fmt(cadrage.coutTitres)+'.';
+    insights['kpiActionsRealizedPL'] = 'Résultat réalisé net '+fmt(cadrage.plRealise)+'.';
+    insights['kpiActionsTotalDeposits'] = 'Capital net déployé '+fmt(cadrage.capitalDeploye)+'.';
+    insights['kpiActionsDividends'] = '\u20ac' + f(cadrage.dividendes ?? av.dividends) + ' de dividendes bruts re\u00e7us. Retenue \u00e0 la source selon le pays de l\u2019\u00e9metteur : '
       // v596 — taux lus dans WHT_RATES (l'Allemagne et les Pays-Bas manquaient au texte figé).
       + [['france', 'France'], ['netherlands', 'Pays-Bas'], ['germany', 'Allemagne'], ['us', '\u00c9tats-Unis'], ['japan', 'Japon']]
         .filter(([k]) => WHT_RATES[k] != null)
@@ -8164,7 +8141,7 @@ function renderImmoFinancingView(state) {
   renderImmoFinComparisonTable(result);
 
   // ── Charts (lazy import to avoid circular dep) ──
-  import('./charts.js?v=625').then(m => {
+  import('./charts.js?v=626').then(m => {
     // v310 — passer le mode d'affichage sélectionné (absolu/zoom/delta)
     if (typeof m.buildImmoFinPatrimoineChart === 'function') m.buildImmoFinPatrimoineChart(result, _immoFinChartMode);
     if (typeof m.buildImmoFinLtvChart === 'function') m.buildImmoFinLtvChart(result);

@@ -3,7 +3,7 @@ const fs = require('fs'), path = require('path'), os = require('os'), assert = r
 const { contenuClair } = require('./_clair.cjs');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'nw-lmnp-vues-'));
 for (const f of ['data.js', 'engine.js', 'facturation_contract.js', 'render.js', 'simulators.js',
-  'charts.js', 'api.js', 'price_snapshot.js', 'deploiements.js']) {
+  'charts.js', 'exposition.js', 'api.js', 'price_snapshot.js', 'deploiements.js']) {
   const src = f === 'data.js' ? contenuClair() : fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8');
   fs.writeFileSync(path.join(tmp, f), src.replace(/\?v=\d+/g, ''));
 }

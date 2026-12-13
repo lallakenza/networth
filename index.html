@@ -1686,6 +1686,88 @@
 .treemap-description { font-size:11px; color:var(--text-secondary); line-height:1.5; margin:0 0 12px; }
 @media(max-width:600px) { .treemap-modes { width:100%; } .treemap-modes button { flex:1; padding:8px 6px; min-height:44px; } }
 @media(prefers-reduced-motion:reduce) { .treemap-modes button { transition:none; } }
+/* v626 (local) — exposure tool (Actions › Allocations) */
+.expo { font-variant-numeric:tabular-nums; }
+.expo h3 { margin-bottom:0; }
+.expo-tete { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 20px; }
+.expo-perimetre { margin:4px 0 0; font-size:12.5px; color:var(--text-secondary); }
+.expo-bascule { display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+.expo-bouton { font:inherit; font-size:14px; font-weight:600; min-height:40px; padding:8px 18px; border:1px solid var(--primary); border-radius:8px; color:var(--primary); background:var(--surface); cursor:pointer; transition:background-color 150ms ease,color 150ms ease; }
+.expo-bouton:hover { background:var(--primary-soft); }
+.expo-bouton[aria-pressed="true"] { color:#fff; background:var(--primary); }
+.expo-bouton[aria-pressed="true"]:hover { background:#16304f; }
+.expo-bouton:focus-visible, .expo-recherche:focus-visible, .expo-ligne:focus-visible, .expo-plus:focus-visible, .expo-sources summary:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.expo-etat { font-size:12px; font-weight:600; color:var(--warning); text-align:right; }
+.expo-outils { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 12px; margin:14px 0 4px; }
+.expo-outils .treemap-modes { margin:0; }
+.expo-recherche { font:inherit; font-size:14px; min-height:38px; width:240px; max-width:100%; padding:7px 12px; border:1px solid var(--border-strong); border-radius:8px; color:var(--text); background:var(--surface); }
+.expo-recherche::placeholder { color:var(--text-muted); }
+.expo-apercu { display:flex; height:10px; margin:12px 0 8px; overflow:hidden; border-radius:3px; background:var(--surface-subtle); }
+.expo-apercu i, .expo-piste i { display:block; height:100%; flex:none; }
+.expo-legende { display:flex; flex-wrap:wrap; gap:4px 16px; margin:0 0 8px; font-size:12px; color:var(--text-secondary); }
+.expo-legende span { display:inline-flex; align-items:center; gap:6px; }
+.expo-legende b { color:var(--text); font-weight:600; }
+.expo-legende .expo-legende-note { color:var(--text-muted); }
+.expo-pastille { display:inline-block; flex:none; width:10px; height:10px; border-radius:2px; }
+.chart-container.expo-treemap { height:420px; padding:8px; margin:4px 0 8px; }
+.expo-fonds { display:flex; flex-wrap:wrap; align-items:center; gap:6px; font-size:11.5px; color:var(--text-secondary); }
+.expo-fonds-titre { font-weight:600; color:var(--text); margin-right:2px; }
+.expo-fonds-puce { padding:3px 8px; border:1px solid var(--border); border-radius:999px; background:var(--surface); }
+.expo-fonds-puce b { color:var(--text); }
+.expo-fonds-partiel { border-color:#fcd34d; background:var(--warning-soft); }
+.expo-tableau { display:grid; grid-template-columns:minmax(0,1fr) minmax(260px,34%); margin-top:14px; overflow:hidden; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.expo-liste { min-width:0; border-right:1px solid var(--border); }
+.expo-entete, .expo-ligne { display:grid; grid-template-columns:minmax(120px,1.2fr) minmax(70px,1fr) 100px 64px; align-items:center; gap:12px; padding:10px 16px; text-align:right; }
+.expo-entete { font-size:11.5px; color:var(--text-muted); background:var(--surface-subtle); border-bottom:1px solid var(--border); }
+.expo-entete span:nth-child(-n+2) { text-align:left; }
+.expo-ligne { width:100%; font:inherit; font-size:13.5px; color:var(--text); background:transparent; border:0; border-bottom:1px solid var(--surface-subtle); cursor:pointer; }
+.expo-ligne:hover { background:var(--hover-overlay); }
+.expo-ligne[aria-pressed="true"] { background:var(--primary-soft); }
+.expo-nom { display:flex; flex-direction:column; min-width:0; text-align:left; }
+.expo-nom b { font-weight:600; overflow-wrap:anywhere; }
+.expo-nom small { font-size:11.5px; color:var(--text-muted); }
+.expo-piste { display:flex; height:10px; overflow:hidden; border-radius:2px; background:var(--surface-subtle); }
+.expo-poids { font-weight:650; }
+.expo-plus { width:100%; padding:12px; font:inherit; font-size:13px; font-weight:600; color:var(--primary); background:transparent; border:0; cursor:pointer; }
+.expo-plus:hover { background:var(--hover-overlay); }
+.expo-vide { margin:0; padding:18px 16px; font-size:13px; color:var(--text-secondary); }
+.expo-detail { position:sticky; top:0; align-self:start; padding:16px 18px; }
+.expo-detail:empty { display:none; }
+.expo-detail h4 { margin:0; font-size:17px; overflow-wrap:anywhere; text-wrap:balance; }
+.expo-detail-total { margin-top:2px; font-size:24px; font-weight:650; color:var(--primary); }
+.expo-detail > p { margin:2px 0 10px; font-size:12.5px; color:var(--text-secondary); }
+.expo-detail .expo-note { margin-top:10px; font-size:12px; }
+.expo-parts { margin:0; padding:0; list-style:none; }
+.expo-parts li { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--surface-subtle); font-size:13px; }
+.expo-parts li > span:first-child { display:flex; gap:8px; min-width:0; }
+.expo-parts li > span:first-child .expo-pastille { margin-top:4px; }
+.expo-parts small { display:block; font-size:11.5px; color:var(--text-muted); }
+.expo-part-val { text-align:right; white-space:nowrap; }
+.expo-sources { margin-top:14px; font-size:12.5px; color:var(--text-secondary); }
+.expo-sources summary { cursor:pointer; font-weight:600; color:var(--primary); }
+.expo-sources p { max-width:85ch; margin:8px 0 0; line-height:1.5; }
+.expo-sources a { color:var(--primary); }
+.expo-sources-fonds { margin:8px 0 0; padding-left:18px; line-height:1.5; }
+.expo-couverture { margin-top:10px; border-collapse:collapse; font-size:12px; }
+.expo-couverture caption { text-align:left; padding-bottom:4px; color:var(--text-secondary); }
+.expo-couverture th, .expo-couverture td { padding:4px 12px 4px 0; text-align:right; border-bottom:1px solid var(--surface-subtle); }
+.expo-couverture th:first-child { text-align:left; }
+@media(max-width:800px) {
+  .expo-tete { align-items:stretch; }
+  .expo-bascule { width:100%; align-items:stretch; }
+  .expo-bouton { min-height:44px; }
+  .expo-etat { text-align:left; }
+  .expo-outils { flex-direction:column; align-items:stretch; }
+  .expo-recherche { width:100%; min-height:44px; font-size:16px; }
+  .chart-container.expo-treemap { height:340px; }
+  .expo-tableau { display:block; }
+  .expo-liste { border-right:0; }
+  .expo-entete, .expo-ligne { grid-template-columns:minmax(0,1fr) 88px 54px; gap:6px 8px; padding:10px 12px; }
+  .expo-entete span:nth-child(2) { display:none; }
+  .expo-ligne .expo-piste { grid-column:1 / -1; grid-row:2; height:5px; }
+  .expo-detail { position:static; padding:12px 14px; background:var(--surface-subtle); border-bottom:1px solid var(--border); }
+}
+@media(prefers-reduced-motion:reduce) { .expo-bouton { transition:none; } }
 @media(max-width:700px) { .lmnp-evidence-grid { grid-template-columns:1fr; } .lmnp-panel { padding:12px; } }
 </style>
 <!-- ── PWA (v426) : rend le dashboard installable sur l'écran d'accueil ──
@@ -1735,6 +1817,26 @@
     });
   }
 </script>
+<style>
+.actions-perimetre,.actions-note,.latent-pont{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:12px 0;font-size:13px}
+.actions-note{color:var(--gray,#586578);font-size:12px;line-height:1.5}
+#ytdScopeToggle{flex-wrap:wrap;max-width:100%}
+#ytdScopeToggle button{min-height:36px;font:inherit}
+#ytdScopeToggle button:focus-visible{outline:2px solid #108378;outline-offset:-3px}
+.latent-courtier{margin:12px;padding:14px;background:var(--surface,#fff);border:1px solid var(--border,#dbe3ec);border-radius:9px;line-height:1.5;font-size:13px}
+.latent-courtier b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.latent-courtier summary{cursor:pointer;font-weight:600;margin-top:8px}
+.latent-courtier table{width:100%;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
+.latent-courtier :is(td,th){padding:6px;text-align:right}
+.latent-courtier :is(td,th):first-child{text-align:left}
+@media(max-width:640px){
+#kpi-actions,#kpi-actions-pl{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#kpi-actions .kpi:first-child,#kpi-actions-pl .kpi:last-child{grid-column:1/-1}
+#kpiDetailPanel .detail-body>div[style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+#ytdScopeToggle button{min-height:44px;flex:auto;padding:4px 8px!important}
+.latent-courtier{margin:6px;padding:10px}
+}
+</style>
 </head>
 <body>
 
@@ -3766,6 +3868,16 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
 <div class="card hidden" data-view="actions">
   <h2><span class="section-icon" style="background: var(--accent);">&#x1F4C8;</span>Cockpit Actions & Crypto</h2>
 <!-- v431 : les 5 lignes qui ont bougé aujourd’hui, avant le tableau de 52 -->
+<div class="actions-perimetre">
+    <strong id="actionsPerimetre" aria-live="polite">Portefeuille</strong>
+    <div id="ytdScopeToggle" style="display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid #cbd5e0;font-size:11px;font-weight:600">
+      <button data-scope="ibkr" style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">IBKR</button>
+      <button data-scope="espp" title="Actions ACN encore détenues chez UBS (plan ESPP Accenture). Celles d'Amine sont chez IBKR depuis le 09/10/2026 et comptent dans IBKR." style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">UBS</button>
+      <button data-scope="degiro" style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">Degiro + PEA</button>
+      <button data-scope="maroc" style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">Maroc</button>
+      <button data-scope="all" class="active" style="padding:4px 12px;border:none;cursor:pointer;background:#2d3748;color:#fff;transition:all .15s">Tous</button>
+    </div>
+</div>
 <div id="topMovers"></div>
 
 
@@ -3780,11 +3892,7 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
     <div class="kpi gold kpi-clickable" data-detail="detailDeposits" title="Capital Net Déployé = dépôts cumulés − retraits cumulés. Pour un compte clôturé à profit (Degiro), cette valeur est négative (le cash extrait en profit est déjà sorti). Cliquer pour voir le détail par plateforme."><div class="value" id="kpiActionsTotalDeposits">--</div><div class="label" id="kpiActionsDepositsLabel">Capital Net D&eacute;ploy&eacute;</div><div class="sub" id="kpiActionsDepositsSub" style="font-size:10px;color:#718096;margin-top:2px"></div></div>
     <div class="kpi kpi-clickable" data-detail="detailDividends"><div class="value" id="kpiActionsDividends">--</div><div class="sub" id="kpiActionsTWR"></div><div class="label">Dividendes bruts</div></div>
   </div>
-  <div id="plMethodNote" style="margin:10px 0 2px;padding:6px 10px;font-size:11px;color:#718096;background:#f7fafc;border-left:3px solid #cbd5e0;border-radius:0 4px 4px 0;line-height:1.5">
-    <strong style="color:#4a5568">P/L R&eacute;alis&eacute; + Non R&eacute;alis&eacute;</strong> = somme position par position (gains sur trades + valorisation des positions ouvertes).<br>
-    <strong style="color:#4a5568">P&amp;L ci-dessous</strong> = NAV &minus; d&eacute;p&ocirc;ts (simulation globale du portefeuille). Inclut en plus : int&eacute;r&ecirc;ts sur marge, FX sur cash, commissions, FTT.
-    La diff&eacute;rence entre les deux correspond &agrave; ces co&ucirc;ts/revenus annexes.
-  </div>
+  <div class="actions-note" id="plMethodNote"></div>
   <div class="kpi-strip" id="kpi-actions-pl" style="grid-template-columns: repeat(5, 1fr); margin-top:4px;">
     <div class="kpi kpi-clickable" data-detail="detailPLDaily"><div class="value" id="kpiPLDaily">--</div><div class="label">P&amp;L Daily</div></div>
     <div class="kpi kpi-clickable" data-detail="detailPLMTD"><div class="value" id="kpiPLMTD">--</div><div class="label">P&amp;L MTD</div></div>
@@ -3865,13 +3973,6 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
 
   <!-- TOGGLE BUTTONS — between chart and KPI cards for easy access when scrolling -->
   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
-    <div id="ytdScopeToggle" style="display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid #cbd5e0;font-size:11px;font-weight:600">
-      <button data-scope="ibkr" style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">IBKR</button>
-      <button data-scope="espp" title="Actions ACN encore détenues chez UBS (plan ESPP Accenture). Celles d'Amine sont chez IBKR depuis le 09/10/2026 et comptent dans IBKR." style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">UBS</button>
-      <button data-scope="degiro" style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">Degiro + PEA</button>
-      <button data-scope="maroc" style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">Maroc</button>
-      <button data-scope="all" class="active" style="padding:4px 12px;border:none;cursor:pointer;background:#2d3748;color:#fff;transition:all .15s">Tous</button>
-    </div>
     <div id="ytdModeToggle" style="display:inline-flex;border-radius:6px;overflow:hidden;border:1px solid #cbd5e0;font-size:11px;font-weight:600">
       <button data-mode="value" class="active" style="padding:4px 12px;border:none;cursor:pointer;background:#2d3748;color:#fff;transition:all .15s">Valeur</button>
       <button data-mode="pl" style="padding:4px 12px;border:none;cursor:pointer;background:#fff;color:#4a5568;transition:all .15s">P&amp;L</button>
@@ -3898,14 +3999,33 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
   
 <!-- v429 : section repliée — détail à un clic, réponses d'abord -->
 <div style="border:1px solid var(--border,#e7e5e4);border-radius:10px;margin:14px 0;overflow:hidden;background:var(--surface,#fff);"><button type="button" aria-expanded="false" aria-controls="secActAlloc" onclick="var d=document.getElementById('secActAlloc');var o=d.style.display==='none';d.style.display=o?'block':'none';this.setAttribute('aria-expanded',o?'true':'false');this.querySelector('.chev').textContent=o?'\u25B2':'\u25BC';if(o){window.dispatchEvent(new Event('resize'));d.querySelectorAll('canvas').forEach(function(c){try{var g=Chart.getChart(c);if(g)g.resize();}catch(e){}});}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:none;background:#fafaf9;cursor:pointer;text-align:left;font-family:inherit;"><span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:600;color:#2d3748;">Allocations</span><span style="font-size:11.5px;color:#718096;font-weight:400;">Treemap, classes d'actifs, géographie, secteurs — 4 graphiques</span></span><span class="chev" aria-hidden="true" style="color:#718096;font-size:11px;">&#x25BC;</span></button><div id="secActAlloc" style="display:none;padding:0 16px 16px;"><div style="margin-top:20px;">
-    <h3><span class="section-icon" style="background: var(--accent);">&#x1F9E9;</span>Treemap Actions & Crypto</h3>
-    <div id="actionsTreemapModes" class="treemap-modes" role="group" aria-label="Regroupement du treemap">
-      <button type="button" data-treemap-mode="geo" aria-pressed="true" aria-controls="actionsTreemap">Pays / zone</button>
-      <button type="button" data-treemap-mode="type" aria-pressed="false" aria-controls="actionsTreemap">Or / Actions / ETF / Crypto</button>
-      <button type="button" data-treemap-mode="combined" aria-pressed="false" aria-controls="actionsTreemap">Les deux</button>
+    <!-- v626 (local) — exposure tool: one button groups or looks through the ETFs; treemap and table share one computation -->
+    <div id="expoOutil" class="expo">
+      <div class="expo-tete">
+        <div>
+          <h3><span class="section-icon" style="background: var(--accent);">&#x1F9E9;</span>Treemap Actions &amp; Crypto</h3>
+          <p id="expoPerimetre" class="expo-perimetre"></p>
+        </div>
+        <div class="expo-bascule">
+          <button type="button" id="expoBascule" class="expo-bouton" aria-pressed="false" aria-describedby="expoEtat" aria-controls="actionsTreemap expoListe">Décomposer les ETF</button>
+          <span id="expoEtat" class="expo-etat" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="expo-outils">
+        <div id="expoAxes" class="treemap-modes" role="group" aria-label="Regrouper par"></div>
+        <input id="expoRecherche" class="expo-recherche" type="search" autocomplete="off" spellcheck="false" placeholder="Entreprise, ticker…" aria-label="Rechercher une entreprise, un ticker ou un ETF">
+      </div>
+      <div id="expoApercu" class="expo-apercu" role="img" aria-label="Répartition des titres"></div>
+      <div id="expoLegende" class="expo-legende"></div>
+      <p id="actionsTreemapDescription" class="treemap-description" aria-live="polite"></p>
+      <div class="chart-container expo-treemap"><canvas id="actionsTreemap" role="img" aria-label="Répartition des positions du portefeuille" aria-describedby="actionsTreemapDescription"></canvas></div>
+      <div id="expoFonds" class="expo-fonds"></div>
+      <div class="expo-tableau">
+        <div id="expoListe" class="expo-liste"></div>
+        <aside id="expoDetail" class="expo-detail" aria-live="polite" aria-label="Détail de la ligne sélectionnée"></aside>
+      </div>
+      <details class="expo-sources"><summary>Sources et méthode</summary><div id="expoSources"></div></details>
     </div>
-    <p id="actionsTreemapDescription" class="treemap-description" aria-live="polite"></p>
-    <div class="chart-container" style="height:380px"><canvas id="actionsTreemap" role="img" aria-label="Répartition des positions du portefeuille" aria-describedby="actionsTreemapDescription"></canvas></div>
   </div>
 
   <div style="margin-top:24px;">
@@ -3918,13 +4038,13 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
 
   <div class="grid2" style="margin-top:24px;">
     <div>
-      <h3>Allocation G&eacute;ographique</h3>
+      <h3>Allocation géographique · ETF entiers</h3>
       <div class="chart-container" style="height: 280px;">
         <canvas id="actionsGeoChart"></canvas>
       </div>
     </div>
     <div>
-      <h3>Allocation Sectorielle</h3>
+      <h3>Allocation sectorielle · ETF entiers</h3>
       <div class="chart-container" style="height: 280px;">
         <canvas id="actionsSectorChart"></canvas>
       </div>
@@ -3934,8 +4054,8 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
   </div></div>
 
 <!-- v429 : section repliée — détail à un clic, réponses d'abord -->
-<div style="border:1px solid var(--border,#e7e5e4);border-radius:10px;margin:14px 0;overflow:hidden;background:var(--surface,#fff);"><button type="button" aria-expanded="false" aria-controls="secActClosed" onclick="var d=document.getElementById('secActClosed');var o=d.style.display==='none';d.style.display=o?'block':'none';this.setAttribute('aria-expanded',o?'true':'false');this.querySelector('.chev').textContent=o?'\u25B2':'\u25BC';if(o){window.dispatchEvent(new Event('resize'));d.querySelectorAll('canvas').forEach(function(c){try{var g=Chart.getChart(c);if(g)g.resize();}catch(e){}});}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:none;background:#fafaf9;cursor:pointer;text-align:left;font-family:inherit;"><span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:600;color:#2d3748;">Positions fermées</span><span style="font-size:11.5px;color:#718096;font-weight:400;">IBKR + Degiro — historique des cessions réalisées</span></span><span class="chev" aria-hidden="true" style="color:#718096;font-size:11px;">&#x25BC;</span></button><div id="secActClosed" style="display:none;padding:0 16px 16px;"><div style="margin-top:16px;">
-    <h3 style="margin-top:20px;">Positions Ferm&eacute;es (IBKR + Degiro + PEA)</h3>
+<div style="border:1px solid var(--border,#e7e5e4);border-radius:10px;margin:14px 0;overflow:hidden;background:var(--surface,#fff);"><button type="button" aria-expanded="false" aria-controls="secActClosed" onclick="var d=document.getElementById('secActClosed');var o=d.style.display==='none';d.style.display=o?'block':'none';this.setAttribute('aria-expanded',o?'true':'false');this.querySelector('.chev').textContent=o?'\u25B2':'\u25BC';if(o){window.dispatchEvent(new Event('resize'));d.querySelectorAll('canvas').forEach(function(c){try{var g=Chart.getChart(c);if(g)g.resize();}catch(e){}});}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:none;background:#fafaf9;cursor:pointer;text-align:left;font-family:inherit;"><span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:600;color:#2d3748;">Positions fermées</span><span style="font-size:11.5px;color:#718096;font-weight:400;">Historique des cessions de la sélection</span></span><span class="chev" aria-hidden="true" style="color:#718096;font-size:11px;">&#x25BC;</span></button><div id="secActClosed" style="display:none;padding:0 16px 16px;"><div style="margin-top:16px;">
+    <h3 style="margin-top:20px;">Positions fermées de la sélection</h3>
     <div class="table-wrap" style="--tbl-min: 740px">
     <table id="allClosedTable">
       <thead><tr><th data-sort="label" data-sort-type="string">Position</th><th data-sort="source" data-sort-type="string">Source</th><th class="num" data-sort="costEUR">Co&ucirc;t</th><th class="num" data-sort="proceedsEUR">Produit</th><th class="num" data-sort="pl">P/L R&eacute;alis&eacute;</th><th class="num" data-sort="_ifHeldValueEUR">Si gard&eacute; auj.</th><th class="num" data-sort="_ifHeldPLvsProceeds">+/- value</th><th class="num" data-sort="_ifHeldPctVsSale" title="Écart entre la valeur si gardé et le produit de la vente, en % du produit">% vs vente</th></tr></thead>
@@ -3945,13 +4065,13 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
   </div>
 
   <div class="success" style="margin-top:14px;">
-    <strong>P/L R&eacute;alis&eacute; Combin&eacute; (IBKR + Degiro + PEA) :</strong> <strong id="actionsCombinedPL" class="pos">--</strong>
+    <strong>Réalisé net de la sélection :</strong> <strong id="actionsCombinedPL" class="pos">--</strong>
   </div>
 
   </div></div>
 
 <!-- v429 : section repliée — détail à un clic, réponses d'abord -->
-<div style="border:1px solid var(--border,#e7e5e4);border-radius:10px;margin:14px 0;overflow:hidden;background:var(--surface,#fff);"><button type="button" aria-expanded="false" aria-controls="secActCash" onclick="var d=document.getElementById('secActCash');var o=d.style.display==='none';d.style.display=o?'block':'none';this.setAttribute('aria-expanded',o?'true':'false');this.querySelector('.chev').textContent=o?'\u25B2':'\u25BC';if(o){window.dispatchEvent(new Event('resize'));d.querySelectorAll('canvas').forEach(function(c){try{var g=Chart.getChart(c);if(g)g.resize();}catch(e){}});}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:none;background:#fafaf9;cursor:pointer;text-align:left;font-family:inherit;"><span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:600;color:#2d3748;">Cash IBKR multi-devises</span><span style="font-size:11.5px;color:#718096;font-weight:400;">liquidités du compte-titres, dont la marge JPY</span></span><span class="chev" aria-hidden="true" style="color:#718096;font-size:11px;">&#x25BC;</span></button><div id="secActCash" style="display:none;padding:0 16px 16px;"><h3 style="margin-top:20px;">Cash IBKR Multi-devises</h3>
+<div style="border:1px solid var(--border,#e7e5e4);border-radius:10px;margin:14px 0;overflow:hidden;background:var(--surface,#fff);"><button type="button" aria-expanded="false" aria-controls="secActCash" onclick="var d=document.getElementById('secActCash');var o=d.style.display==='none';d.style.display=o?'block':'none';this.setAttribute('aria-expanded',o?'true':'false');this.querySelector('.chev').textContent=o?'\u25B2':'\u25BC';if(o){window.dispatchEvent(new Event('resize'));d.querySelectorAll('canvas').forEach(function(c){try{var g=Chart.getChart(c);if(g)g.resize();}catch(e){}});}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;border:none;background:#fafaf9;cursor:pointer;text-align:left;font-family:inherit;"><span style="display:flex;flex-direction:column;gap:2px;"><span style="font-size:14px;font-weight:600;color:#2d3748;">Liquidités IBKR · Amine</span><span style="font-size:11.5px;color:#718096;font-weight:400;">liquidités du compte-titres, dont la marge JPY</span></span><span class="chev" aria-hidden="true" style="color:#718096;font-size:11px;">&#x25BC;</span></button><div id="secActCash" style="display:none;padding:0 16px 16px;"><h3 style="margin-top:20px;">Liquidités IBKR · Amine</h3>
   <div style="overflow-x:auto;"><table>
     <thead><tr><th>Devise</th><th class="num">Montant natif</th><th class="num">Valeur</th><th class="num">Taux marge /an</th><th class="num">Co&ucirc;t /mois</th><th class="num" id="actionsCashThEmprunt">Emprunter 10&nbsp;000 /an</th><th class="num" id="actionsCashThWio">10&nbsp;000 sur Wio /an</th><th>Rapatrier depuis Wio&nbsp;?</th></tr></thead>
     <tbody id="actionsCashTbody"></tbody>
@@ -3963,8 +4083,8 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
     <strong>M&eacute;triques IBKR :</strong>
     Commissions (all-time) : <strong id="actionsCommissions">--</strong> |
     D&eacute;p&ocirc;ts IBKR : <strong id="actionsDeposits">--</strong> |
-    NAV report&eacute;e : <strong id="actionsNAV">--</strong> |
-    TWR : <strong id="actionsTWR">--</strong>
+    Valeur nette calculée : <strong id="actionsNAV">--</strong> |
+    TWR du relevé : <strong id="actionsTWR">--</strong>
   </div>
 
   </div></div>
@@ -4811,7 +4931,7 @@ window._nwCookieValide = (getCookie(AUTH_COOKIE) === AUTH_HASH);
 
 </div>
 
-<script type="module" src="js/app.js?v=625"></script>
+<script type="module" src="js/app.js?v=626"></script>
 
 </body>
 </html>

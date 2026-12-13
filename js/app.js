@@ -4,17 +4,17 @@
 // See ARCHITECTURE.md for full documentation (pipeline, state
 // flow, cache-busting, version history, and audit changelog).
 
-import { PORTFOLIO, FX_STATIC, DATA_LAST_UPDATE, EQUITY_HISTORY, APP_VERSION , PRICE_REFS_AS_OF, SOLDES_RETROACTIFS, RELEVES_QUOTIDIENS, SNAPSHOTS_RECONSTRUITS } from './data.js?v=625';
+import { PORTFOLIO, FX_STATIC, DATA_LAST_UPDATE, EQUITY_HISTORY, APP_VERSION , PRICE_REFS_AS_OF, SOLDES_RETROACTIFS, RELEVES_QUOTIDIENS, SNAPSHOTS_RECONSTRUITS } from './data.js?v=626';
 import { deverrouiller, deverrouillerDepuisSession, blobDisponible,
          deverrouillerDepuisAppareil, deverrouillerDepuisServeur,
-         appareilAppaire, oublierAppareil } from './unlock.js?v=625';
-import { compute, getGrandTotal, buildDailySnapshot, appliquerSoldesRetroactifs } from './engine.js?v=625';
-import { render, applySnapshotDeltas } from './render.js?v=625';
-import { chargerContratDistant } from './facturation_contract.js?v=625';
-import { fetchFXRates, fetchStockPrices, retryFailedTickers, fetchSoldStockPrices, clearCache, fetchHistoricalPrices, getStockQuote, getStockHistory, resolveMarket, getMoroccanPriceAt, pickMoroccanPriceAt, getHistoricalBase, saveHistStore, saveServerHistory, maybeSaveDailySnapshot, loadSnapshots, loadImmoRef, applyImmoRef, fetchBenchmarks, benchmarksDepuisHistorique, fusionnerBenchmarks } from './api.js?v=625';
-import { rebuildAllCharts, buildCFProjection, coupleChartZoomOut, buildPortfolioYTDChart, redrawChartForPeriod, switchChartMode, buildEquityHistoryChart, renderPortfolioChart } from './charts.js?v=625';
-import { initSimulators, bindSimulatorEvents } from './simulators.js?v=625';
-import { PRICE_SNAPSHOT } from './price_snapshot.js?v=625';
+         appareilAppaire, oublierAppareil } from './unlock.js?v=626';
+import { compute, getGrandTotal, buildDailySnapshot, appliquerSoldesRetroactifs } from './engine.js?v=626';
+import { render, applySnapshotDeltas } from './render.js?v=626';
+import { chargerContratDistant } from './facturation_contract.js?v=626';
+import { fetchFXRates, fetchStockPrices, retryFailedTickers, fetchSoldStockPrices, clearCache, fetchHistoricalPrices, getStockQuote, getStockHistory, resolveMarket, getMoroccanPriceAt, pickMoroccanPriceAt, getHistoricalBase, saveHistStore, saveServerHistory, maybeSaveDailySnapshot, loadSnapshots, loadImmoRef, applyImmoRef, fetchBenchmarks, benchmarksDepuisHistorique, fusionnerBenchmarks } from './api.js?v=626';
+import { rebuildAllCharts, buildCFProjection, coupleChartZoomOut, buildPortfolioYTDChart, redrawChartForPeriod, switchChartMode, buildEquityHistoryChart, renderPortfolioChart } from './charts.js?v=626';
+import { initSimulators, bindSimulatorEvents } from './simulators.js?v=626';
+import { PRICE_SNAPSHOT } from './price_snapshot.js?v=626';
 
 // v545 — positions IBKR des DEUX comptes : celui d'Amine et le compte propre de Nezha. Les prix
 // live, les références de période et le prolongement des séries s'appliquent aux deux.
@@ -50,122 +50,20 @@ const IMMO_VIEWS = ['immobilier', 'apt_vitry', 'apt_rueil', 'apt_villejuif'];
 const ALL_VIEWS = ['couple', 'amine', 'nezha', 'actions', 'cash', 'immobilier', 'creances', 'budget', 'immo-financing', 'plan-fiscal', 'historique'];
 const IMMO_SUB_VIEWS = ['apt_vitry', 'apt_rueil', 'apt_villejuif'];
 
-// ---- Scope-aware KPI card updater ----
-/**
- * Updates static KPI cards in Actions view when toggling portfolio scope
- *
- * Recalculates and re-renders KPI totals (Total, P/L Unrealized, P/L Realized, Deposits, Dividends)
- * when the user switches between portfolio scopes (all, Amine, Nezha, ESPP, etc.).
- *
- * @param {string} scope - Portfolio scope: 'all'|'amine'|'nezha'|'espp'|'sgtm'|'ibkr'
- *
- * Flow:
- *   1. Fetch cached _actionsView (updated by renderActionsView)
- *   2. Look up scope-specific totals and P/L metrics
- *   3. Format values (EUR currency) and update DOM elements
- *   4. Add color coding: green for gains, red for losses
- *   5. Show P/L as percentage of deposits (sub-text)
- *
- * DOM Updates:
- *   - kpiActionsTotal: portfolio value
- *   - kpiActionsUnrealizedPL, kpiActionsRealizedPL: profit/loss with color
- *   - kpiActionsTotalDeposits: total invested
- *   - kpiActionsDividends: dividend income
- */
-function updateStaticKPIsForScope(scope) {
-  const av = window._actionsView;
-  if (!av) return;
-  const fmt = n => '€ ' + Math.round(n).toLocaleString('fr-FR');
-  const setT = (id, txt) => { const el = document.getElementById(id); if (el) el.textContent = txt; };
-  const setEur = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) { el.textContent = fmt(val); el.dataset.eur = Math.round(val); }
-  };
-  const setSubPct = (id, pct) => {
-    const el = document.getElementById(id);
-    if (!el) return;
-    let sub = el.parentElement?.querySelector('.kpi-sub-pct');
-    if (!sub) {
-      sub = document.createElement('span');
-      sub.className = 'kpi-sub-pct';
-      el.insertAdjacentElement('afterend', sub);
-    }
-    const sign = pct >= 0 ? '+' : '';
-    sub.textContent = sign + pct.toFixed(1) + '%';
-    sub.style.cssText = 'display:block;font-size:12px;font-weight:600;margin-top:2px;color:' + (pct >= 0 ? '#276749' : '#c53030') + ';';
-  };
-  const setKPI = (total, unrealPL, realPL, deposits, dividends, label) => {
-    setEur('kpiActionsTotal', total);
-    const plSign = unrealPL >= 0 ? '+' : '';
-    setT('kpiActionsUnrealizedPL', plSign + fmt(unrealPL));
-    const plEl = document.getElementById('kpiActionsUnrealizedPL');
-    if (plEl) plEl.className = 'value ' + (unrealPL >= 0 ? 'pl-pos' : 'pl-neg');
-    setSubPct('kpiActionsUnrealizedPL', deposits > 0 ? unrealPL / deposits * 100 : 0);
-
-    const rSign = realPL >= 0 ? '+' : '';
-    setT('kpiActionsRealizedPL', rSign + fmt(realPL));
-    const rEl = document.getElementById('kpiActionsRealizedPL');
-    if (rEl) rEl.className = 'value ' + (realPL >= 0 ? 'pl-pos' : 'pl-neg');
-    setSubPct('kpiActionsRealizedPL', deposits > 0 ? realPL / deposits * 100 : 0);
-
-    setT('kpiActionsTotalDeposits', fmt(deposits));
-    setT('kpiActionsDividends', fmt(dividends));
-
-    setT('kpiActionsTotalLabel', 'Total Actions (' + label + ')');
-    setT('kpiActionsUnrealizedLabel', 'P/L Non Réalisé (' + label + ')');
-    setT('kpiActionsRealizedLabel', 'P/L Réalisé (' + label + ')');
-    setT('kpiActionsDepositsLabel', 'Capital Net Déployé (' + label + ')');
-    // v280 (BUG-014): sub-line breakdown per plateforme (brut / retiré / net)
-    const subEl = document.getElementById('kpiActionsDepositsSub');
-    if (subEl) {
-      const fmt0 = n => Math.round(n).toLocaleString('fr-FR') + ' €';
-      const parts = [];
-      if (scope === 'all') {
-        // v569 — par courtier : les contributions ESPP d'Amine comptent chez IBKR, où sont ses ACN.
-        const _acnIBKR = av.acnCourtierAmine === 'IBKR';
-        parts.push('IBKR ' + fmt0(av.ibkrDepositsTotal + (_acnIBKR ? (av.esppDepositsAmine || 0) : 0)));
-        parts.push('UBS ' + fmt0((av.esppDeposits || 0) - (_acnIBKR ? (av.esppDepositsAmine || 0) : 0)));
-        parts.push('SGTM ' + fmt0(av.sgtmDepositsEUR));
-        if (av.degiroDepositsNet !== undefined) {
-          const dgNet = av.degiroDepositsNet;
-          parts.push('Degiro ' + (dgNet >= 0 ? '' : '−') + fmt0(Math.abs(dgNet)));
-        }
-      } else if (scope === 'degiro' && av.degiroDepositsGross !== undefined) {
-        parts.push('Brut ' + fmt0(av.degiroDepositsGross));
-        parts.push('Retiré ' + fmt0(av.degiroWithdrawals));
-      }
-      subEl.textContent = parts.join(' · ');
-    }
-  };
-
-  // v569 — regroupement par courtier : l'ACN d'Amine (plan ESPP) est chez IBKR depuis le 09/10/2026.
-  const _acnA = av.acnCourtierAmine === 'IBKR';
-  const esppTotal = (_acnA ? 0 : (av.esppCurrentVal || 0)) + (av.nezhaEsppCurrentVal || 0);
-  const esppPL = (_acnA ? 0 : (av.esppUnrealizedPL || 0)) + (av.nezhaEsppUnrealizedPL || 0);
-  const esppDep = (av.esppDeposits || 0) - (_acnA ? (av.esppDepositsAmine || 0) : 0);
-
-  switch (scope) {
-    case 'all':
-      setKPI(av.totalStocks, av.combinedUnrealizedPL, av.combinedRealizedPL, av.totalDeposits, av.dividends, 'Tous');
-      break;
-    case 'ibkr':
-      setKPI(av.ibkrNAV + (_acnA ? (av.esppCurrentVal || 0) : 0), av.totalUnrealizedPL + (_acnA ? (av.esppUnrealizedPL || 0) : 0),
-        av.realizedPL, av.ibkrDepositsTotal + (_acnA ? (av.esppDepositsAmine || 0) : 0), av.dividends, 'IBKR');
-      break;
-    case 'espp':
-      setKPI(esppTotal, esppPL, 0, esppDep, 0, 'UBS');
-      break;
-    case 'degiro':
-      // v280 (BUG-014): Degiro NAV=0 (clôturé), Net Déployé = dépôts − retraits ≈ −50,664 €
-      // Invariant : NAV − Net Déployé = 0 − (−50,664) = +50,664 ≈ Realized P&L ✓
-      // v585 — la portée couvre DEGIRO et le PEA Boursorama (les deux comptes clos).
-      setKPI(0, 0, av.comptesClosRealizedPL || 0, av.comptesClosDepositsNet || 0, 0, 'Degiro + PEA');
-      break;
-    case 'maroc':
-      setKPI(av.sgtmTotal || 0, av.sgtmUnrealizedPL || 0, 0, av.sgtmDepositsEUR || 0, 0, 'Maroc');
-      break;
+import { comparaisonLatent } from './latent_courtier.js?v=626';
+window.comparaisonLatent = comparaisonLatent;
+window._currentScope = window._currentScope || 'all';
+// Les filtres restent utilisables pendant la récupération des historiques et hors ligne.
+document.querySelectorAll('#ytdScopeToggle button').forEach(b=>b.addEventListener('click',()=>{
+  if (window._chartTogglesBound) return;
+  window._currentScope=b.dataset.scope;
+  refresh();
+  if (window._ytdChartFullData) {
+    renderPortfolioChart({scope:b.dataset.scope});
+    updateKPIsFromChart(window._chartDataByMode.ytd || window._ytdChartFullData,'store');
   }
-}
+  window._refreshActiveBreakdown?.();
+}));
 
 // ---- URL hash routing ----
 /**
@@ -591,10 +489,10 @@ function renderHeroChartFromStore() {
     const base = getHistoricalBase(PRICE_SNAPSHOT);
     if (!base || !base._fromStore) return false; // pas de store → on laisse loadLivePrices fetcher
     const r = buildPortfolioYTDChart(PORTFOLIO, base, FX_STATIC, {
-      mode: 'ytd', startingNAV: 209495, includeESPP: true, includeSGTM: true, scope: 'all',
+      mode: 'ytd', startingNAV: 209495, includeESPP: true, includeSGTM: true, scope: window._currentScope || 'all',
     });
     if (r) updateKPIsFromChart(r, 'store');   // amorçage : relevés stockés
-    buildPortfolioYTDChart(PORTFOLIO, base, FX_STATIC, { mode: '1y', includeESPP: true, includeSGTM: true, scope: 'all', skipRender: true });
+    buildPortfolioYTDChart(PORTFOLIO, base, FX_STATIC, { mode: '1y', includeESPP: true, includeSGTM: true, scope: window._currentScope || 'all', skipRender: true });
     update1YKPIFromChart();
     buildPortfolioYTDChart(PORTFOLIO, base, FX_STATIC, { mode: 'alltime', includeESPP: true, includeSGTM: true, skipRender: true });
     renderPortfolioChart();
@@ -712,18 +610,18 @@ window.nwOublierAppareil = () => oublierAppareil();
 
 /** Connexion par e-mail : appelée par la grille d'accueil. */
 window.nwEnvoyerCode = async (email) => {
-  const auth = await import('./auth.js?v=625');
+  const auth = await import('./auth.js?v=626');
   return auth.envoyerCode(email);
 };
 window.nwVerifierCode = async (email, code) => {
-  const auth = await import('./auth.js?v=625');
+  const auth = await import('./auth.js?v=626');
   await auth.verifierCode(email, code);
   const ok = await deverrouillerDepuisServeur();
   if (ok) apresDeverrouillage();
   return ok;
 };
 window.nwDeconnecter = async () => {
-  const auth = await import('./auth.js?v=625');
+  const auth = await import('./auth.js?v=626');
   auth.deconnecter();
   oublierAppareil();
 };
@@ -1776,12 +1674,12 @@ async function loadStockPrices(forceRefresh) {
           if (!(opts && opts.skipUnify)) unifyPrices(hist);
           // YTD (rendu visible) — scope 'all' (Tous) par défaut
           chartResultYTD = buildPortfolioYTDChart(PORTFOLIO, hist, FX_STATIC, {
-            mode: 'ytd', startingNAV: 209495, includeESPP: true, includeSGTM: true, scope: 'all',
+            mode: 'ytd', startingNAV: 209495, includeESPP: true, includeSGTM: true, scope: window._currentScope || 'all',
           });
           if (chartResultYTD) updateKPIsFromChart(chartResultYTD);
           // 1Y (silencieux — stocké dans _chartDataByMode['1y'])
           buildPortfolioYTDChart(PORTFOLIO, hist, FX_STATIC, {
-            mode: '1y', includeESPP: true, includeSGTM: true, scope: 'all', skipRender: true,
+            mode: '1y', includeESPP: true, includeSGTM: true, scope: window._currentScope || 'all', skipRender: true,
           });
           update1YKPIFromChart();
           // alltime (silencieux — splice 5Y/MAX)
@@ -1874,8 +1772,7 @@ async function loadStockPrices(forceRefresh) {
         if (ytdProgress) ytdProgress.style.display = 'none';
 
         // Legacy aliases for backward compatibility (utilisés par le bind owner-bar plus bas)
-        const historicalDataYTD = historicalData;
-        const historicalData1Y = historicalData;
+        window._historiqueActions = historicalData;
 
         // ── Rebuild avec le delta frais (unifie prix live + FX, puis rebuild complet) ──
         buildChartsFromHist(historicalData);
@@ -1942,10 +1839,10 @@ async function loadStockPrices(forceRefresh) {
         }
 
         // Track current state for toggles (exposed on window for KPI functions)
-        let currentScope = 'all';
+        let currentScope = window._currentScope || 'all';
         window._currentScope = currentScope;
         let currentPeriod = 'YTD';
-        let historicalDataToUse = historicalDataYTD;
+
 
         // BUG-021: Guard against duplicate event listener binding
         // loadStockPrices() is called on init, manual refresh, and 10-min auto-refresh.
@@ -1965,6 +1862,7 @@ async function loadStockPrices(forceRefresh) {
             btn.style.background = '#2d3748'; btn.style.color = '#fff';
             currentScope = btn.dataset.scope;
             window._currentScope = currentScope;
+            document.querySelectorAll('#ytdScopeToggle button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
             // ── Scope → chart display ──
             // Each scope shows ONLY that platform's evolution:
             //   ibkr   → IBKR-only NAV evolution
@@ -1975,7 +1873,7 @@ async function loadStockPrices(forceRefresh) {
             // Note: includeESPP/includeSGTM are always true so all series are computed;
             //       the 'scope' option tells the chart which series to DISPLAY.
             const scopeMode = currentPeriod === '1Y' ? '1y' : 'ytd';
-            const scopeResult = buildPortfolioYTDChart(PORTFOLIO, historicalDataToUse, FX_STATIC, {
+            const scopeResult = buildPortfolioYTDChart(PORTFOLIO, window._historiqueActions, FX_STATIC, {
               mode: scopeMode,
               startingNAV: 209495,
               includeESPP: true,
@@ -1988,7 +1886,7 @@ async function loadStockPrices(forceRefresh) {
             if (scopeResult && scopeMode === '1y') update1YKPIFromChart();
             // v269: When NOT in 1Y mode, silently update 1Y data (skipRender prevents canvas overwrite)
             if (scopeMode !== '1y') {
-              buildPortfolioYTDChart(PORTFOLIO, historicalData1Y, FX_STATIC, {
+              buildPortfolioYTDChart(PORTFOLIO, window._historiqueActions, FX_STATIC, {
                 mode: '1y',
                 includeESPP: true,
                 includeSGTM: true,
@@ -2005,7 +1903,7 @@ async function loadStockPrices(forceRefresh) {
               // window._chartKPIOverrides, que render.js re-sert à chaque re-render →
               // une carte YTD périmée assise à côté de cartes correctement re-scopées.
               // On rebâtit la série YTD du nouveau scope en silence et on rafraîchit.
-              const ytdRes = buildPortfolioYTDChart(PORTFOLIO, historicalDataYTD, FX_STATIC, {
+              const ytdRes = buildPortfolioYTDChart(PORTFOLIO, window._historiqueActions, FX_STATIC, {
                 mode: 'ytd',
                 startingNAV: 209495,
                 includeESPP: true,
@@ -2033,7 +1931,8 @@ async function loadStockPrices(forceRefresh) {
             // Re-apply P&L mode if active
             if (window._ytdDisplayMode === 'pl') switchChartMode('pl');
             // ── Update static KPI cards based on scope ──
-            updateStaticKPIsForScope(currentScope);
+            if (currentPeriod === 'MAX' || currentPeriod === '5Y') buildEquityHistoryChart(currentPeriod,{scope:currentScope});
+            refresh();
             // Refresh open breakdown panel (scope changed → new _chartBreakdown data)
             if (window._refreshActiveBreakdown) window._refreshActiveBreakdown();
           });
@@ -2054,7 +1953,7 @@ async function loadStockPrices(forceRefresh) {
               // Long-term: use EQUITY_HISTORY static monthly data
               buildEquityHistoryChart(currentPeriod, { scope: currentScope });
             } else if (currentPeriod === '1Y') {
-              historicalDataToUse = historicalData1Y;
+
               // v271: use cached 1Y data when available (fixes bug where buildPortfolioYTDChart
               // silently failed to execute). Only rebuild if scope changed.
               const cached1Y = window._chartDataByMode?.['1y'];
@@ -2068,7 +1967,7 @@ async function loadStockPrices(forceRefresh) {
                 // Cache miss or scope changed — rebuild
                 console.log('[app] 1Y: rebuilding (cached=' + !!cached1Y + ', scope=' + currentScope + ')');
                 try {
-                  const result1Y = buildPortfolioYTDChart(PORTFOLIO, historicalData1Y, FX_STATIC, {
+                  const result1Y = buildPortfolioYTDChart(PORTFOLIO, window._historiqueActions, FX_STATIC, {
                     mode: '1y',
                     includeESPP: true,
                     includeSGTM: true,
@@ -2084,7 +1983,7 @@ async function loadStockPrices(forceRefresh) {
               // Only update the 1Y KPI card (not Daily/MTD/YTD which need YTD chart data)
               update1YKPIFromChart();
             } else if (currentPeriod === 'YTD') {
-              historicalDataToUse = historicalDataYTD;
+
               // v269: if YTD data exists for current scope, just switch to it
               if (window._chartDataByMode.ytd && window._chartDataByMode.ytd.scope === currentScope) {
                 window._activeChartMode = 'ytd';
@@ -2092,7 +1991,7 @@ async function loadStockPrices(forceRefresh) {
                 redrawChartForPeriod('YTD');
               } else {
                 // Rebuild full YTD chart
-                const scopeResult = buildPortfolioYTDChart(PORTFOLIO, historicalDataYTD, FX_STATIC, {
+                const scopeResult = buildPortfolioYTDChart(PORTFOLIO, window._historiqueActions, FX_STATIC, {
                   mode: 'ytd',
                   startingNAV: 209495,
                   includeESPP: true,
@@ -2106,8 +2005,8 @@ async function loadStockPrices(forceRefresh) {
               if (window._activeChartMode !== 'ytd') {
                 // If YTD data not yet built for this scope, rebuild it
                 if (!window._chartDataByMode.ytd || window._chartDataByMode.ytd.scope !== currentScope) {
-                  historicalDataToUse = historicalDataYTD;
-                  const scopeResult = buildPortfolioYTDChart(PORTFOLIO, historicalDataYTD, FX_STATIC, {
+
+                  const scopeResult = buildPortfolioYTDChart(PORTFOLIO, window._historiqueActions, FX_STATIC, {
                     mode: 'ytd',
                     startingNAV: 209495,
                     includeESPP: true,
@@ -2119,7 +2018,7 @@ async function loadStockPrices(forceRefresh) {
                   // v269: just switch to stored YTD data, no rebuild
                   window._activeChartMode = 'ytd';
                   window._ytdChartFullData = window._chartDataByMode.ytd;
-                  historicalDataToUse = historicalDataYTD;
+
                 }
               }
               redrawChartForPeriod(currentPeriod);

@@ -1,0 +1,371 @@
+{
+ "_meta": {
+  "source": "justETF, profils publics des fonds (ventilations partielles : dix premières lignes, pays, secteurs)",
+  "note": "Repli de l’outil d’exposition quand la composition complète de l’émetteur est indisponible. Le solde non publié n’est jamais réparti.",
+  "maj": "2026-12-13"
+ },
+ "VWCE": {
+  "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00BK5BQT80",
+  "date": "2026-10-31",
+  "isin": "IE00BK5BQT80",
+  "pays": [
+   [
+    "United States",
+    60.35
+   ],
+   [
+    "Japan",
+    5.87
+   ],
+   [
+    "United Kingdom",
+    3.28
+   ],
+   [
+    "Taiwan",
+    3.28
+   ]
+  ],
+  "secteur": [
+   [
+    "Technology",
+    35.26
+   ],
+   [
+    "Finance",
+    18.19
+   ],
+   [
+    "Healthcare",
+    8.85
+   ],
+   [
+    "Industrials",
+    8.73
+   ]
+  ],
+  "entreprise": [
+   [
+    "Apple",
+    4.74,
+    "US0378331005"
+   ],
+   [
+    "NVIDIA Corp.",
+    4.55,
+    "US67066G1040"
+   ],
+   [
+    "Microsoft Corp",
+    3.69,
+    "US5949181045"
+   ],
+   [
+    "Amazon.com, Inc.",
+    2.22,
+    "US0231351067"
+   ],
+   [
+    "Taiwan Semiconductor Manufacturing Co., Ltd.",
+    1.68,
+    "TW0002330008"
+   ],
+   [
+    "Alphabet, Inc. A",
+    1.58,
+    "US02079K3059"
+   ],
+   [
+    "Broadcom Inc.",
+    1.44,
+    "US11135F1012"
+   ],
+   [
+    "Meta Platforms",
+    1.29,
+    "US30303M1027"
+   ],
+   [
+    "Alphabet, Inc. C",
+    1.23,
+    "US02079K1079"
+   ],
+   [
+    "Tesla",
+    1.11,
+    "US88160R1014"
+   ]
+  ]
+ },
+ "ANAU": {
+  "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000QDFFK00",
+  "date": "2026-10-30",
+  "isin": "IE000QDFFK00",
+  "pays": [
+   [
+    "United States",
+    93.73
+   ],
+   [
+    "United Kingdom",
+    1.69
+   ],
+   [
+    "Netherlands",
+    1.3
+   ],
+   [
+    "Canada",
+    1.05
+   ]
+  ],
+  "secteur": [
+   [
+    "Technology",
+    63.67
+   ],
+   [
+    "Consumer Non-Cyclicals",
+    11.91
+   ],
+   [
+    "Healthcare",
+    4.8
+   ],
+   [
+    "Consumer Cyclicals",
+    3.85
+   ]
+  ],
+  "entreprise": [
+   [
+    "Apple",
+    8.17,
+    "US0378331005"
+   ],
+   [
+    "NVIDIA Corp.",
+    8.01,
+    "US67066G1040"
+   ],
+   [
+    "Microsoft Corp",
+    6.29,
+    "US5949181045"
+   ],
+   [
+    "Micron Technology",
+    4.48,
+    "US5951121038"
+   ],
+   [
+    "Amazon.com, Inc.",
+    4.21,
+    "US0231351067"
+   ],
+   [
+    "AMD",
+    3.69,
+    "US0079031078"
+   ],
+   [
+    "Tesla",
+    3.41,
+    "US88160R1014"
+   ],
+   [
+    "Meta Platforms",
+    2.97,
+    "US30303M1027"
+   ],
+   [
+    "Walmart, Inc.",
+    2.69,
+    "US9311421039"
+   ],
+   [
+    "Alphabet, Inc. A",
+    2.67,
+    "US02079K3059"
+   ]
+  ]
+ },
+ "MWRD": {
+  "url": "https://www.justetf.com/en/etf-profile.html?isin=IE000BI8OT95",
+  "date": "2026-10-22",
+  "isin": "IE000BI8OT95",
+  "pays": [
+   [
+    "United States",
+    71.14
+   ],
+   [
+    "Japan",
+    5.73
+   ],
+   [
+    "United Kingdom",
+    3.69
+   ],
+   [
+    "Canada",
+    3.41
+   ]
+  ],
+  "secteur": [
+   [
+    "Technology",
+    35.88
+   ],
+   [
+    "Finance",
+    17.57
+   ],
+   [
+    "Healthcare",
+    9.66
+   ],
+   [
+    "Industrials",
+    9.03
+   ]
+  ],
+  "entreprise": [
+   [
+    "Apple",
+    5.67,
+    "US0378331005"
+   ],
+   [
+    "NVIDIA Corp.",
+    5.41,
+    "US67066G1040"
+   ],
+   [
+    "Microsoft Corp",
+    4.08,
+    "US5949181045"
+   ],
+   [
+    "Amazon.com, Inc.",
+    2.69,
+    "US0231351067"
+   ],
+   [
+    "Alphabet, Inc. A",
+    2.11,
+    "US02079K3059"
+   ],
+   [
+    "Alphabet, Inc. C",
+    1.66,
+    "US02079K1079"
+   ],
+   [
+    "Broadcom Inc.",
+    1.62,
+    "US11135F1012"
+   ],
+   [
+    "Meta Platforms",
+    1.58,
+    "US30303M1027"
+   ],
+   [
+    "Tesla",
+    1.19,
+    "US88160R1014"
+   ],
+   [
+    "Eli Lilly & Co.",
+    1.16,
+    "US5324571083"
+   ]
+  ]
+ },
+ "SXR8": {
+  "url": "https://www.justetf.com/en/etf-profile.html?isin=IE00B5BMR087",
+  "date": "2026-10-30",
+  "isin": "IE00B5BMR087",
+  "pays": [
+   [
+    "United States",
+    97.33
+   ],
+   [
+    "Ireland",
+    1.21
+   ]
+  ],
+  "secteur": [
+   [
+    "Technology",
+    44.04
+   ],
+   [
+    "Finance",
+    13.48
+   ],
+   [
+    "Healthcare",
+    10.07
+   ],
+   [
+    "Consumer Non-Cyclicals",
+    9.09
+   ]
+  ],
+  "entreprise": [
+   [
+    "Apple",
+    7.7,
+    "US0378331005"
+   ],
+   [
+    "NVIDIA Corp.",
+    7.58,
+    "US67066G1040"
+   ],
+   [
+    "Microsoft Corp",
+    5.93,
+    "US5949181045"
+   ],
+   [
+    "Amazon.com, Inc.",
+    3.61,
+    "US0231351067"
+   ],
+   [
+    "Alphabet, Inc. A",
+    2.51,
+    "US02079K3059"
+   ],
+   [
+    "Broadcom Inc.",
+    2.37,
+    "US11135F1012"
+   ],
+   [
+    "Meta Platforms",
+    2.08,
+    "US30303M1027"
+   ],
+   [
+    "Alphabet, Inc. C",
+    2.02,
+    "US02079K1079"
+   ],
+   [
+    "Eli Lilly & Co.",
+    1.74,
+    "US5324571083"
+   ],
+   [
+    "Tesla",
+    1.72,
+    "US88160R1014"
+   ]
+  ]
+ }
+}

@@ -344,7 +344,8 @@ export const PORTFOLIO = {
         // VWCE = Vanguard FTSE All-World UCITS ETF USD **Acc** (capitalisant, domicile Irlande), coté Xetra en EUR.
         // Ticker Yahoo = VWCE.DE. Acheté le 01/09/2026 : sharesAtStart=0 sur MTD/1M/YTD/1Y ⇒ les prix de
         // référence ne servent pas au P&L de période (clôtures Yahoo relevées le 19/09/2026, pour mémoire).
-        { ticker: 'VWCE.DE', shares: 320,  price: 164.40, costBasis: 164.70, currency: 'EUR', label: 'Vanguard FTSE All-World (VWCE)', sector: 'etf', geo: 'world', ytdOpen: 145.14, mtdOpen: 166.62, oneMonthAgo: 166.50 }, // v587 — 50 + 20 (26/10/2026) + 100 (06/11/2026), PRU du connecteur IBKR ; v569 — PRU IBKR 167,8996
+        // Cours de repli commun aux deux comptes, clôture du 30/11 dans PRICE_SNAPSHOT.
+        { ticker: 'VWCE.DE', shares: 320,  price: 167.78, costBasis: 164.70, currency: 'EUR', label: 'Vanguard FTSE All-World (VWCE)', sector: 'etf', geo: 'world', ytdOpen: 145.14, mtdOpen: 166.62, oneMonthAgo: 166.50 }, // v587 — 50 + 20 (26/10/2026) + 100 (06/11/2026), PRU du connecteur IBKR ; v569 — PRU IBKR 167,8996
         // v569 — Alphabet (GOOGL), 40 actions achetées le 30/10/2026 à 281 USD (lendemain d'une baisse de 12,7 % sur résultats).
         { ticker: 'GOOGL',   shares: 40,   price: 279.84, costBasis: 281.03, currency: 'USD', label: 'Alphabet (GOOGL)', sector: 'tech', geo: 'us', ytdOpen: 315.15, mtdOpen: 338.24, oneMonthAgo: 344.08 }, // clôtures Yahoo : 02/01 315,15 · 01/10 338,24 · 30/09 344,08
         // v613 — NVIDIA (NVDA), 120 actions achetées le 18/11/2026 à 150,84 USD (connecteur IBKR, PRU commission comprise 150,85).
@@ -1544,12 +1545,13 @@ export const PORTFOLIO = {
     // Le cash courtier est reclassé en « Cash » comme pour Amine ; les titres vont en « Actions ».
     ibkr: {
       positions: [
-        { ticker: 'VWCE.DE', shares: 50,     price: 165.84, costBasis: 165.26, currency: 'EUR', label: 'Vanguard FTSE All-World (VWCE)', sector: 'etf', geo: 'world', ytdOpen: 145.14, mtdOpen: 166.62, oneMonthAgo: 166.50 },
+        // Cours de repli commun aux deux comptes, clôture du 30/11 dans PRICE_SNAPSHOT.
+        { ticker: 'VWCE.DE', shares: 50,     price: 167.78, costBasis: 165.26, currency: 'EUR', label: 'Vanguard FTSE All-World (VWCE)', sector: 'etf', geo: 'world', ytdOpen: 145.14, mtdOpen: 166.62, oneMonthAgo: 166.50 },
         // 0,8906 action Interactive Brokers Group (NASDAQ) — ligne ANCIENNE (coût ≈ 71 USD, niveau
         // de cours oct. 2025–avr. 2026), date d'entrée inconnue ⇒ aucun trade : le P&L de période
         // part des cours de référence Yahoo (tous postérieurs à l'entrée probable). PRU déduit du
         // P&L latent de l'app (116 € au total − 100,87 € sur VWCE ≈ 15 € sur cette ligne).
-        { ticker: 'IBKR',    shares: 0.8906, price: 75.82,  costBasis: 71.18,  currency: 'USD', label: 'Interactive Brokers (IBKR)', sector: 'finance', geo: 'us', ytdOpen: 67.23, mtdOpen: 90.39, oneMonthAgo: 90.54 },
+        { ticker: 'IBKR', premierConstat: '2026-09-19', shares: 0.8906, price: 75.82,  costBasis: 71.18,  currency: 'USD', label: 'Interactive Brokers (IBKR)', sector: 'finance', geo: 'us', ytdOpen: 67.23, mtdOpen: 90.39, oneMonthAgo: 90.54 },
         // v594 — achats du 06/11/2026 (capture de l'app du 07/11). Cours de repli = clôtures Yahoo du
         // 06/11 ; refs = clôtures Yahoo du 02/01, du 02/11 et du 07/10/2026 (achetés après : non utilisées).
         { ticker: 'MWRD.PA', shares: 50,     price: 159.98, costBasis: 159.29, currency: 'EUR', label: 'Amundi Core MSCI World (MWRD)', sector: 'etf', geo: 'world', ytdOpen: 139.78, mtdOpen: 163.17, oneMonthAgo: 165.14 },
@@ -1572,6 +1574,8 @@ export const PORTFOLIO = {
         { date: '2026-11-06', ticker: 'MWRD.PA', label: 'Amundi Core MSCI World', type: 'buy', qty: 50, price: 159.29, currency: 'EUR', cost: 7964.5, commission: 0, costBasis: 159.29, source: 'ibkr-app', note: 'PRU commission incluse' },
         { date: '2026-11-06', ticker: 'SXR8.DE', label: 'iShares Core S&P 500', type: 'buy', qty: 10, price: 716.88, currency: 'EUR', cost: 7168.8, commission: 0, costBasis: 716.88, source: 'ibkr-app', note: 'PRU commission incluse' },
       ],
+      // Capture du 19/09 et achats du 06/11, solde confirmé le lendemain (v545 et v594).
+      historiqueCashEUR: { '2026-09-19': 7944.68, '2026-11-06': 812.02 },
       cashEUR: 812.02,    // v594 — « EUR Cash 812.02 » (app, 07/11/2026). Avant : 7 944,68 (19/09, valeur nette − titres)
       cashUSD: 0,
       _lastUpdate: '2026-11-07',
@@ -1913,7 +1917,7 @@ export const PRICE_REFS_AS_OF = {
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
 export const DATA_LAST_UPDATE = '13/12/2026';
-export const APP_VERSION = 'v625';
+export const APP_VERSION = 'v626';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322
