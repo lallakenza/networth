@@ -25,8 +25,8 @@
 //
 // compute(portfolio, fx, stockSource) → STATE object
 
-import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=622';
-import { lireContratEnCache } from './facturation_contract.js?v=622';
+import { ACCRUALS_HISTORIQUE, CASH_YIELDS, PRICE_REFS_AS_OF, INFLATION_RATE, IMMO_CONSTANTS, WHT_RATES, DIV_YIELDS, DIV_CALENDAR, IBKR_CONFIG, BUDGET_EXPENSES, EXIT_COSTS, VITRY_CONSTRAINTS, VILLEJUIF_CONSTRAINTS, VILLEJUIF_ACTE, FX_STATIC, DEGIRO_STATIC_PRICES, IMMO_RECALCULE, FACTURATION_HISTORIQUE, FACTURES_RESTATEES_JUSQUAU, PORTFOLIO, NW_HISTORY, EQUITY_HISTORY, IMMO_MAROC_FEES, MARGIN_RATES, MONTHLY_INCOMES, DATA_LAST_UPDATE, DESIGN_TOKENS, PROJECTION_HYPOTHESES, DECLARED_MONTHLY_SAVINGS_EUR } from './data.js?v=623';
+import { lireContratEnCache } from './facturation_contract.js?v=623';
 
 /**
  * Convert a foreign amount to EUR using FX rates
@@ -6323,10 +6323,14 @@ function corrigerTitre(d, c) {
   if (!pos || typeof pos.eur !== 'number' || !(c.facteurValeur > 0)) return null;
   const deltaEUR = Math.round(pos.eur * c.facteurValeur) - pos.eur;
   if (deltaEUR === 0) return null;
+  // v623 — shares bought after the snapshot was written: the value scales with the share count, but only
+  // the gain above their purchase cost (`coutAjouteEUR`) is unrealized P&L.
+  const plDelta = deltaEUR - Math.round(c.coutAjouteEUR || 0);
   const qui = c.proprietaire === 'N' ? 'nezha' : 'amine';
   const ajoute = (o, k) => { if (o && typeof o[k] === 'number') o[k] = Math.round(o[k] + deltaEUR); };
-  d.stocks.positions[c.titre] = { ...pos, eur: pos.eur + deltaEUR, ...(typeof pos.pl === 'number' ? { pl: pos.pl + deltaEUR } : {}), corrige: true };
-  ajoute(d.stocks, 'total'); ajoute(d.stocks, 'unrealizedPL');
+  d.stocks.positions[c.titre] = { ...pos, eur: pos.eur + deltaEUR, ...(typeof pos.pl === 'number' ? { pl: pos.pl + plDelta } : {}), corrige: true };
+  ajoute(d.stocks, 'total');
+  if (d.stocks && typeof d.stocks.unrealizedPL === 'number') d.stocks.unrealizedPL = Math.round(d.stocks.unrealizedPL + plDelta);
   ajoute(d.stocks, qui === 'nezha' ? 'ibkrNezhaNAV' : 'ibkrNAV');
   ajoute(d.total, 'couple'); ajoute(d.total, qui);
   for (const v of ['couple', qui]) {

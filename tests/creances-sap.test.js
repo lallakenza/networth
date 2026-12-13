@@ -26,7 +26,8 @@ const ATTENDUES = {
 };
 // v589 : INVSNT009 soldée le 03/11 (19 085 crédités sur iBanq + 25 € de frais) ; INVSNT010 (octobre)
 // remplace la provision ACCSNT10. Plus aucun encaissement présumé : le total ne dépend plus du jour.
-const TOTAL_PRO_ATTENDU = 11830;
+// v623 : INVSNT010 encaissée le 07/12 (11 818 crédités sur iBanq + 12 € de frais) : plus aucune créance pro.
+const TOTAL_PRO_ATTENDU = 0;
 
 (async () => {
   const echecs = [];
@@ -95,6 +96,8 @@ const TOTAL_PRO_ATTENDU = 11830;
     // v616 — data.js porte désormais le relevé du 30/11 : le mécanisme se teste sur l'état du 31/10.
     const P31 = JSON.parse(JSON.stringify(D.PORTFOLIO));
     P31.amine.uae.ibanqBairok = 12765.55; P31.amine.uae.ibanqBairokObserveLe = '2026-10-31';
+    // v623 — INVSNT010, encaissée le 07/12, était encore due au 31/10 : l'état testé ne porte pas ce crédit.
+    Object.assign(P31.amine.creances.items.find(i => i.id === 'INVSNT010'), { status: 'en_cours', payments: [] });
     const ib = E.soldeIbanqBairok(P31);
     if (Math.abs(ib.observe - 12765.55) > 0.01 || Math.abs(ib.montant - 31850.55) > 0.01 || !ib.reconstruit) {
       echecs.push('iBanq : attendu observé 12 765,55 au 31/10 + 19 085 = 31 850,55 reconstruit (' + JSON.stringify(ib) + ')');

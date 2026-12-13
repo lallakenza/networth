@@ -302,17 +302,60 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     assert.equal(a('wio_savings', '2026-10-25T01:00:00Z'), 503140, 'espace de 50 000 ouvert le 20/10');
     assert.equal(a('wio_savings', '2026-11-07T01:00:00Z'), 335000, 'fin du 06/11 : loyer payé');
     assert.equal(a('wio_nezha', '2026-11-23T01:00:00Z'), 111043, 'retraits du 22/11 chez Nezha');
-    assert.equal(a('wio_credit', '2026-11-09T01:00:00Z'), 30.01, 'relevé du 08/11 créditeur');
-    // Somme des achats du relevé de novembre (12 913,66) moins les remboursements (12 959,95) = −30,01 de solde dû.
-    assert.ok(Math.abs(-7763.99 + 7694 + 100 - 30.01) < 0.01);
+    // v623 — relevé de décembre : achats par date de transaction (ceux du 07/11 passés après la clôture du 08/11 inclus).
+    assert.equal(a('wio_credit', '2026-11-09T01:00:00Z'), -1235.31, 'fin du 08/11 : remboursements de 7 794 et achats du jour');
+    assert.equal(a('wio_credit', '2026-12-01T01:00:00Z'), -100035.71, 'fin du 30/11');
+    assert.equal(a('wio_credit', '2026-12-08T01:00:00Z'), -1814, 'fin du 07/12 = « total to pay » du relevé');
+    assert.equal(a('wio_credit', '2026-12-09T01:00:00Z'), 0, 'clôture créditrice de 69,54 comptée 0, comme le moteur');
+    assert.ok(Math.abs(-30.01 + 106287.54 + 658.95 - 106986.02 + 69.54) < 0.01, 'résumé du relevé de décembre');
     const ligne = (capturedAt) => ({ date: capturedAt.slice(0, 10), capturedAt, data: {
       total: { couple: 700000, amine: 560000, nezha: 140000 }, views: { couple: { cash: 1, nwRef: 1 }, amine: { cash: 1, nwRef: 1 } },
       cash: { total: 1, amine: 1, accounts: { wio_credit: { native: 0, eur: 0, ccy: 'AED', owner: 'A' } } }, meta: { fx: { AED: 4 } } } });
     const opts = { releves: { wio_credit: R.wio_credit }, immo: {}, tva: null, villejuif: null, facturation: [], factures: [], accruals: [] };
-    const etabli = ligne('2026-11-07T01:00:00Z'), estime = ligne('2026-11-20T01:00:00Z');
-    E.appliquerSoldesRetroactifs([etabli, estime], {}, D.FX_STATIC, opts);
+    const etabli = ligne('2026-11-07T01:00:00Z'), novembre = ligne('2026-11-20T01:00:00Z');
+    E.appliquerSoldesRetroactifs([etabli, novembre], {}, D.FX_STATIC, opts);
     assert.equal(etabli.corrections[0].statut, 'établi');
-    assert.equal(estime.corrections[0].statut, 'estimé', 'achats du 09 au 29/11 répartis faute de relevé');
+    assert.equal(novembre.corrections[0].statut, 'établi', 'v623 : le relevé de décembre remplace la répartition linéaire');
+    assert.ok(!R.wio_credit.estimeDepuis, 'plus aucune période estimée');
+    // Le mécanisme `estimeDepuis` reste disponible pour une série partielle.
+    const est = ligne('2026-11-20T01:00:00Z');
+    E.appliquerSoldesRetroactifs([est], {}, D.FX_STATIC, { ...opts, releves: { wio_credit: { ...R.wio_credit, estimeDepuis: '2026-11-09' } } });
+    assert.equal(est.corrections[0].statut, 'estimé');
+  });
+
+  t('IBKR (v623) : achats de décembre reportés sur les snapshots écrits avec les quantités du 30/11, jamais après', () => {
+    const ligne = (capturedAt, positions) => ({
+      date: capturedAt.slice(0, 10), capturedAt,
+      data: {
+        total: { couple: 700000, amine: 560000, nezha: 140000 },
+        views: { couple: { stocks: 300000, nwRef: 700000 }, amine: { stocks: 290000, nwRef: 560000 } },
+        stocks: { total: 300000, ibkrNAV: 230000, unrealizedPL: 50000, positions },
+        meta: { fx: { USD: 1.08 } },
+      },
+    });
+    const opts = { releves: {}, immo: {}, tva: null, villejuif: null, facturation: [], factures: [], accruals: [] };
+    const soldes = { titres: D.SOLDES_RETROACTIFS.titresIbkrDecembre };
+    // 05/12 (référence 04/12) : 400 IBIT de plus depuis le 03/12, ni NVDA ni VWCE encore.
+    const r5 = ligne('2026-12-05T02:50:00Z', { IBIT: { eur: 30000, pl: -10000 }, NVDA: { eur: 15000, pl: 0 }, 'VWCE.DE': { eur: 28000, pl: 0 } });
+    E.appliquerSoldesRetroactifs([r5], soldes, D.FX_STATIC, opts);
+    assert.equal(r5.data.stocks.positions.IBIT.eur, 40000, '1 600 / 1 200');
+    assert.equal(r5.data.stocks.positions.IBIT.pl, -10000 + 10000 - 10673, 'le coût des 400 parts n\'est pas du gain');
+    assert.equal(r5.data.stocks.positions.NVDA.eur, 15000);
+    assert.equal(r5.data.total.couple, 710000);
+    // 11/12 à 10:51 UTC (référence 10/12) : NVDA à 220 depuis le 10/12, VWCE à 220 (l'achat du 11/12 n'est pas encore compté).
+    const r11 = ligne('2026-12-11T10:51:00Z', { IBIT: { eur: 30000, pl: 0 }, NVDA: { eur: 12000, pl: 0 }, 'VWCE.DE': { eur: 17000, pl: 0 } });
+    E.appliquerSoldesRetroactifs([r11], soldes, D.FX_STATIC, opts);
+    assert.equal(r11.data.stocks.positions.NVDA.eur, 22000, '220 / 120');
+    assert.equal(r11.data.stocks.positions['VWCE.DE'].eur, 22000, '220 / 170');
+    // Un snapshot écrit après la mise en ligne des données du 13/12 porte déjà les bonnes quantités.
+    const apres = ligne('2026-12-14T03:00:00Z', { IBIT: { eur: 40000, pl: 0 } });
+    E.appliquerSoldesRetroactifs([apres], soldes, D.FX_STATIC, opts);
+    assert.equal(apres.corrections, null);
+    // Les quantités finales correspondent aux positions de data.js.
+    const pos = (tk) => D.PORTFOLIO.amine.ibkr.positions.find((p) => p.ticker === tk).shares;
+    assert.equal(1200 * D.SOLDES_RETROACTIFS.titresIbkrDecembre[0].facteurValeur, pos('IBIT'));
+    assert.equal(120 * D.SOLDES_RETROACTIFS.titresIbkrDecembre[2].facteurValeur, pos('NVDA'));
+    assert.equal(170 * D.SOLDES_RETROACTIFS.titresIbkrDecembre[4].facteurValeur, pos('VWCE.DE'));
   });
 
   t('IBKR (v620) : la série de cash EUR finit sur le solde du connecteur', () => {
@@ -349,10 +392,11 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
 
   t('Mashreq au 01/11 : le solde lu en ligne se retrouve depuis le relevé du 09/10', () => {
     const fin = (d) => { const m = D.RELEVES_QUOTIDIENS.mashreq.soldes; return m[Object.keys(m).sort().filter((x) => x <= d).pop()]; };
-    assert.ok(Math.abs(497773.10 + 5908.27 - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'épargne + courant du 30/11 (v616)');
+    assert.ok(Math.abs(497773.10 + 5908.27 - D.RELEVES_QUOTIDIENS.mashreq.soldes['2026-11-30']) < 0.01, 'épargne + courant du 30/11 (v616)');
+    assert.ok(Math.abs(D.RELEVES_QUOTIDIENS.mashreq.soldes['2026-11-30'] + 21800 + 10000 - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'v623 : virements Wio des 05 et 06/12');
     assert.ok(Math.abs(fin('2026-10-09') - 20881 - 40.95 - 30000 - 26 + 2667.75 - fin('2026-10-31')) < 0.01, 'mouvements du 10 au 31/10');
     assert.ok(Math.abs(fin('2026-10-31') - 497773.10 - 209.22) < 0.01, 'relevé du 31/10 = lecture du 01/11');
-    assert.ok(Math.abs(fin('2026-11-30') - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'relevé = data.js');
+    assert.ok(Math.abs(fin('2026-12-13') - D.PORTFOLIO.amine.uae.mashreq) < 0.01, 'relevé = data.js');
     const ibkr = D.PORTFOLIO.amine.ibkr;
     assert.equal(D.RELEVES_QUOTIDIENS.ibkr_cash_aed.soldes['2026-10-31'], 30000, 'les 30 000 AED lus chez IBKR, même date que le débit Mashreq');
     // v613 — repartis vers Wio le 12/11 : un retrait, pas un second dépôt.
@@ -440,8 +484,11 @@ const ligne = (jour, capture, version, couple, extra = {}) => ({
     const opts = { immo: {}, facturation: [], tva: null, villejuif: null };
     const aout = r('2026-08-15', '2026-08-15T00:30:00Z', 19125);   // INVSNT007 émise le 01/08 manquait
     const oct = r('2026-10-05', '2026-10-05T00:30:00Z', 27300);    // provision ACCSNT09 au lieu d'INVSNT009
-    const apres = r('2026-11-20', '2026-11-20T00:30:00Z', 0);      // modèle du jour, non contredit
-    E.appliquerSoldesRetroactifs([aout, oct, apres], {}, D.FX_STATIC, opts);
+    const apres = r('2026-11-20', '2026-11-20T00:30:00Z', 11830);  // INVSNT010 due : modèle non contredit
+    // v623 — restatement étendu au 13/12 : INVSNT010, encaissée le 07/12 à 10:15 UTC, sort des lignes suivantes.
+    const dec = r('2026-12-08', '2026-12-08T07:03:00Z', 11830);
+    E.appliquerSoldesRetroactifs([aout, oct, apres, dec], {}, D.FX_STATIC, opts);
+    assert.equal(dec.data.autres.creancesPro, 0, 'INVSNT010 payée le 07/12');
     assert.equal(aout.data.autres.creancesPro, Math.round(19124.79 + 18655));
     assert.equal(oct.data.autres.creancesPro, 14560 + 19110, 'INVSNT008 non encore payée + INVSNT009 émise le 01/10');
     assert.equal(aout.data.total.amine, 560000 + Math.round(19124.79 + 18655) - 19125);

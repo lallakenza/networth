@@ -48,9 +48,9 @@ const centimes = (a, b, quoi) => assert.ok(Math.abs(a - b) < 0.005, quoi + ' : '
   t('le remboursement de la carte est financé par l’épargne, pas compté deux fois', () => {
     const c = P.amine.uae.wioCredit;
     assert.ok(c, 'la carte Wio Credit doit être déclarée');
-    // v619 — remboursée en totalité le 07/10/2026 ; nouveau solde dû lu dans l'app le 30/11 (échéance 08/12).
-    centimes(c.soldeDuAED, 98436.50, 'solde dû du 30/11/2026');
-    centimes(c.dernierRemboursement.montantAED, 69998.89, 'montant remboursé');
+    // v623 — remboursée en totalité le 05/12/2026 (105 102,48, épargne) ; relevé de décembre clos créditeur : 0 dû.
+    centimes(c.soldeDuAED, 0, 'solde dû au relevé du 08/12/2026');
+    centimes(c.dernierRemboursement.montantAED, 105102.48, 'montant remboursé le 05/12');
     const retrait = (P.amine.uae.wioSavingsJournal || []).find((m) => m.date === c.dernierRemboursement.date && m.montant < 0);
     assert.ok(retrait, 'le retrait d’épargne qui finance le remboursement doit être tracé');
     assert.ok(-retrait.montant >= c.dernierRemboursement.montantAED, 'le retrait couvre le remboursement');
@@ -86,8 +86,9 @@ const centimes = (a, b, quoi) => assert.ok(Math.abs(a - b) < 0.005, quoi + ' : '
     // 57 000 AED virés le 19/09 sont dedans, comme tout virement passé : le solde est LU, pas reconstitué.
     // Capture du 07/11/2026 : 436 143 AED (Family 315 000 + « Nezha money pas touchi » 121 143).
     // Capture du 30/11/2026 : 371 043 AED (Family 260 000 + « Nezha money pas touchi » 111 043).
+    // Capture du 13/12/2026 : 225 043 AED (Family 114 000 + « Nezha money pas touchi » 111 043).
     const total = P.amine.uae.wioSavings + P.nezha.cash.wioAED;
-    centimes(total, 371043, 'épargne Wio du couple vs total affiché dans l’app');
+    centimes(total, 225043, 'épargne Wio du couple vs total affiché dans l’app');
     assert.deepEqual(P.amine.uae.wioSavingsMouvements, [], 'aucun mouvement en attente après une capture complète');
   });
 

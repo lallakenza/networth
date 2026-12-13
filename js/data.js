@@ -74,8 +74,8 @@ export const PORTFOLIO = {
     // ⚠️ Soldes datés du 12 avril 2026 — à rafraîchir manuellement
     // ──────────────────────────────────────────────────────
     uae: {
-      mashreq: 503681.37,   // v616 — lu en ligne le 30/11/2026 : Saver ••7138 497 773,10 (inchangé) + Current ••9133 5 908,27. Courant depuis le 31/10 : +87 200 reçus de Wio, −79 810 payés aux vendeurs P2P Binance (24-30/11), −1 550 de retraits DAB, −100 vers un compte propre (09/11), −66,95 de carte. Avant : Mashreq NEO PLUS — lecture du 01/11/2026 : Saver ••7138 497 773,10 + Current ••9133 209,22 disponibles (235,22 moins 26 d'achat carte en cours). Depuis le 09/10 : −20 881 Aani (USDT), −40,95 carte, −30 000 vers IBKR le 31/10 (cashAED), +2 667,75 d'intérêts du mois
-      wioSavings: 260000,   // v619 — Wio — épargne d'AMINE — capture de l'app du 30/11/2026 : Family Fixed Saving Space 260 000 (échéance 02/12/2026). « Nezha money pas touchi » (rose, 111 043) = Nezha (nezha.cash.wioAED). Avant : 315 000 (07/11)
+      mashreq: 535481.37,   // v623 — RECONSTITUÉ au 06/12 : 503 681,37 (lecture du 30/11) + 21 800 (05/12) + 10 000 (06/12) virés depuis Wio vers Amine (même circuit qu'en novembre, présumé Mashreq) ; achats P2P et autres mouvements de décembre non lus. v616 — lu en ligne le 30/11/2026 : Saver ••7138 497 773,10 (inchangé) + Current ••9133 5 908,27. Courant depuis le 31/10 : +87 200 reçus de Wio, −79 810 payés aux vendeurs P2P Binance (24-30/11), −1 550 de retraits DAB, −100 vers un compte propre (09/11), −66,95 de carte. Avant : Mashreq NEO PLUS — lecture du 01/11/2026 : Saver ••7138 497 773,10 + Current ••9133 209,22 disponibles (235,22 moins 26 d'achat carte en cours). Depuis le 09/10 : −20 881 Aani (USDT), −40,95 carte, −30 000 vers IBKR le 31/10 (cashAED), +2 667,75 d'intérêts du mois
+      wioSavings: 114000,   // v623 — capture de l'app Wio du 13/12/2026 : Family Fixed Saving Space 114 000 (échéance 01/01/2027) ; retraits des 05, 06 et 08/12 (e-mails Wio) : 105 000 + 20 000, 10 000, 8 000 + 3 000 (principal). Avant : 260 000. v619 — Wio — épargne d'AMINE — capture de l'app du 30/11/2026 : Family Fixed Saving Space 260 000 (échéance 02/12/2026). « Nezha money pas touchi » (rose, 111 043) = Nezha (nezha.cash.wioAED). Avant : 315 000 (07/11)
       // Ventilation des espaces d'épargne d'Amine, en AED — capture de l'app du 07/11/2026 (épargne
       // totale affichée 436 143 = 121 143 « Nezha money pas touchi », rose, à Nezha + l'espace ci-dessous).
       // Le 09/10 : 554 140 = 101 000 (Nezha) + Family 399 000 + Fixed 54 140.
@@ -84,9 +84,9 @@ export const PORTFOLIO = {
       // virés le 19/09 (ventilation du 19/09 : 50 000 + 7 000 + 54 000 + 100 500 + 100 000 + 100 500 +
       // 11 000 + 75 000 = 498 000), avant que les espaces soient regroupés en deux début octobre.
       wioSavingsSpaces: [
-        { montant: 260000, nom: 'Family Fixed Saving Space', note: 'espace partagé avec Nezha, 1 mois renouvelable (échéance 02/12/2026) ; compté chez Amine selon la convention des couleurs (mauve = Amine, rose = Nezha) ; capture du 30/11/2026' },
+        { montant: 114000, nom: 'Family Fixed Saving Space', note: 'espace partagé avec Nezha, 1 mois renouvelable (échéance 01/01/2027, capture du 13/12/2026) ; compté chez Amine selon la convention des couleurs (mauve = Amine, rose = Nezha) ; capture du 30/11/2026' },
       ],
-      // Mouvements postérieurs à la capture ci-dessus (aucun au 30/11/2026).
+      // Mouvements postérieurs à la capture ci-dessus (aucun au 13/12/2026).
       wioSavingsMouvements: [],
       // Journal des mouvements d'épargne DÉJÀ inclus dans la capture : traçabilité seulement, jamais
       // additionné au solde (sinon double comptage). Sources : mails Wio et Mashreq.
@@ -105,6 +105,11 @@ export const PORTFOLIO = {
         // retraits du 22/11 (100 + 10 000) viennent de l'espace de NEZHA, pas du Family. Argent passé par le courant
         // Wio vers Mashreq (87 200 AED, achats P2P). Le 20/10, un espace de 50 000 (versés par Bairok) a été ouvert,
         // puis soldé le 06/11 avec le Fixed Saving Space (51 840) pour payer le loyer : épargne 503 140 du 20/10 au 02/11.
+        // v623 — 30/11 → 13/12 : Family 260 000 → 114 000 (e-mails Wio « Partial withdrawal », principal ; intérêts versés au courant) :
+        // 05/12 −105 000 (remboursement de la carte Wio Credit, 105 102,48) et −20 000, 06/12 −10 000, 08/12 −8 000 et −3 000.
+        { date: '2026-12-05', montant: -125000, motif: 'retraits du Family (105 000 + 20 000) : carte Wio Credit remboursée en totalité (105 102,48), 21 800 virés vers Amine (présumé Mashreq)', source: 'e-mails Wio du 05/12/2026 (« Partial withdrawal », « Wio Credit repayment done », virement local)' },
+        { date: '2026-12-06', montant: -10000, motif: 'retrait du Family, 10 000 virés vers Amine (présumé Mashreq)', source: 'e-mails Wio du 06/12/2026' },
+        { date: '2026-12-08', montant: -11000, motif: 'retraits du Family (8 000 + 3 000) : 10 600 vers « Milos By Karma Escrow » (nature à confirmer) et 1 883,54 de carte ; Family à 114 000, confirmé par la capture du 13/12', source: 'e-mails Wio du 08/12/2026 + capture de l\'app du 13/12' },
         { date: '2026-11-30', montant: -55000, motif: 'variation nette du Family Fixed Saving Space depuis le 07/11 (retraits des 08, 09, 12, 26, 29 et 30/11 ; flux vers Mashreq pour le P2P)', source: 'captures de l\'app Wio du 30/11/2026 + e-mails Wio « Partial withdrawal » (relus le 30/11, v620)' },
       ],
       // ── Carte Wio Credit (carte Wio Personal en mode crédit) ──
@@ -114,13 +119,13 @@ export const PORTFOLIO = {
       // dans le site : les achats faits à crédit en septembre ne réduisaient pas le patrimoine
       // tant qu'ils n'étaient pas remboursés — ~70 000 AED (~16 700 €) de patrimoine en trop.
       wioCredit: {
-        soldeDuAED: 98436.50,   // v619 — app Wio du 30/11/2026 : « Credit card balance » 98 436,50 AED, échéance 08/12/2026 (dépenses du mois : 108 716,38). Sans intérêts seulement si remboursé EN TOTALITÉ avant l'échéance (39 %/an sinon, cf. février-octobre). Avant : 0 (07/10)
-        echeance: '2026-12-08',
-        dernierRemboursement: { date: '2026-10-07', montantAED: 69998.89, financement: 'épargne Wio (−70 000 AED, cf. wioSavingsJournal)' },
-        dernierReleve: { mois: '2026-09', recuLe: '2026-09-09', note: 'PDF « Credit Statement SEPTEMBER 2026 » (Gmail)' },
-        _lastUpdate: '2026-11-30',
+        soldeDuAED: 0,          // v623 — relevé Wio Credit de décembre (08/11 → 08/12/2026, PDF Gmail du 09/12) : 106 287,54 d'achats + 658,95 de frais de change, 106 986,02 remboursés (105 102,48 le 05/12, 83,54 + 1 800 le 08/12) ; clôture créditrice de 69,54 AED (trop-perçu, compté 0 par le moteur). Achats postérieurs au 08/12 non lus. Avant : 98 436,50 dus (app, 30/11). v619 — app Wio du 30/11/2026 : « Credit card balance » 98 436,50 AED, échéance 08/12/2026 (dépenses du mois : 108 716,38). Sans intérêts seulement si remboursé EN TOTALITÉ avant l'échéance (39 %/an sinon, cf. février-octobre). Avant : 0 (07/10)
+        echeance: '2027-01-08',
+        dernierRemboursement: { date: '2026-12-05', montantAED: 105102.48, financement: 'épargne Wio (−105 000 le 05/12, cf. wioSavingsJournal) ; puis 83,54 (prélèvement automatique) + 1 800 le 08/12 depuis le courant' },
+        dernierReleve: { mois: '2026-12', recuLe: '2026-12-09', note: 'PDF « Credit Statement DECEMBER 2026 » (Gmail), 08/11 → 08/12/2026, clôture −69,54 (créditeur)' },
+        _lastUpdate: '2026-12-08',
       },
-      wioCurrent: 7426.90,  // v619 — Wio Personal, « Accounts » de l'app le 30/11/2026 (total affiché en AED, 0 %) : AED 1 113,28 + USD 26,00 (95,36) + EUR 1 519,69 (5 967,21) + Family account 251,05. Même convention qu'avant (total de l'app en AED). Avant : 5 470,54 (07/11)
+      wioCurrent: 12359.88, // v623 — capture de l'app Wio du 13/12/2026 (« Accounts », total en AED) : AED 1 200,00 + USD 26,00 (95,36) + EUR 2 742,91 (10 478,08 au taux de l'app) + Family account 586,44. Avant : 7 426,90 (30/11). v619 — Wio Personal, « Accounts » de l'app le 30/11/2026 (total affiché en AED, 0 %) : AED 1 113,28 + USD 26,00 (95,36) + EUR 1 519,69 (5 967,21) + Family account 251,05. Même convention qu'avant (total de l'app en AED). Avant : 5 470,54 (07/11)
       wioBusiness: 17608.63, // Wio Business (Bairok Consulting LLC, 0%) — v616 : lu sur business.wio.io le 30/11/2026 (« All accounts », AED). Rapproché au fil depuis 2 975,63 (19/09) : −99 ×3 d'abonnement (25/09, 25/10, 25/11), +65 970 (08/10) et +59 460 (19/10) reçus de Bairok (autre compte de la société), −50 000 (09/10) et −50 000 (20/10) vers Amine, −10 500 (05/11) à un prestataire. Les 24 985 € (11-12/11) et 21 505 € (23-24/11) venus d'iBanq sont repartis vers Amine le lendemain : solde EUR nul. Avant : 2 975,63 au 19/09 (capture app)
       revolutEUR: 1324,     // Revolut TOTAL toutes poches en EUR — MAJ 07/11/2026 (déclaré par Amine, après +5 000 reçus de Nezha et −6 000 virés vers IBKR). Avant : 2 311 (19/09)
       banquePopulaire: 218, // Banque Populaire Rives de Paris — compte individuel (EUR) — MAJ 19/09/2026 (déclaré par Amine)
@@ -128,9 +133,9 @@ export const PORTFOLIO = {
       // v484 — comptes SOCIÉTÉS (28/08/2026) :
       // v589 — solde OBSERVÉ (relevé du 31/10). Les crédits constatés après cette date (`payments` des
       // créances avec compteCredite: 'ibanqBairok') s'y ajoutent dans un solde dit RECONSTRUIT.
-      ibanqBairokObserveLe: '2026-11-30',
+      ibanqBairokObserveLe: '2026-12-11',
       ibanqBairokAED: 52197.95, // v616 — sous-compte AED d'iBanq 2.0 (30/11/2026)
-      ibanqBairok: 6.65,     // v616 — iBanq 2.0 (portal.ibanq.com) le 30/11/2026 : 6,65 € + 52 197,95 AED (ibanqBairokAED), soldes reportés de l'ancien iBanq le 24/11 (« Balance Transfer »). Reconstitution : 12 765,55 (31/10) + 19 085 (INVSNT009, 03/11) + 14 450 (INVRTL021, CLT-UFA, 05/11) + 13 000 (INVBVL002, Bridgevale, 05/11) − 24 985 (11/11) − 21 505 (23/11) vers Wio Business = 12 810,55 € ; 12 803,90 € convertis en AED avant la migration (≈ 4,077 AED/€, à confirmer sur l'ancien portail). Avant : iBanq — Bairok Consulting LLC — MAJ 31/10/2026 (capture du site) : 15,55 € + INVRTL020 encaissée le 22/10 (SEPA CLT-UFA, 12 750 €). Le sous-compte AED (1,58) est négligé. Part Azarkan de la facture : nettée dans le pont 2048 (virements Maroc des 12/10 et 29/10)
+      ibanqBairok: 44.65,    // v623 — RECONSTITUÉ au 11/12 depuis les e-mails IFX : 6,65 + 11 500 (Bridgevale, 01/12) + 4 500 (Bridgevale, 04/12) − 11 490 (vers Wio Business EUR, 04/12) + 11 818 (SAP & Tax, INVSNT010, 07/12) − 16 300 (09/12) + 18 700 (CLT-UFA, INVRTL022, 10/12) − 18 690 (11/12) ; frais IFX éventuels non lus. v616 — iBanq 2.0 (portal.ibanq.com) le 30/11/2026 : 6,65 € + 52 197,95 AED (ibanqBairokAED), soldes reportés de l'ancien iBanq le 24/11 (« Balance Transfer »). Reconstitution : 12 765,55 (31/10) + 19 085 (INVSNT009, 03/11) + 14 450 (INVRTL021, CLT-UFA, 05/11) + 13 000 (INVBVL002, Bridgevale, 05/11) − 24 985 (11/11) − 21 505 (23/11) vers Wio Business = 12 810,55 € ; 12 803,90 € convertis en AED avant la migration (≈ 4,077 AED/€, à confirmer sur l'ancien portail). Avant : iBanq — Bairok Consulting LLC — MAJ 31/10/2026 (capture du site) : 15,55 € + INVRTL020 encaissée le 22/10 (SEPA CLT-UFA, 12 750 €). Le sous-compte AED (1,58) est négligé. Part Azarkan de la facture : nettée dans le pont 2048 (virements Maroc des 12/10 et 29/10)
       bridgevaleWise: 1500,  // Wise — Bridgevale Consulting (UK), EUR — MAJ 19/09/2026 (Amine : « 1 500 € ») ; était 300 € au 28/08
       _lastUpdate: '2026-08-28',
     },
@@ -329,7 +334,8 @@ export const PORTFOLIO = {
         { ticker: 'SAN.PA',  shares: 50,   price: 77.36,  costBasis: 77.71,  currency: 'EUR', label: 'Sanofi (SAN)', sector: 'healthcare', geo: 'france', ytdOpen: 82.32, mtdOpen: 73.05, oneMonthAgo: 75.08 },
         { ticker: 'SAP.DE',  shares: 70,   price: 188.70, costBasis: 190.86, currency: 'EUR', label: 'SAP SE', sector: 'tech', geo: 'germany', ytdOpen: 201.95, mtdOpen: 140.88, oneMonthAgo: 134.0 }, // SAP.DE = Xetra (EUR), not 'SAP' which is NYSE ADR (USD)
         { ticker: '4911.T',  shares: 500,  price: 3699.00,   costBasis: 2180.74, currency: 'JPY', label: 'Shiseido (4911)', sector: 'consumer', geo: 'japan', ytdOpen: 2309.50, mtdOpen: 2633, oneMonthAgo: 2618.0 },
-        { ticker: 'IBIT',    shares: 1200, price: 45.50,  costBasis: 44.97,  currency: 'USD', label: 'iShares Bitcoin (IBIT)', sector: 'crypto', geo: 'crypto', ytdOpen: 50.94, mtdOpen: 34.0, oneMonthAgo: 33.29 },
+        // v623 — connecteur IBKR du 13/12/2026 : +400 IBIT (03/12), +150 VWCE (07 et 11/12), +100 NVDA (07 et 10/12) ; PRU = moyennes IBKR, prix = cours du connecteur.
+        { ticker: 'IBIT',    shares: 1600, price: 26.69,  costBasis: 40.96,  currency: 'USD', label: 'iShares Bitcoin (IBIT)', sector: 'crypto', geo: 'crypto', ytdOpen: 50.94, mtdOpen: 34.0, oneMonthAgo: 33.29 },
         // v561 — regroupement 1:3 d'ETHA le 06/10/2026 (REGROUPEMENTS_TITRES) : 1 100 parts → 366,6667,
         // prix et prix de revient ×3. Les achats de janvier-février restent au journal tels qu'exécutés
         // (splitFactor 1/3). À confirmer sur le relevé IBKR : la fraction (0,6667 part) a pu être réglée
@@ -338,12 +344,12 @@ export const PORTFOLIO = {
         // VWCE = Vanguard FTSE All-World UCITS ETF USD **Acc** (capitalisant, domicile Irlande), coté Xetra en EUR.
         // Ticker Yahoo = VWCE.DE. Acheté le 01/09/2026 : sharesAtStart=0 sur MTD/1M/YTD/1Y ⇒ les prix de
         // référence ne servent pas au P&L de période (clôtures Yahoo relevées le 19/09/2026, pour mémoire).
-        { ticker: 'VWCE.DE', shares: 170,  price: 168.82, costBasis: 165.78, currency: 'EUR', label: 'Vanguard FTSE All-World (VWCE)', sector: 'etf', geo: 'world', ytdOpen: 145.14, mtdOpen: 166.62, oneMonthAgo: 166.50 }, // v587 — 50 + 20 (26/10/2026) + 100 (06/11/2026), PRU du connecteur IBKR ; v569 — PRU IBKR 167,8996
+        { ticker: 'VWCE.DE', shares: 320,  price: 164.40, costBasis: 164.70, currency: 'EUR', label: 'Vanguard FTSE All-World (VWCE)', sector: 'etf', geo: 'world', ytdOpen: 145.14, mtdOpen: 166.62, oneMonthAgo: 166.50 }, // v587 — 50 + 20 (26/10/2026) + 100 (06/11/2026), PRU du connecteur IBKR ; v569 — PRU IBKR 167,8996
         // v569 — Alphabet (GOOGL), 40 actions achetées le 30/10/2026 à 281 USD (lendemain d'une baisse de 12,7 % sur résultats).
         { ticker: 'GOOGL',   shares: 40,   price: 279.84, costBasis: 281.03, currency: 'USD', label: 'Alphabet (GOOGL)', sector: 'tech', geo: 'us', ytdOpen: 315.15, mtdOpen: 338.24, oneMonthAgo: 344.08 }, // clôtures Yahoo : 02/01 315,15 · 01/10 338,24 · 30/09 344,08
         // v613 — NVIDIA (NVDA), 120 actions achetées le 18/11/2026 à 150,84 USD (connecteur IBKR, PRU commission comprise 150,85).
         // Achat dans le mois : les prix de référence ne servent pas au P&L de période (clôtures Yahoo pour mémoire).
-        { ticker: 'NVDA',    shares: 120,  price: 165.05, costBasis: 150.85, currency: 'USD', label: 'NVIDIA (NVDA)', sector: 'tech', geo: 'us', ytdOpen: 188.85, mtdOpen: 202.06, oneMonthAgo: 216.00 }, // clôtures Yahoo : 02/01 188,85 · 02/11 202,06 · 26/10 216,00
+        { ticker: 'NVDA',    shares: 220,  price: 128.29, costBasis: 140.61, currency: 'USD', label: 'NVIDIA (NVDA)', sector: 'tech', geo: 'us', ytdOpen: 188.85, mtdOpen: 202.06, oneMonthAgo: 216.00 }, // clôtures Yahoo : 02/01 188,85 · 02/11 202,06 · 26/10 216,00
         // v613 — BNP Paribas Easy Nasdaq 100 UCITS ETF USD Acc (capitalisant), coté Paris en EUR (Yahoo ANAU.PA),
         // 500 parts achetées le 20/11/2026 à 20,045 € (gettex) + 500 le 30/11/2026 à 21,51 € (Euronext Paris) ;
         // PRU commissions comprises 20,7894 (connecteur IBKR). Historique Yahoo depuis le 01/06/2026 seulement :
@@ -359,15 +365,15 @@ export const PORTFOLIO = {
       // creditsAnticipes ; ne créer AUCUN second dépôt (le dépôt du 07/11 existe déjà dans deposits[])
       // et le patrimoine ne doit pas bouger. Les intérêts débiteurs réellement courus se lisent sur le
       // relevé, à la date de valeur réelle du crédit : rien ici ne suppose le débit remboursé avant.
-      cashEUR: -781.51,      // v615 — connecteur IBKR du 30/11/2026 : 9 980,37 − 10 755 (500 ANAU le 30/11) − 6,88 de commission = −781,51, au centime. v613 — connecteur IBKR du 24/11/2026 : 2 141,89 − 24 246,97 (EUR→USD du 18/11) − 1,81 − 10 027,51 (500 ANAU le 20/11) + 25 000 (12/11) + 20 000 (24/11) − 2 885,23 (retrait du 19/11, déduit) = 9 980,37. v604 — connecteur IBKR du 11/11/2026 : −6 231,92 + 8 378 (vente de 40 AIR le 10/11) − 4,19 de commission = 2 141,89, au centime. v602 — connecteur IBKR du 10/11/2026 (= solde observé) : −16 361,85 + 10 135 (vente AIR du 09/11) − 5,07. Avant, v601 : −16 361,85 = −22 361,85 + 6 000 reçus le 07/11. v595 — +6 000 virés depuis Revolut le 07/11/2026 (deposits[]), EN TRANSIT : le connecteur lit encore −22 361,85 ce jour-là ; à confirmer à réception. v587 — connecteur IBKR du 07/11/2026 : −5 922,99 − 16 430,21 (100 VWCE le 06/11, commission comprise) − 8,65 (intérêts d'octobre). Avant, v569 — connecteur IBKR du 31/10/2026 : −2 517,19 − 3 405,80 (20 VWCE le 26/10), au centime. Avant : −5,57 € depuis le 19/09 sans trade (intérêts débiteurs de septembre, probablement)
+      cashEUR: 2500,         // v623 — connecteur IBKR du 13/12/2026 : −781,51 + 166,76 (acompte MC 165 + intérêts de novembre 1,76) − 8 352,17 (50 VWCE, 07/12) + 25 000 (09/12) + 20 000 (11/12) − 16 170,08 (100 VWCE, 11/12) − 19 863 (EUR→USD, 11/12) = 0,00 au centime, puis + 2 500 (12/12). v615 — connecteur IBKR du 30/11/2026 : 9 980,37 − 10 755 (500 ANAU le 30/11) − 6,88 de commission = −781,51, au centime. v613 — connecteur IBKR du 24/11/2026 : 2 141,89 − 24 246,97 (EUR→USD du 18/11) − 1,81 − 10 027,51 (500 ANAU le 20/11) + 25 000 (12/11) + 20 000 (24/11) − 2 885,23 (retrait du 19/11, déduit) = 9 980,37. v604 — connecteur IBKR du 11/11/2026 : −6 231,92 + 8 378 (vente de 40 AIR le 10/11) − 4,19 de commission = 2 141,89, au centime. v602 — connecteur IBKR du 10/11/2026 (= solde observé) : −16 361,85 + 10 135 (vente AIR du 09/11) − 5,07. Avant, v601 : −16 361,85 = −22 361,85 + 6 000 reçus le 07/11. v595 — +6 000 virés depuis Revolut le 07/11/2026 (deposits[]), EN TRANSIT : le connecteur lit encore −22 361,85 ce jour-là ; à confirmer à réception. v587 — connecteur IBKR du 07/11/2026 : −5 922,99 − 16 430,21 (100 VWCE le 06/11, commission comprise) − 8,65 (intérêts d'octobre). Avant, v569 — connecteur IBKR du 31/10/2026 : −2 517,19 − 3 405,80 (20 VWCE le 26/10), au centime. Avant : −5,57 € depuis le 19/09 sans trade (intérêts débiteurs de septembre, probablement)
       // v602 — connecteur IBKR du 10/11/2026 : −6 231,9175 = −16 361,85 (dont le crédit de 6 000 reçu le 07/11,
       // e-mail IBKR « Deposit Activity Update » du 09/11) + 10 135 (vente de 50 AIR le 09/11) − 5,0675 de commission.
       // Le rapprochement au centime confirme le crédit du 07/11 et l'absence d'autre opération EUR.
-      cashEURObserve: -781.51,
-      cashObserveLe: '2026-11-30',
+      cashEURObserve: 2500,
+      cashObserveLe: '2026-12-13',
       creditsAnticipes: [],
-      cashUSD: 0,            // v613 — connecteur IBKR du 24/11/2026 : −8 511,67 + 26 612,99 (EUR→USD du 18/11) − 18 101,57 (120 NVDA) = −0,25, affiché 0 par IBKR (écart de 0,25 USD non expliqué). v569 — connecteur IBKR du 31/10/2026 : +2 729,33 (virement Wise du 18/10, cash UBS) − 11 241,00 (40 GOOGL le 30/10)
-      cashJPY: -1608111.36, // v587 — connecteur IBKR du 07/11/2026 : −3 565 ¥ d'intérêts de marge d'octobre. Avant : connecteur du 09/10/2026. −3 166 ¥ depuis le 19/09 sans trade (intérêts de marge JPY de septembre, probablement)
+      cashUSD: -2942.12,     // v623 — connecteur IBKR du 13/12/2026 : 0 − 25,17 (intérêts de novembre) − 11 574 (400 IBIT, 03/12) − 6 529,50 et − 6 303,25 (NVDA, 07 et 10/12) + 21 491,80 − 2 (EUR→USD, 11/12) = −2 942,12, au centime. v613 — connecteur IBKR du 24/11/2026 : −8 511,67 + 26 612,99 (EUR→USD du 18/11) − 18 101,57 (120 NVDA) = −0,25, affiché 0 par IBKR (écart de 0,25 USD non expliqué). v569 — connecteur IBKR du 31/10/2026 : +2 729,33 (virement Wise du 18/10, cash UBS) − 11 241,00 (40 GOOGL le 30/10)
+      cashJPY: -1611562.36, // v623 — connecteur IBKR du 13/12/2026 : −3 451 ¥ d'intérêts de marge de novembre. v587 — connecteur IBKR du 07/11/2026 : −3 565 ¥ d'intérêts de marge d'octobre. Avant : connecteur du 09/10/2026. −3 166 ¥ depuis le 19/09 sans trade (intérêts de marge JPY de septembre, probablement)
       cashAED: 0,            // v613 — 30 000 AED retirés vers Wio le 12/11/2026 (connecteur du 24/11 : plus de ligne AED). v581 — connecteur IBKR du 01/11/2026 : 30 000 AED reçus de Mashreq, débités le 31/10 (annoncés par Amine, relevé Mashreq). Avant : 11 319,13 AED retirés vers Wio le 31/08/2026
       // Performance metrics — TOUTES les valeurs financières sont calculées dynamiquement
       // par engine.js depuis trades[] et costs[]. Aucun montant hardcodé ici.
@@ -409,6 +415,8 @@ export const PORTFOLIO = {
         { date: '2026-03-04', type: 'interest', eurAmount: -27.73,  usdAmount: -74.31, jpyAmount: -23049,label: 'Interest Feb-2026' },
         // v587 — écart des soldes du connecteur entre le 31/10 et le 07/11, hors achat de VWCE : intérêts de marge d'octobre, date de passage approchée.
         { date: '2026-11-04', type: 'interest', eurAmount: -8.65,   usdAmount: 0,      jpyAmount: -3565, label: 'Interest Oct-2026' },
+        // v623 — intérêts de novembre, déduits des soldes du connecteur (EUR +1,76 net, USD −25,17, JPY −3 451) ; date de passage approchée.
+        { date: '2026-12-03', type: 'interest', eurAmount: 1.76,    usdAmount: -25.17, jpyAmount: -3451, label: 'Interest Nov-2026' },
         // ── DIVIDENDES IBKR (net après WHT) ──
         // Source: IBKR Activity Statement CSV, sections "Dividends" + "Withholding Tax"
         // Format: { date, type, [ticker], eurAmount, label }
@@ -420,6 +428,7 @@ export const PORTFOLIO = {
         { date: '2025-10-09', type: 'dividend', ticker: 'GLE',    eurAmount: 91.50,  label: 'Div GLE net (€122 brut − €30.50 WHT 25%)' },
         { date: '2025-10-16', type: 'dividend', ticker: 'DG.PA',  eurAmount: 157.50, label: 'Div DG net (€210 brut − €52.50 WHT 25%)' },
         { date: '2025-12-04', type: 'dividend', ticker: 'MC.PA',  eurAmount: 165.00, label: 'Div MC net (€220 brut − €55 WHT 25%)' },
+        { date: '2026-12-04', type: 'dividend', ticker: 'MC.PA',  eurAmount: 165.00, label: 'v623 — acompte MC net (€220 brut − €55 WHT 25%), déduit du solde EUR du connecteur (au centime avec les intérêts de novembre) ; date calquée sur 2025' },
         { date: '2025-06-27', type: 'dividend', ticker: 'QQQM',   eurAmount: 11.08,  label: 'Div QQQM Q2 ($18.33 brut − $5.50 WHT, FX 1.1568)' },  // ($18.33-$5.50)/1.1568
         { date: '2025-09-26', type: 'dividend', ticker: 'QQQM',   eurAmount: 10.85,  label: 'Div QQQM Q3 ($17.54 brut − $5.26 WHT, FX 1.1328)' },  // ($17.54-$5.26)/1.1328
         { date: '2025-12-26', type: 'dividend', ticker: 'QQQM',   eurAmount: 12.50,  label: 'Div QQQM Q4 ($18.73 brut − $5.62 WHT, FX 1.0489)' },  // ($18.73-$5.62)/1.0489
@@ -533,6 +542,10 @@ export const PORTFOLIO = {
         { date: '2026-11-12', amount: -30000, currency: 'AED', fxRateAtDate: 4.0988, label: 'Retrait AED vers Wio (e-mail IBKR « Withdrawal Activity » du 12/11 ; 30 000 AED reçus sur Wio le 13/11 ; même taux que le dépôt du 31/10 : aller-retour neutre)' },
         { date: '2026-11-19', amount: -2885.23, currency: 'EUR', fxRateAtDate: 1, label: 'Retrait EUR vers Banque Populaire (e-mail IBKR du 19/11, montant masqué) — DÉDUIT du solde du connecteur du 24/11, à confirmer sur le relevé' },
         { date: '2026-11-24', amount: 20000,  currency: 'EUR', fxRateAtDate: 1, label: 'Virement Wio → IBKR (e-mail Wio du 24/11 : 20 000 € payés ; e-mail IBKR « Deposit Activity Update » du 24/11)' },
+        // v623 — décembre 2026 : virements Wio (compte EUR, alimenté par Bairok) ; montants masqués dans les e-mails IBKR.
+        { date: '2026-12-09', amount: 25000,  currency: 'EUR', fxRateAtDate: 1, label: 'Virement Wio → IBKR (e-mail Wio du 09/12 : 25 000 € payés ; e-mail IBKR « Deposit Activity » du 09/12)' },
+        { date: '2026-12-11', amount: 20000,  currency: 'EUR', fxRateAtDate: 1, label: 'Virement Wio → IBKR (e-mail Wio du 11/12 : 20 000 € payés ; e-mails IBKR « Deposit Activity » du 11/12)' },
+        { date: '2026-12-12', amount: 2500,   currency: 'EUR', fxRateAtDate: 1, label: 'Dépôt EUR du 12/12 (e-mail IBKR « Deposit Activity Update », montant masqué) — DÉDUIT : solde EUR nul au centime le 11/12, 2 500 € au connecteur ; banque émettrice à confirmer' },
       ],
       // Total dépôts IBKR = €197,886.10 (vérifié vs statement — inclut retrait -2000 mars 2026)
       // ══════════════════════════════════════════════════════════════
@@ -659,6 +672,12 @@ export const PORTFOLIO = {
         { date: '2026-11-18', ticker: 'NVDA',    label: 'NVIDIA',            type: 'buy',  qty: 120,  price: 150.838, currency: 'USD', cost: 18100.57, commission: -1.00, costBasis: 150.85, fxRate: 1.09758, source: 'ibkr' },  // v613 — connecteur IBKR : DARK 20:34 UTC, limite 150,84, 2 exécutions (100 × 150,838 + 20 × 150,8385), commission 1,0004 USD
         { date: '2026-11-20', ticker: 'ANAU.PA', label: 'BNP Paribas Easy Nasdaq 100', type: 'buy', qty: 500, price: 20.045, currency: 'EUR', cost: 10022.5, commission: -5.01, costBasis: 20.055, source: 'ibkr' },  // v613 — connecteur IBKR : GETTEX2 20:07 UTC, limite 20,045, commission 5,01
         { date: '2026-11-30', ticker: 'ANAU.PA', label: 'BNP Paribas Easy Nasdaq 100', type: 'buy', qty: 500, price: 21.51, currency: 'EUR', cost: 10755, commission: -6.88, costBasis: 21.524, source: 'ibkr' },  // v615 — connecteur IBKR : SBF 12:00 UTC, limite 21,51, 2 exécutions (200 + 300), commissions 3,75 + 3,1275
+        // v623 — connecteur IBKR, transactions de décembre 2026 (« MONTH_TO_DATE », lu le 13/12) : prix, commissions et heures exacts.
+        { date: '2026-12-03', ticker: 'IBIT',    label: 'iShares Bitcoin',   type: 'buy',  qty: 400,  price: 28.93,   currency: 'USD', cost: 11572,    commission: -2.00, costBasis: 28.935, fxRate: 1.08441, source: 'ibkr' },  // NASDAQ 20:00 UTC, 390 + 10 (1,00117 + 1,00003 USD de commission)
+        { date: '2026-12-07', ticker: 'VWCE.DE', label: 'Vanguard FTSE All-World', type: 'buy', qty: 50, price: 166.96, currency: 'EUR', cost: 8348,     commission: -4.17, costBasis: 167.04, source: 'ibkr' },  // IBIS2 15:09 UTC
+        { date: '2026-12-07', ticker: 'NVDA',    label: 'NVIDIA',            type: 'buy',  qty: 50,   price: 130.57,  currency: 'USD', cost: 6528.5,   commission: -1.00, costBasis: 130.59, fxRate: 1.08216, source: 'ibkr' },  // ISLAND 15:47 UTC
+        { date: '2026-12-10', ticker: 'NVDA',    label: 'NVIDIA',            type: 'buy',  qty: 50,   price: 126.045, currency: 'USD', cost: 6302.25,  commission: -1.00, costBasis: 126.065, fxRate: 1.08921, source: 'ibkr' },  // IBKRATS 18:46 UTC
+        { date: '2026-12-11', ticker: 'VWCE.DE', label: 'Vanguard FTSE All-World', type: 'buy', qty: 100, price: 161.62, currency: 'EUR', cost: 16162,    commission: -8.08, costBasis: 161.70, source: 'ibkr' },  // IBIS2 09:04 UTC
         { date: '2026-10-26', ticker: 'VWCE.DE', label: 'Vanguard FTSE All-World', type: 'buy', qty: 20, price: 170.14, currency: 'EUR', cost: 3402.8, commission: -3.00, costBasis: 170.29, source: 'ibkr' },  // v569 — connecteur IBKR : IBIS2, limite 170,14, commission 3 €
         { date: '2026-10-30', ticker: 'GOOGL',   label: 'Alphabet',                type: 'buy', qty: 40, price: 281.00, currency: 'USD', cost: 11240,  commission: -1.00, costBasis: 281.03, fxRate: 1.11828, source: 'ibkr' },  // v569 — connecteur IBKR : ISLAND, limite 281, commission 1,00 USD  // connecteur IBKR : IBIS2, limite 166,86, commission 4,1715 € ; PRU IBKR 166,94343 (commission incluse)
 
@@ -685,6 +704,7 @@ export const PORTFOLIO = {
         { date: '2026-04-08', ticker: 'EUR.JPY', label: 'EUR→JPY (deleverage)', type: 'fx', qty: 11679, price: 185.060, currency: 'EUR', jpyAmount: 2161316,  commission: -1.74, note: 'Rachat JPY short — deleverage (correctif audit 30/08 : la commission relevée, 319,17, est en JPY comme sur tous les autres FX ; saisie en EUR elle pesait 319 € au lieu de 1,74 € et représentait 58 % du total des commissions affiché)' , source: 'ibkr' },
         // ─── EUR→USD 18 nov 2026 : financer les 120 NVDA et solder le débit USD ───
         { date: '2026-11-18', ticker: 'EUR.USD', label: 'EUR→USD',            type: 'fx', qty: 24246.97, price: 1.09758, currency: 'EUR', targetAmount: 26612.99, targetCurrency: 'USD', commission: -1.81, note: 'v613 — connecteur IBKR : IDEALPRO 20:39 UTC ; commission 1,98 USD, débitée en EUR (le cash USD reste à 0)', source: 'ibkr' },
+        { date: '2026-12-11', ticker: 'EUR.USD', label: 'EUR→USD',            type: 'fx', qty: 19863, price: 1.08200, currency: 'EUR', targetAmount: 21491.80, targetCurrency: 'USD', commission: -1.85, note: 'v623 — connecteur IBKR : IDEALPRO 13:08 UTC, 19 560 € à 1,0820 + 303 € à 1,0821 ; commission 2 USD débitée en USD (1,85 €)', source: 'ibkr' },
         { date: '2026-08-28', ticker: 'EUR.JPY', label: 'EUR→JPY (deleverage)', type: 'fx', qty: 4571, price: 185.925, currency: 'EUR', jpyAmount: 849863,  commission: -1.72, note: 'Rachat JPY short — deleverage (connecteur ; commission 318,8 JPY ≈ 1,72 €)' , source: 'ibkr' },
       ],
     },
@@ -810,7 +830,7 @@ export const PORTFOLIO = {
         { id: 'INVSNT009', label: 'SAP & Tax — INVSNT009 (facture 01/10/2026, septembre, 21j × 910€)', amount: 19110, currency: 'EUR', type: 'pro', emiseLe: '2026-10-01', guaranteed: true, probability: 1.0, delayDays: 30, status: 'recouvré', dueDate: '2026-11-01', lastContact: '2026-11-03', payments: [{ amount: 19085, frais: 25, date: '2026-11-03', at: '2026-11-03T12:45:00Z', currency: 'EUR', compteCredite: 'ibanqBairok', rapprochement: 'à rapprocher', source: 'Notification IFX Payments du 03/11/2026 « Confirmation of credit EUR 19085 », donneur d\'ordre SAP AND TAX LTD, réf. INVSNT009, transaction 12:45 UTC — extrait vérifié lors de l\'audit du 07/11/2026' }], notes: 'Facture du 01/10/2026 : 21 jours × 910 € = 19 110 € HT, TVA 0, échéance 01/11/2026. Soldée le 03/11/2026 : crédit net 19 085 € sur iBanq + 25 € de frais de paiement international. Crédit à rapprocher d\'un relevé iBanq postérieur au 31/10.' },
         // v589 — INVSNT010 remplace l'accrual ACCSNT10 (v584) : même montant, même période (octobre).
         // Facture du 01/11/2026 envoyée le 04/11/2026 à 02:17 (Dubaï) depuis la boîte de Bairok.
-        { id: 'INVSNT010', label: 'SAP & Tax — INVSNT010 (facture 01/11/2026, octobre, 13j × 910€)', amount: 11830, currency: 'EUR', type: 'pro', emiseLe: '2026-11-01', envoyeeLe: '2026-11-04', statutFacture: 'envoyée', guaranteed: true, probability: 1.0, delayDays: 30, status: 'en_cours', dueDate: '2026-12-01', lastContact: '2026-11-04', payments: [], notes: 'Facture INVSNT010 (PDF contrôlé lors de l\'audit du 07/11/2026) : période octobre 2026, 13 jours × 910 € = 11 830 € HT, TVA 0, échéance imprimée 01/12/2026. Envoyée à Igal le 04/11/2026. Encaissement non constaté. Remplace la provision ACCSNT10.' },
+        { id: 'INVSNT010', label: 'SAP & Tax — INVSNT010 (facture 01/11/2026, octobre, 13j × 910€)', amount: 11830, currency: 'EUR', type: 'pro', emiseLe: '2026-11-01', envoyeeLe: '2026-11-04', statutFacture: 'envoyée', guaranteed: true, probability: 1.0, delayDays: 30, status: 'recouvré', dueDate: '2026-12-01', lastContact: '2026-11-04', payments: [{ amount: 11818, frais: 12, date: '2026-12-07', at: '2026-12-07T10:15:00Z', currency: 'EUR', compteCredite: 'ibanqBairok', rapprochement: 'à rapprocher', source: 'Notification IFX Payments du 07/12/2026 « Confirmation of credit EUR 11818 », donneur d\'ordre SAP AND TAX LTD, réf. INVSNT010, transaction 10:15 UTC' }], notes: 'v623 — encaissée le 07/12/2026 (11 818 €, 12 € de frais). Facture INVSNT010 (PDF contrôlé lors de l\'audit du 07/11/2026) : période octobre 2026, 13 jours × 910 € = 11 830 € HT, TVA 0, échéance imprimée 01/12/2026. Envoyée à Igal le 04/11/2026. Encaissement non constaté. Remplace la provision ACCSNT10.' },
         // Malt — frais déplacement désormais facturés dans INVSNT006 (Melbourne + Paris) → plus en créance séparée
         { id: 'CREB01', label: 'Malt — Frais déplacement NZ', amount: 4847, currency: 'EUR', type: 'pro', guaranteed: true, probability: 1.0, delayDays: 30, status: 'recouvré', dueDate: '2026-04-15', lastContact: '2026-07-13', payments: [{ amount: 4847, date: '2026-06-01', currency: 'EUR' }], notes: 'Frais déplacement consolidés/facturés dans INVSNT006 — plus en créance séparée.' },
         // Loyers impayés janv + fév → PAYÉS le 12/04/2026
@@ -1513,7 +1533,7 @@ export const PORTFOLIO = {
       lclLivretA: 10,          // EUR — LCL Livret A (1.5% défiscalisé) — MAJ 07/11/2026 (déclaratif Amine : LCL 3 525,50 au total, dont Livret A 10). Les 8 000 € versés sur IBKR le 05/11 en sont partis
       lclCompteDepots: 1515.5, // EUR — LCL Compte principal (0%) — MAJ 07/11/2026 (déclaratif : 3 525,50 − 10 du Livret A − 2 000 envoyés à Amine le même jour)
       attijariwafarMAD: 14299.47, // MAD — Attijariwafa Compte chèque MRE (0%) — MAJ 07/11/2026 (capture app). Avant : 5 532,83 (19/09, déclaratif)
-      wioAED: 111043,          // AED — Wio, espace rose « Nezha money pas touchi » (1 mois renouvelable, échéance 07/12/2026) = Nezha — v619 : capture de l'app du 30/11/2026 (retraits de 100 et 10 000 le 22/11, e-mails Wio ; ouvert le 07/11 à 121 143 = « Nezha money » 101 084,17 + 20 000 donnés par Amine). Avant : 121 143 (07/11)
+      wioAED: 111043,          // AED — Wio, espace rose « Nezha money pas touchi » (1 mois renouvelable, rouvert le 06/12, échéance 06/01/2027 ; inchangé à la capture du 13/12/2026) = Nezha — v619 : capture de l'app du 30/11/2026 (retraits de 100 et 10 000 le 22/11, e-mails Wio ; ouvert le 07/11 à 121 143 = « Nezha money » 101 084,17 + 20 000 donnés par Amine). Avant : 121 143 (07/11)
     },
     // ── IBKR Nezha — compte-titres PROPRE à Nezha (≠ compte d'Amine), ventilé comme celui d'Amine ──
     // Même schéma que amine.ibkr : positions (valorisées au prix live), trades (P&L de période),
@@ -1767,12 +1787,12 @@ export const PORTFOLIO = {
   //           'anticipé' (crédit IBKR envoyé) d'après les données, quelle que soit cette valeur.
   // À METTRE À JOUR en même temps que le solde. Les comptes absents sont signalés « non datés ».
   provenanceSoldes: {
-    mashreq:          { le: '2026-11-30', source: 'lecture en ligne (épargne + courant, opérations du courant depuis le 30/10)', statut: 'observé' },
-    wio_savings:      { le: '2026-11-30', source: 'capture de l\'app Wio', statut: 'observé' },
-    wio_current:      { le: '2026-11-30', source: 'capture de l\'app Wio', statut: 'observé' },
+    mashreq:          { le: '2026-12-06', source: 'lecture en ligne du 30/11 + virements Wio des 05 et 06/12 (e-mails Wio) ; autres mouvements de décembre non lus', statut: 'reconstitué' },
+    wio_savings:      { le: '2026-12-13', source: 'capture de l\'app Wio', statut: 'observé' },
+    wio_current:      { le: '2026-12-13', source: 'capture de l\'app Wio', statut: 'observé' },
     wio_business:     { le: '2026-11-30', source: 'site Wio Business (business.wio.io)', statut: 'observé' },
-    wio_credit:       { le: '2026-11-30', source: 'capture de l\'app Wio (Spend : Credit card balance, échéance 08/12)', statut: 'observé' },
-    ibanq_bairok:     { le: '2026-11-30', source: 'site iBanq 2.0 (portal.ibanq.com)', statut: 'observé' },
+    wio_credit:       { le: '2026-12-08', source: 'relevé Wio Credit de décembre (PDF Gmail du 09/12, clôture au 08/12)', statut: 'observé' },
+    ibanq_bairok:     { le: '2026-12-11', source: 'site iBanq 2.0 du 30/11 + e-mails IFX de décembre (crédits et paiements)', statut: 'reconstitué' },
     ibanq_bairok_aed: { le: '2026-11-30', source: 'site iBanq 2.0 (portal.ibanq.com)', statut: 'observé' },
     wise_bridgevale:  { le: '2026-09-19', source: 'déclaration d\'Amine', statut: 'observé' },
     revolut_amine:    { le: '2026-11-07', source: 'déclaration d\'Amine', statut: 'observé' },
@@ -1782,10 +1802,10 @@ export const PORTFOLIO = {
     nabd:             { le: '2026-07-12', source: 'relevé de l\'app', statut: 'observé' },
     cih:              { le: '2026-11-30', source: 'capture de l\'app CIH (solde + historique des virements émis)', statut: 'observé' },
     bmce:             { le: '2026-11-30', source: 'déclaration d\'Amine (rapprochée de la vente P2P du 29/11)', statut: 'observé' },
-    ibkr_cash_eur:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
-    ibkr_cash_usd:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
-    ibkr_cash_jpy:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
-    ibkr_cash_aed:    { le: '2026-11-30', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_eur:    { le: '2026-12-13', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_usd:    { le: '2026-12-13', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_jpy:    { le: '2026-12-13', source: 'connecteur IBKR', statut: 'observé' },
+    ibkr_cash_aed:    { le: '2026-12-13', source: 'connecteur IBKR', statut: 'observé' },
     espp_cash_amine:  { le: '2026-10-18', source: 'virement Wise → IBKR (e-mail IBKR) : compte UBS vidé', statut: 'observé' },
     espp_cash_nezha:  { le: null, source: 'relevé UBS (date non tracée)', statut: 'observé' },
     revolut_nezha:    { le: '2026-11-07', source: 'capture de l\'app Revolut', statut: 'observé' },
@@ -1794,7 +1814,7 @@ export const PORTFOLIO = {
     lcl_compte:       { le: '2026-11-07', source: 'déclaration d\'Amine', statut: 'observé' },
     ibkr_nezha:       { le: '2026-11-07', source: 'capture de l\'app IBKR', statut: 'observé' },
     attijari_nezha:   { le: '2026-11-07', source: 'capture de l\'app Attijari', statut: 'observé' },
-    wio_nezha:        { le: '2026-11-30', source: 'capture de l\'app Wio', statut: 'observé' },
+    wio_nezha:        { le: '2026-12-13', source: 'capture de l\'app Wio', statut: 'observé' },
   },
 
   // ════════════════════════════════════════════════════════
@@ -1892,8 +1912,8 @@ export const PRICE_REFS_AS_OF = {
 // Utilisée pour afficher "données du XX" pendant le chargement
 // Format : 'JJ/MM/YYYY' — à mettre à jour à chaque modification de data.js
 // ════════════════════════════════════════════════════════════
-export const DATA_LAST_UPDATE = '30/11/2026';
-export const APP_VERSION = 'v622';
+export const DATA_LAST_UPDATE = '13/12/2026';
+export const APP_VERSION = 'v623';
 
 // ════════════════════════════════════════════════════════════
 // DESIGN TOKENS — v322
@@ -3429,7 +3449,7 @@ export const IMMO_RECALCULE = {
 // Créances SAP & Tax : dans les snapshots déjà écrits, chaque facture datée (`emiseLe`) compte de son
 // émission à son encaissement. Au-delà de cette date, le modèle du jour (encaissement réputé à
 // échéance + 10 j, v549) s'applique tel quel : la restatement ne le contredit pas.
-export const FACTURES_RESTATEES_JUSQUAU = '2026-11-07';  // v589 — étendu : plus d'encaissement présumé, les paiements constatés font foi
+export const FACTURES_RESTATEES_JUSQUAU = '2026-12-13';  // v623 — étendu au 13/12 : INVSNT010 encaissée le 07/12 sort des snapshots suivants.  // v589 — étendu : plus d'encaissement présumé, les paiements constatés font foi
 
 // v584 — accruals : chaque jour travaillé compte à sa date dans les snapshots écrits avant la saisie
 // (`enregistreeLe`). Ce registre survit à la facture qui remplacera l'accrual dans les créances.
@@ -3471,28 +3491,28 @@ export const FACTURATION_HISTORIQUE = [
 //   du, au   période couverte par la pièce (au-delà, aucune correction)
 // Une période de SOLDES_RETROACTIFS sur le même compte s'applique APRÈS et l'emporte.
 export const RELEVES_QUOTIDIENS = {
-  mashreq: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-11-30',
-    source: 'Relevés Mashreq courant ••9133 + épargne ••7138 (Excel, téléchargés le 09/10/2026), somme des deux comptes ; après le 09/10 : activité des deux comptes lue en ligne le 01/11/2026 (20 881 Aani le 10/10, −40,95 carte le 21/10, le 31/10 : −30 000 vers IBKR, +2 667,75 d\'intérêts, −26 carte en cours) ; v616 : courant lu en ligne le 30/11 (fin de journée par date d\'opération), épargne inchangée 497 773,10',
-    soldes: { '2026-07-10': 526021.92, '2026-07-11': 493838.71, '2026-07-21': 493797.76, '2026-07-24': 513797.76, '2026-07-27': 514214.42, '2026-07-31': 501896.09, '2026-08-17': 495896.09, '2026-08-21': 535635.14, '2026-08-24': 505333.14, '2026-08-25': 502706.14, '2026-08-29': 503122.84, '2026-08-31': 505791.43, '2026-09-04': 505735.12, '2026-09-19': 498734.07, '2026-09-21': 498693.12, '2026-09-30': 502289.52, '2026-10-05': 496262.52, '2026-10-09': 546262.52, '2026-10-10': 525381.52, '2026-10-21': 525340.57, '2026-10-31': 497982.32 , '2026-11-03': 497832.32, '2026-11-06': 497932.32, '2026-11-09': 497832.32, '2026-11-21': 497791.37, '2026-11-24': 503433.37, '2026-11-26': 505243.37, '2026-11-30': 503681.37} },
-  wio_savings: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-11-30',
-    source: 'Relevé annuel Wio (CSV, 07/10/2025 → 07/10/2026) : espaces d\'épargne hors espaces roses de Nezha ; 09/10 = lecture de l\'app (inchangé) ; v620 : e-mails Wio du 20/10 au 30/11 (Family, Fixed Saving Space, espace de 50 000 ouvert le 20/10), principal seul, intérêts versés au courant ; 07/11 et 30/11 = captures de l\'app',
-    soldes: { '2026-07-10': 299000, '2026-07-11': 289000, '2026-07-14': 389000, '2026-07-24': 370000, '2026-08-09': 363000, '2026-08-12': 413000, '2026-08-17': 405000, '2026-08-25': 455000, '2026-08-26': 412000, '2026-09-19': 498000, '2026-10-03': 558140, '2026-10-04': 523140, '2026-10-07': 453140, '2026-10-20': 503140, '2026-11-03': 501140, '2026-11-04': 500840, '2026-11-06': 335000, '2026-11-07': 315000, '2026-11-08': 312000, '2026-11-09': 310900, '2026-11-12': 308900, '2026-11-26': 300000, '2026-11-29': 270000, '2026-11-30': 260000 } },
-  wio_current: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-11-30',
-    source: 'Relevé annuel Wio (CSV) : compte courant AED d\'Amine ; 09/10 = lecture de l\'app (inchangé) ; v620 : à partir du 06/11, total de l\'app (AED + EUR + USD + compte Family) reconstitué depuis la capture du 07/11 (5 470,54) avec les e-mails Wio (retraits d\'épargne, remboursements de carte, virements, 30 000 AED revenus d\'IBKR le 13/11 (confirmé par Amine), 10 125,25 retirés de l\'espace de Nezha le 22/11 ; euros au taux de 4,00), 30/11 = capture (7 426,90, écart de −3 290 AED non détaillé imputé ce jour-là). Du 10/10 au 05/11 : inchangé (54,45), sous-comptes non suivis',
-    soldes: { '2026-07-10': 0, '2026-07-11': 18.33, '2026-07-24': 94.33, '2026-07-30': 439.33, '2026-08-01': 613.1, '2026-08-08': 0, '2026-08-09': 287.55, '2026-08-13': 787.55, '2026-08-17': 311.55, '2026-08-21': 50311.55, '2026-08-25': 311.55, '2026-08-29': 581.55, '2026-08-31': 11900.68, '2026-09-01': 11932.37, '2026-09-08': 0, '2026-09-12': 500, '2026-09-19': 57500, '2026-09-24': 57750, '2026-09-28': 58020, '2026-10-01': 58122.17, '2026-10-03': 0.84, '2026-10-04': 6.67, '2026-10-07': 54.45, '2026-11-06': 5512.70, '2026-11-07': 4970.54, '2026-11-08': 279.54, '2026-11-09': 380.82, '2026-11-12': 2324.15, '2026-11-13': 30824.15, '2026-11-17': 31250.65, '2026-11-18': 31200.65, '2026-11-22': 41325.90, '2026-11-24': 11345.90, '2026-11-26': 10581.50, '2026-11-29': 10716.50, '2026-11-30': 7426.90 } },
+  mashreq: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-12-13',
+    source: 'Relevés Mashreq courant ••9133 + épargne ••7138 (Excel, téléchargés le 09/10/2026), somme des deux comptes ; après le 09/10 : activité des deux comptes lue en ligne le 01/11/2026 (20 881 Aani le 10/10, −40,95 carte le 21/10, le 31/10 : −30 000 vers IBKR, +2 667,75 d\'intérêts, −26 carte en cours) ; v616 : courant lu en ligne le 30/11 (fin de journée par date d\'opération), épargne inchangée 497 773,10 ; v623 : + 21 800 (05/12) et + 10 000 (06/12) reçus de Wio (e-mails Wio), autres mouvements de décembre non lus',
+    soldes: { '2026-07-10': 526021.92, '2026-07-11': 493838.71, '2026-07-21': 493797.76, '2026-07-24': 513797.76, '2026-07-27': 514214.42, '2026-07-31': 501896.09, '2026-08-17': 495896.09, '2026-08-21': 535635.14, '2026-08-24': 505333.14, '2026-08-25': 502706.14, '2026-08-29': 503122.84, '2026-08-31': 505791.43, '2026-09-04': 505735.12, '2026-09-19': 498734.07, '2026-09-21': 498693.12, '2026-09-30': 502289.52, '2026-10-05': 496262.52, '2026-10-09': 546262.52, '2026-10-10': 525381.52, '2026-10-21': 525340.57, '2026-10-31': 497982.32 , '2026-11-03': 497832.32, '2026-11-06': 497932.32, '2026-11-09': 497832.32, '2026-11-21': 497791.37, '2026-11-24': 503433.37, '2026-11-26': 505243.37, '2026-11-30': 503681.37, '2026-12-05': 525481.37, '2026-12-06': 535481.37 } },
+  wio_savings: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-12-13',
+    source: 'Relevé annuel Wio (CSV, 07/10/2025 → 07/10/2026) : espaces d\'épargne hors espaces roses de Nezha ; 09/10 = lecture de l\'app (inchangé) ; v620 : e-mails Wio du 20/10 au 30/11 (Family, Fixed Saving Space, espace de 50 000 ouvert le 20/10), principal seul, intérêts versés au courant ; 07/11 et 30/11 = captures de l\'app ; v623 : retraits du Family des 05, 06 et 08/12 (e-mails Wio), 13/12 = capture de l\'app (114 000)',
+    soldes: { '2026-07-10': 299000, '2026-07-11': 289000, '2026-07-14': 389000, '2026-07-24': 370000, '2026-08-09': 363000, '2026-08-12': 413000, '2026-08-17': 405000, '2026-08-25': 455000, '2026-08-26': 412000, '2026-09-19': 498000, '2026-10-03': 558140, '2026-10-04': 523140, '2026-10-07': 453140, '2026-10-20': 503140, '2026-11-03': 501140, '2026-11-04': 500840, '2026-11-06': 335000, '2026-11-07': 315000, '2026-11-08': 312000, '2026-11-09': 310900, '2026-11-12': 308900, '2026-11-26': 300000, '2026-11-29': 270000, '2026-11-30': 260000, '2026-12-05': 135000, '2026-12-06': 125000, '2026-12-08': 114000 } },
+  wio_current: { devise: 'AED', proprietaire: 'A', du: '2026-07-10', au: '2026-12-13',
+    source: 'Relevé annuel Wio (CSV) : compte courant AED d\'Amine ; 09/10 = lecture de l\'app (inchangé) ; v620 : à partir du 06/11, total de l\'app (AED + EUR + USD + compte Family) reconstitué depuis la capture du 07/11 (5 470,54) avec les e-mails Wio (retraits d\'épargne, remboursements de carte, virements, 30 000 AED revenus d\'IBKR le 13/11 (confirmé par Amine), 10 125,25 retirés de l\'espace de Nezha le 22/11 ; euros au taux de 4,00), 30/11 = capture (7 426,90, écart de −3 290 AED non détaillé imputé ce jour-là). Du 10/10 au 05/11 : inchangé (54,45), sous-comptes non suivis ; v623 : décembre reconstitué depuis la capture du 30/11 avec les e-mails Wio (+11 475 € de Bairok le 04/12 ; 05/12 : retraits d\'épargne 125 062,50 − carte 105 102,48 − 21 800 vers Amine ; 06/12 : +10 006,67 − 10 000 ; 08/12 : +11 011 − 10 600 (Milos By Karma Escrow) − 1 883,54 (carte) ; 09/12 : +16 285 € − 25 000 € ; 11/12 : +18 675 € − 20 000 € ; euros au taux de 3,95), 13/12 = capture (12 359,88 ; écart de +2 571,58 AED non détaillé, intérêts d\'épargne et taux de l\'app compris)',
+    soldes: { '2026-07-10': 0, '2026-07-11': 18.33, '2026-07-24': 94.33, '2026-07-30': 439.33, '2026-08-01': 613.1, '2026-08-08': 0, '2026-08-09': 287.55, '2026-08-13': 787.55, '2026-08-17': 311.55, '2026-08-21': 50311.55, '2026-08-25': 311.55, '2026-08-29': 581.55, '2026-08-31': 11900.68, '2026-09-01': 11932.37, '2026-09-08': 0, '2026-09-12': 500, '2026-09-19': 57500, '2026-09-24': 57750, '2026-09-28': 58020, '2026-10-01': 58122.17, '2026-10-03': 0.84, '2026-10-04': 6.67, '2026-10-07': 54.45, '2026-11-06': 5512.70, '2026-11-07': 4970.54, '2026-11-08': 279.54, '2026-11-09': 380.82, '2026-11-12': 2324.15, '2026-11-13': 30824.15, '2026-11-17': 31250.65, '2026-11-18': 31200.65, '2026-11-22': 41325.90, '2026-11-24': 11345.90, '2026-11-26': 10581.50, '2026-11-29': 10716.50, '2026-11-30': 7426.90, '2026-12-01': 7425.90, '2026-12-04': 52752.15, '2026-12-05': 50912.17, '2026-12-06': 50918.84, '2026-12-08': 49446.30, '2026-12-09': 15022.05, '2026-12-11': 9788.30, '2026-12-13': 12359.88 } },
   // v581 — 30 000 AED débités de Mashreq le 31/10 et lus chez IBKR le 01/11 : même date des deux côtés.
   // v613 — retirés vers Wio le 12/11 (e-mail IBKR « Withdrawal Activity »), reçus sur Wio le 13/11.
-  ibkr_cash_aed: { devise: 'AED', proprietaire: 'A', du: '2026-10-31', au: '2026-11-30',
+  ibkr_cash_aed: { devise: 'AED', proprietaire: 'A', du: '2026-10-31', au: '2026-12-13',
     source: 'Relevé Mashreq du 31/10 + connecteur IBKR du 01/11/2026 (30 000 AED) ; retrait vers Wio du 12/11/2026, reçu sur Wio le 13/11 (e-mail Wio ; provenance IBKR confirmée par Amine le 30/11) : compté chez IBKR pendant le transit (v620)',
     soldes: { '2026-10-31': 30000, '2026-11-13': 0 } },
   // v620 — EUR and USD cash at IBKR from 11/11 (connector of 11/11) to 30/11, rebuilt from the deposits,
   // withdrawals and trades of data.js: the snapshots of 12-24/11 were written with the 11/11 cash.
-  ibkr_cash_eur: { devise: 'EUR', proprietaire: 'A', du: '2026-11-11', au: '2026-11-30',
-    source: 'Connecteur IBKR du 11/11 (2 141,89) puis : +25 000 le 12/11, EUR→USD −24 246,97 −1,81 le 18/11, retrait −2 885,23 le 19/11, 500 ANAU −10 027,51 le 20/11, +20 000 le 24/11 (= 9 980,37, connecteur du 24/11), 500 ANAU −10 761,88 le 30/11 (= −781,51, connecteur du 30/11)',
-    soldes: { '2026-11-11': 2141.89, '2026-11-12': 27141.89, '2026-11-18': 2893.11, '2026-11-19': 7.88, '2026-11-20': -10019.63, '2026-11-24': 9980.37, '2026-11-30': -781.51 } },
-  ibkr_cash_usd: { devise: 'USD', proprietaire: 'A', du: '2026-11-11', au: '2026-11-30',
-    source: 'Connecteur IBKR du 11/11 (−8 511,67) ; le 18/11 : +26 612,99 (EUR→USD) − 18 101,57 (120 NVDA) = −0,25, affiché 0 par IBKR (connecteur du 24/11)',
-    soldes: { '2026-11-11': -8511.67, '2026-11-18': 0 } },
+  ibkr_cash_eur: { devise: 'EUR', proprietaire: 'A', du: '2026-11-11', au: '2026-12-13',
+    source: 'Connecteur IBKR du 11/11 (2 141,89) puis : +25 000 le 12/11, EUR→USD −24 246,97 −1,81 le 18/11, retrait −2 885,23 le 19/11, 500 ANAU −10 027,51 le 20/11, +20 000 le 24/11 (= 9 980,37, connecteur du 24/11), 500 ANAU −10 761,88 le 30/11 (= −781,51, connecteur du 30/11) ; v623 : intérêts de novembre +1,76 (03/12), acompte MC +165 (04/12), 50 VWCE −8 352,17 (07/12), +25 000 (09/12), +20 000 − 16 170,08 (100 VWCE) − 19 863 (EUR→USD) (11/12), +2 500 (12/12) = 2 500 (connecteur du 13/12)',
+    soldes: { '2026-11-11': 2141.89, '2026-11-12': 27141.89, '2026-11-18': 2893.11, '2026-11-19': 7.88, '2026-11-20': -10019.63, '2026-11-24': 9980.37, '2026-11-30': -781.51, '2026-12-03': -779.75, '2026-12-04': -614.75, '2026-12-07': -8966.92, '2026-12-09': 16033.08, '2026-12-11': 0, '2026-12-12': 2500 } },
+  ibkr_cash_usd: { devise: 'USD', proprietaire: 'A', du: '2026-11-11', au: '2026-12-13',
+    source: 'Connecteur IBKR du 11/11 (−8 511,67) ; le 18/11 : +26 612,99 (EUR→USD) − 18 101,57 (120 NVDA) = −0,25, affiché 0 par IBKR (connecteur du 24/11) ; v623 : intérêts −25,17 et 400 IBIT −11 574 (03/12), 50 NVDA −6 529,50 (07/12), 50 NVDA −6 303,25 (10/12), EUR→USD +21 491,80 − 2 (11/12) = −2 942,12 (connecteur du 13/12)',
+    soldes: { '2026-11-11': -8511.67, '2026-11-18': 0, '2026-12-03': -11599.17, '2026-12-07': -18128.67, '2026-12-10': -24431.92, '2026-12-11': -2942.12 } },
   // Avant le 26/08, Nezha n'a aucun espace Wio à son nom dans ce relevé : ses 18 385 AED de juillet
   // vivaient ailleurs (compte personnel non couvert). On ne corrige donc qu'à partir du 26/08.
   // v594 — Crédit Mutuel de Nezha : opérations lues dans l'app le 07/11/2026. En remontant depuis le
@@ -3507,21 +3527,20 @@ export const RELEVES_QUOTIDIENS = {
   // v620 — EUR in transit on Wio Business: left iBanq on 11/11 and 23/11, sent on to Amine (then IBKR)
   // the next day. The AED series above ends each day with a nil EUR balance, so the night in between
   // showed the money nowhere (12/11 and 24/11 dips of the NW curve).
-  wio_business_eur: { devise: 'EUR', proprietaire: 'A', du: '2026-11-11', au: '2026-11-30',
-    source: 'Site Wio Business (business.wio.io) lu le 30/11/2026 : 24 985 € reçus d\'iBanq le 11/11 et 21 505 € le 23/11, repartis vers Amine le 12/11 et le 24/11',
+  wio_business_eur: { devise: 'EUR', proprietaire: 'A', du: '2026-11-11', au: '2026-12-13',
+    source: 'Site Wio Business (business.wio.io) lu le 30/11/2026 : 24 985 € reçus d\'iBanq le 11/11 et 21 505 € le 23/11, repartis vers Amine le 12/11 et le 24/11 ; v623 : 11 490, 16 300 et 18 690 € reçus d\'iBanq les 04, 09 et 11/12 et renvoyés vers Amine le jour même (11 475, 16 285, 18 675 : 15 € de frais par virement)',
     soldes: { '2026-11-11': 24985, '2026-11-12': 0, '2026-11-23': 21505, '2026-11-24': 0 } },
   credit_mutuel: { devise: 'EUR', proprietaire: 'N', du: '2026-09-19', au: '2026-11-07',
     source: 'App Crédit Mutuel (07/11/2026) : frais de tenue 2,25 € (30/09, 31/10), échéance de prêt 987,68 + assurance 33,20 (06/10), échéance 987,62 + 41,66 (06/11)',
     soldes: { '2026-09-19': 3058.85, '2026-09-30': 3056.60, '2026-10-06': 2035.72, '2026-10-31': 2033.47, '2026-11-06': 1004.19 } },
-  wio_nezha: { devise: 'AED', proprietaire: 'N', du: '2026-08-26', au: '2026-11-30',
-    source: 'Relevé annuel Wio (CSV) : espaces roses « Flouss nezha pas touchi/toucher », puis « Nezha money » ; v620 : e-mails Wio — « Nezha money » soldé le 07/11 (101 084,17) et rouvert en « Nezha money pas touchi » à 121 143 avec les 20 000 donnés par Amine, retraits de 100 et 10 000 le 22/11',
+  wio_nezha: { devise: 'AED', proprietaire: 'N', du: '2026-08-26', au: '2026-12-13',
+    source: 'Relevé annuel Wio (CSV) : espaces roses « Flouss nezha pas touchi/toucher », puis « Nezha money » ; v620 : e-mails Wio — « Nezha money » soldé le 07/11 (101 084,17) et rouvert en « Nezha money pas touchi » à 121 143 avec les 20 000 donnés par Amine, retraits de 100 et 10 000 le 22/11 ; v623 : inchangé à la capture du 13/12 (espace rouvert le 06/12)',
     soldes: { '2026-08-26': 61000, '2026-09-19': 101000, '2026-11-07': 121143, '2026-11-22': 111043 } },
-  // v620 — Wio Credit card (a debt: negative). Statements of 08/10 (closed at 0 after the 07/10 repayment)
-  // and 08/11 (−30,01 in Amine's favour), purchases by day; from 09/11 to 30/11 no statement yet: the
-  // 98 466,51 AED spent are spread evenly per day (`estimeDepuis`) until the December statement.
-  wio_credit: { devise: 'AED', proprietaire: 'A', du: '2026-10-07', au: '2026-11-30', estimeDepuis: '2026-11-09',
-    source: 'Relevés Wio Credit d\'octobre (08/09-08/10) et de novembre (08/10-08/11), PDF Gmail ; remboursements des 03, 04 et 08/11 (e-mails) ; 30/11 = app (98 436,50 dus au 08/12) ; 09-29/11 estimé (répartition linéaire)',
-    soldes: { '2026-10-07': 0, '2026-10-19': -682.09, '2026-10-22': -1047.68, '2026-10-24': -1401.59, '2026-10-25': -1778.99, '2026-10-27': -2164.17, '2026-10-28': -2839.69, '2026-10-29': -2886.94, '2026-10-30': -3143.79, '2026-10-31': -3828.09, '2026-11-01': -3981.79, '2026-11-02': -4583.65, '2026-11-03': -933.81, '2026-11-04': -1097.28, '2026-11-05': -2234.71, '2026-11-06': -7686.54, '2026-11-07': -7763.99, '2026-11-08': 30.01, '2026-11-09': -4445.74, '2026-11-10': -8921.49, '2026-11-11': -13397.24, '2026-11-12': -17872.99, '2026-11-13': -22348.74, '2026-11-14': -26824.49, '2026-11-15': -31300.24, '2026-11-16': -35775.99, '2026-11-17': -40251.74, '2026-11-18': -44727.49, '2026-11-19': -49203.24, '2026-11-20': -53679.00, '2026-11-21': -58154.75, '2026-11-22': -62630.50, '2026-11-23': -67106.25, '2026-11-24': -71582.00, '2026-11-25': -76057.75, '2026-11-26': -80533.50, '2026-11-27': -85009.25, '2026-11-28': -89485.00, '2026-11-29': -93960.75, '2026-11-30': -98436.50 } },
+  // v620 — Wio Credit card (a debt: negative). Statements of 08/10, 08/11 and (v623) 08/12, purchases by
+  // transaction date, repayments on their day; the linear estimate of 09-29/11 is gone (December statement).
+  wio_credit: { devise: 'AED', proprietaire: 'A', du: '2026-10-07', au: '2026-12-13',
+    source: 'Relevés Wio Credit d\'octobre (08/09-08/10), de novembre (08/10-08/11) et de décembre (08/11-08/12, 656 achats, PDF Gmail du 09/12) ; achats par date de transaction, remboursements des 03, 04 et 08/11, 05 et 08/12 ; au 08/12 : créditeur de 69,54 AED, compté 0 ; achats postérieurs au 08/12 non lus',
+    soldes: { '2026-10-07': 0, '2026-10-19': -682.09, '2026-10-22': -1047.68, '2026-10-24': -1401.59, '2026-10-25': -1778.99, '2026-10-27': -2164.17, '2026-10-28': -2839.69, '2026-10-29': -2886.94, '2026-10-30': -3143.79, '2026-10-31': -3828.09, '2026-11-01': -3981.79, '2026-11-02': -4583.65, '2026-11-03': -933.81, '2026-11-04': -1097.28, '2026-11-05': -2234.71, '2026-11-06': -7686.54, '2026-11-07': -8559.09, '2026-11-08': -1235.31, '2026-11-09': -2564.21, '2026-11-10': -3077.06, '2026-11-11': -6414.87, '2026-11-12': -7227.79, '2026-11-13': -10221.50, '2026-11-14': -13334.32, '2026-11-15': -18381.51, '2026-11-16': -18383.46, '2026-11-17': -18485.71, '2026-11-18': -19473.40, '2026-11-19': -20520.30, '2026-11-20': -30134.80, '2026-11-21': -32384.32, '2026-11-22': -33869.11, '2026-11-23': -62761.47, '2026-11-24': -76300.58, '2026-11-25': -77620.67, '2026-11-26': -93268.09, '2026-11-27': -94878.54, '2026-11-28': -96897.38, '2026-11-29': -97908.87, '2026-11-30': -100035.71, '2026-12-01': -101456.99, '2026-12-02': -102827.93, '2026-12-03': -103868.74, '2026-12-04': -105128.87, '2026-12-05': -1769.05, '2026-12-06': -1805.05, '2026-12-07': -1814.00, '2026-12-08': 0 } },
   // v578 — Binance, Attijari, CIH, iBanq et le courant Mashreq après le 09/10, relevés le 31/10.
   // Binance : historique des 152 ordres P2P (06/05 → 11/10), frais déduits. En remontant depuis le
   // solde du 31/10 (3 910,33 USDT), la chaîne retombe à 0,01 près sur les 11 003,37 du 09/10 et ne
@@ -3547,10 +3566,10 @@ export const RELEVES_QUOTIDIENS = {
   // v616 — novembre reconstitué : crédits des e-mails iBanq (03 et 05/11), sorties lues chez Wio Business
   // (11 et 23/11), puis soldes reportés sur iBanq 2.0 le 24/11 (6,65 € + 52 197,95 AED). La date de la
   // conversion EUR → AED n'est pas lue (ancien portail) : elle est portée au 24/11, date du report.
-  ibanq_bairok: { devise: 'EUR', proprietaire: 'A', du: '2026-10-22', au: '2026-11-30',
-    source: 'iBanq : INVRTL020 (12 750 €) encaissée le 22/10/2026 sur un solde de 15,55 € ; v616 : e-mails de crédit iBanq, sorties lues sur Wio Business, iBanq 2.0 le 30/11',
-    soldes: { '2026-10-22': 12765.55, '2026-11-03': 31850.55, '2026-11-05': 59300.55, '2026-11-11': 34315.55, '2026-11-23': 12810.55, '2026-11-24': 6.65 } },
-  ibanq_bairok_aed: { devise: 'AED', proprietaire: 'A', du: '2026-11-24', au: '2026-11-30',
+  ibanq_bairok: { devise: 'EUR', proprietaire: 'A', du: '2026-10-22', au: '2026-12-13',
+    source: 'iBanq : INVRTL020 (12 750 €) encaissée le 22/10/2026 sur un solde de 15,55 € ; v616 : e-mails de crédit iBanq, sorties lues sur Wio Business, iBanq 2.0 le 30/11 ; v623 : e-mails IFX de décembre (crédits Bridgevale 01 et 04/12, SAP & Tax 07/12, CLT-UFA 10/12 ; paiements vers Wio Business EUR 04, 09 et 11/12)',
+    soldes: { '2026-10-22': 12765.55, '2026-11-03': 31850.55, '2026-11-05': 59300.55, '2026-11-11': 34315.55, '2026-11-23': 12810.55, '2026-11-24': 6.65, '2026-12-01': 11506.65, '2026-12-04': 4516.65, '2026-12-07': 16334.65, '2026-12-09': 34.65, '2026-12-10': 18734.65, '2026-12-11': 44.65 } },
+  ibanq_bairok_aed: { devise: 'AED', proprietaire: 'A', du: '2026-11-24', au: '2026-12-13',
     source: 'iBanq 2.0 (portal.ibanq.com) : « Balance Transfer » du 24/11/2026, lu le 30/11',
     soldes: { '2026-11-24': 52197.95 } },
 };
@@ -3648,6 +3667,21 @@ export const SOLDES_RETROACTIFS = {
       captureApres: '2026-10-06T13:30:00Z', captureAvant: '2026-10-09T21:00:00Z', avantVersion: 'v561', facteurValeur: 1 / 3,
       proprietaire: 'A', statut: 'établi',
       source: 'Yahoo Finance : split 1:3 du 06/10/2026 ; snapshots des 07, 08 et 09/10 à 59 526 / 57 047 / 54 598 € pour ETHA, contre 20 015 € le 06/10' },
+  ],
+  // v623 — shares bought on 03, 07, 10 and 11/12, missing from the snapshots of 04-12/12 (written with the
+  // data.js of 30/11, same positions with fewer shares): value scaled by the share count from the day the
+  // IBKR cash relevé debits them (18:00 Dubai cut), never on a snapshot written after the v623 data.js.
+  titresIbkrDecembre: [
+    { titre: 'IBIT', libelle: 'IBIT (+400 le 03/12)', du: '2026-12-03', au: '2026-12-13', captureApres: '2026-12-03T14:00:00Z', captureAvant: '2026-12-13T06:00:00Z',
+      facteurValeur: 1600 / 1200, coutAjouteEUR: 10673.08, proprietaire: 'A', statut: 'établi', source: 'Connecteur IBKR : 400 IBIT à 28,93 USD le 03/12 (11 574 USD, EURUSD 1,08441)' },
+    { titre: 'NVDA', libelle: 'NVDA (+50 le 07/12)', du: '2026-12-07', au: '2026-12-13', captureApres: '2026-12-07T14:00:00Z', captureAvant: '2026-12-10T14:00:00Z',
+      facteurValeur: 170 / 120, coutAjouteEUR: 6033.76, proprietaire: 'A', statut: 'établi', source: 'Connecteur IBKR : 50 NVDA à 130,57 USD le 07/12 (6 529,50 USD, EURUSD 1,08216)' },
+    { titre: 'NVDA', libelle: 'NVDA (+100 les 07 et 10/12)', du: '2026-12-10', au: '2026-12-13', captureApres: '2026-12-10T14:00:00Z', captureAvant: '2026-12-13T06:00:00Z',
+      facteurValeur: 220 / 120, coutAjouteEUR: 11820.76, proprietaire: 'A', statut: 'établi', source: 'Connecteur IBKR : + 50 NVDA à 126,045 USD le 10/12 (6 303,25 USD, EURUSD 1,08921)' },
+    { titre: 'VWCE.DE', libelle: 'VWCE (+50 le 07/12)', du: '2026-12-07', au: '2026-12-13', captureApres: '2026-12-07T14:00:00Z', captureAvant: '2026-12-11T14:00:00Z',
+      facteurValeur: 220 / 170, coutAjouteEUR: 8352.17, proprietaire: 'A', statut: 'établi', source: 'Connecteur IBKR : 50 VWCE à 166,96 € le 07/12' },
+    { titre: 'VWCE.DE', libelle: 'VWCE (+150 les 07 et 11/12)', du: '2026-12-11', au: '2026-12-13', captureApres: '2026-12-11T14:00:00Z', captureAvant: '2026-12-13T06:00:00Z',
+      facteurValeur: 320 / 170, coutAjouteEUR: 24522.25, proprietaire: 'A', statut: 'établi', source: 'Connecteur IBKR : + 100 VWCE à 161,62 € le 11/12' },
   ],
   // v620 — positions bought on 18 and 20/11, absent from the snapshots of 19-24/11 (written with the
   // data.js of 11/11). Added at the close of each snapshot's reference day; rows that already carry
@@ -4037,7 +4071,7 @@ export const DIV_CALENDAR = {
   'MC.PA':   { dps: 13.00, exDates: [
                  { date: '2026-04-28', dps: 7.50, note: 'solde' },
                  { date: '2026-12-02', dps: 5.50, estimee: true, confirmed: false,
-                   note: 'acompte 5,50 € — date calquée sur 2025 (sites tiers : 1er ou 2 déc.), à confirmer fin novembre' },
+                   note: 'acompte 5,50 € — v623 : versé (165 € nets le 04/12, déduit du solde EUR du connecteur)' },
                ], frequency: 'semi-annual',
                confirmed: true, source: 'LVMH AGM 16 avril 2026',
                note: 'Solde 7.50€ avr (confirmé) + acompte 5.50€ déc (projeté)' },
