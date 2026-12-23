@@ -1858,6 +1858,11 @@
       "date": "2026-12-22",
       "priceMAD": 540.0,
       "source": "casablanca-bourse.com"
+    },
+    {
+      "date": "2026-12-23",
+      "priceMAD": 535.0,
+      "source": "casablanca-bourse.com"
     }
   ]
 }
