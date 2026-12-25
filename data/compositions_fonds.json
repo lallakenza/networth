@@ -46345,14 +46345,14 @@
    "emetteur": "iShares (BlackRock)",
    "page": "https://www.ishares.com/uk/individual/en/products/253743/ishares-sp-500-b-ucits-etf-acc-fund",
    "api": "https://www.ishares.com/varnish-api/uk-retail01-product-data/product-data/api/v2/get-product-data",
-   "dateComposition": "2026-12-23",
-   "recupere": "2026-12-24T14:00:24.033Z",
+   "dateComposition": "2026-12-24",
+   "recupere": "2026-12-25T13:57:40.750Z",
    "controles": {
-    "lignes": 510,
-    "lignesAnnoncees": 510,
-    "sommePoids": 100.00004,
-    "poidsActions": 99.89282,
-    "poidsLiquidites": 0.10722,
+    "lignes": 511,
+    "lignesAnnoncees": 511,
+    "sommePoids": 99.99983,
+    "poidsActions": 99.88907,
+    "poidsLiquidites": 0.11076,
     "paysNonReconnus": 0,
     "secteursNonReconnus": 0,
     "isin": "IE00B5BMR087"
@@ -46369,7 +46369,7 @@
    "lignes": [
     [
      "APPLE",
-     7.81947,
+     7.83742,
      "United States",
      "Information Technology",
      "US0378331005",
@@ -46378,7 +46378,7 @@
     ],
     [
      "MICROSOFT",
-     5.37014,
+     5.4064,
      "United States",
      "Information Technology",
      "US5949181045",
@@ -46387,7 +46387,7 @@
     ],
     [
      "NVIDIA CORP",
-     5.33243,
+     5.33292,
      "United States",
      "Information Technology",
      "US67066G1040",
@@ -46396,7 +46396,7 @@
     ],
     [
      "AMAZON.COM INC",
-     4.22469,
+     4.20959,
      "United States",
      "Consumer Discretionary",
      "US0231351067",
@@ -46405,7 +46405,7 @@
     ],
     [
      "BROADCOM INC",
-     2.99767,
+     2.96693,
      "United States",
      "Information Technology",
      "US11135F1012",
@@ -46414,7 +46414,7 @@
     ],
     [
      "ALPHABET CLASS A",
-     2.67764,
+     2.69069,
      "United States",
      "Communication",
      "US02079K3059",
@@ -46423,7 +46423,7 @@
     ],
     [
      "META PLATFORMS CLASS A",
-     2.54086,
+     2.54586,
      "United States",
      "Communication",
      "US30303M1027",
@@ -46432,7 +46432,7 @@
     ],
     [
      "ALPHABET CLASS C",
-     2.15228,
+     2.1647,
      "United States",
      "Communication",
      "US02079K1079",
@@ -46441,7 +46441,7 @@
     ],
     [
      "TESLA INC",
-     1.74659,
+     1.73199,
      "United States",
      "Consumer Discretionary",
      "US88160R1014",
@@ -46450,7 +46450,7 @@
     ],
     [
      "BERKSHIRE HATHAWAY INC CLASS B",
-     1.70031,
+     1.69522,
      "United States",
      "Financials",
      "US0846707026",
@@ -46459,7 +46459,7 @@
     ],
     [
      "ELI LILLY",
-     1.67014,
+     1.68395,
      "United States",
      "Health Care",
      "US5324571083",
@@ -46468,7 +46468,7 @@
     ],
     [
      "MICRON TECHNOLOGY INC",
-     1.37072,
+     1.34185,
      "United States",
      "Information Technology",
      "US5951121038",
@@ -46477,7 +46477,7 @@
     ],
     [
      "JPMORGAN CHASE & CO",
-     1.28921,
+     1.29045,
      "United States",
      "Financials",
      "US46625H1005",
@@ -46486,7 +46486,7 @@
     ],
     [
      "ADVANCED MICRO DEVICES",
-     1.25662,
+     1.23101,
      "United States",
      "Information Technology",
      "US0079031078",
@@ -46495,7 +46495,7 @@
     ],
     [
      "VISA CLASS A",
-     1.19425,
+     1.20367,
      "United States",
      "Financials",
      "US92826C8394",
@@ -46504,7 +46504,7 @@
     ],
     [
      "EXXONMOBIL HOLDINGS CORP",
-     1.02035,
+     1.01934,
      "United States",
      "Energy",
      "US30233Q1085",
@@ -46513,7 +46513,7 @@
     ],
     [
      "JOHNSON & JOHNSON",
-     0.96852,
+     0.96762,
      "United States",
      "Health Care",
      "US4781601046",
@@ -46522,7 +46522,7 @@
     ],
     [
      "WALMART",
-     0.86115,
+     0.86447,
      "United States",
      "Consumer Staples",
      "US9311421039",
@@ -46531,7 +46531,7 @@
     ],
     [
      "MASTERCARD CLASS A",
-     0.85085,
+     0.86001,
      "United States",
      "Financials",
      "US57636Q1040",
@@ -46540,7 +46540,7 @@
     ],
     [
      "CISCO SYSTEMS INC",
-     0.811,
+     0.81839,
      "United States",
      "Information Technology",
      "US17275R1023",
@@ -46549,7 +46549,7 @@
     ],
     [
      "ABBVIE",
-     0.80752,
+     0.80697,
      "United States",
      "Health Care",
      "US00287Y1091",
@@ -46558,7 +46558,7 @@
     ],
     [
      "PALANTIR TECHNOLOGIES CLASS A",
-     0.75329,
+     0.74913,
      "United States",
      "Information Technology",
      "US69608A1088",
@@ -46567,7 +46567,7 @@
     ],
     [
      "COSTCO WHOLESALE CORP",
-     0.7285,
+     0.72695,
      "United States",
      "Consumer Staples",
      "US22160K1051",
@@ -46576,7 +46576,7 @@
     ],
     [
      "CHEVRON",
-     0.64393,
+     0.64313,
      "United States",
      "Energy",
      "US1667641005",
@@ -46585,7 +46585,7 @@
     ],
     [
      "PALO ALTO NETWORKS",
-     0.63888,
+     0.6399,
      "United States",
      "Information Technology",
      "US6974351057",
@@ -46594,7 +46594,7 @@
     ],
     [
      "PROCTER & GAMBLE",
-     0.63783,
+     0.63822,
      "United States",
      "Consumer Staples",
      "US7427181091",
@@ -46603,7 +46603,7 @@
     ],
     [
      "GE AEROSPACE",
-     0.57818,
+     0.5806,
      "United States",
      "Industrials",
      "US3696043013",
@@ -46612,7 +46612,7 @@
     ],
     [
      "COCA-COLA",
-     0.56885,
+     0.56771,
      "United States",
      "Consumer Staples",
      "US1912161007",
@@ -46621,7 +46621,7 @@
     ],
     [
      "MERCK & CO",
-     0.53394,
+     0.53391,
      "United States",
      "Health Care",
      "US58933Y1055",
@@ -46630,7 +46630,7 @@
     ],
     [
      "HOME DEPOT INC",
-     0.51864,
+     0.51649,
      "United States",
      "Consumer Discretionary",
      "US4370761029",
@@ -46639,7 +46639,7 @@
     ],
     [
      "UNITEDHEALTH GROUP",
-     0.48788,
+     0.49007,
      "United States",
      "Health Care",
      "US91324P1021",
@@ -46648,7 +46648,7 @@
     ],
     [
      "BANK OF AMERICA",
-     0.47286,
+     0.47511,
      "United States",
      "Financials",
      "US0605051046",
@@ -46656,17 +46656,8 @@
      "action"
     ],
     [
-     "INTEL CORPORATION",
-     0.45532,
-     "United States",
-     "Information Technology",
-     "US4581401001",
-     "INTC",
-     "action"
-    ],
-    [
      "PHILIP MORRIS INTERNATIONAL",
-     0.44975,
+     0.44777,
      "United States",
      "Consumer Staples",
      "US7181721090",
@@ -46675,7 +46666,7 @@
     ],
     [
      "RTX",
-     0.44399,
+     0.44503,
      "United States",
      "Industrials",
      "US75513E1010",
@@ -46683,26 +46674,17 @@
      "action"
     ],
     [
-     "CATERPILLAR INC",
-     0.42164,
-     "United States",
-     "Industrials",
-     "US1491231015",
-     "CAT",
-     "action"
-    ],
-    [
-     "TEXAS INSTRUMENT",
-     0.42087,
+     "INTEL CORPORATION",
+     0.44484,
      "United States",
      "Information Technology",
-     "US8825081040",
-     "TXN",
+     "US4581401001",
+     "INTC",
      "action"
     ],
     [
      "THERMO FISHER SCIENTIFIC",
-     0.41905,
+     0.42099,
      "United States",
      "Health Care",
      "US8835561023",
@@ -46710,8 +46692,17 @@
      "action"
     ],
     [
+     "CATERPILLAR INC",
+     0.42034,
+     "United States",
+     "Industrials",
+     "US1491231015",
+     "CAT",
+     "action"
+    ],
+    [
      "NETFLIX",
-     0.41783,
+     0.42024,
      "United States",
      "Communication",
      "US64110L1061",
@@ -46720,7 +46711,7 @@
     ],
     [
      "INTERNATIONAL BUSINESS MACHINES CO",
-     0.41594,
+     0.41955,
      "United States",
      "Information Technology",
      "US4592001014",
@@ -46728,8 +46719,17 @@
      "action"
     ],
     [
+     "TEXAS INSTRUMENT",
+     0.41787,
+     "United States",
+     "Information Technology",
+     "US8825081040",
+     "TXN",
+     "action"
+    ],
+    [
      "CROWDSTRIKE HOLDINGS CLASS A",
-     0.41447,
+     0.41564,
      "United States",
      "Information Technology",
      "US22788C1053",
@@ -46738,7 +46738,7 @@
     ],
     [
      "AMGEN",
-     0.40189,
+     0.40119,
      "United States",
      "Health Care",
      "US0311621009",
@@ -46747,7 +46747,7 @@
     ],
     [
      "ARISTA NETWORKS",
-     0.38199,
+     0.38371,
      "United States",
      "Information Technology",
      "US0404132054",
@@ -46755,17 +46755,8 @@
      "action"
     ],
     [
-     "APPLIED MATERIAL",
-     0.37636,
-     "United States",
-     "Information Technology",
-     "US0382221051",
-     "AMAT",
-     "action"
-    ],
-    [
      "WELLS FARGO",
-     0.37459,
+     0.37394,
      "United States",
      "Financials",
      "US9497461015",
@@ -46774,7 +46765,7 @@
     ],
     [
      "GOLDMAN SACHS GROUP",
-     0.36967,
+     0.36866,
      "United States",
      "Financials",
      "US38141G1040",
@@ -46782,8 +46773,26 @@
      "action"
     ],
     [
+     "APPLIED MATERIAL",
+     0.368,
+     "United States",
+     "Information Technology",
+     "US0382221051",
+     "AMAT",
+     "action"
+    ],
+    [
+     "ORACLE",
+     0.36758,
+     "United States",
+     "Information Technology",
+     "US68389X1054",
+     "ORCL",
+     "action"
+    ],
+    [
      "WALT DISNEY",
-     0.36554,
+     0.36652,
      "United States",
      "Communication",
      "US2546871060",
@@ -46792,7 +46801,7 @@
     ],
     [
      "LINDE PLC",
-     0.3641,
+     0.36406,
      "United States",
      "Materials",
      "IE000S9YS762",
@@ -46800,17 +46809,8 @@
      "action"
     ],
     [
-     "ORACLE",
-     0.36336,
-     "United States",
-     "Information Technology",
-     "US68389X1054",
-     "ORCL",
-     "action"
-    ],
-    [
      "LAM RESEARCH",
-     0.35591,
+     0.34904,
      "United States",
      "Information Technology",
      "US5128073062",
@@ -46819,7 +46819,7 @@
     ],
     [
      "GE VERNOVA",
-     0.33889,
+     0.33605,
      "United States",
      "Industrials",
      "US36828A1016",
@@ -46828,7 +46828,7 @@
     ],
     [
      "VERIZON COMMUNICATIONS INC",
-     0.33147,
+     0.3319,
      "United States",
      "Communication",
      "US92343V1044",
@@ -46837,7 +46837,7 @@
     ],
     [
      "MCDONALDS CORP",
-     0.31617,
+     0.31633,
      "United States",
      "Consumer Discretionary",
      "US5801351017",
@@ -46846,7 +46846,7 @@
     ],
     [
      "GILEAD SCIENCES INC",
-     0.31508,
+     0.31547,
      "United States",
      "Health Care",
      "US3755581036",
@@ -46855,7 +46855,7 @@
     ],
     [
      "MORGAN STANLEY",
-     0.31401,
+     0.31353,
      "United States",
      "Financials",
      "US6174464486",
@@ -46864,7 +46864,7 @@
     ],
     [
      "WELLTOWER",
-     0.30291,
+     0.30534,
      "United States",
      "Real Estate",
      "US95040Q1040",
@@ -46872,17 +46872,8 @@
      "action"
     ],
     [
-     "AMPHENOL CORP CLASS A",
-     0.30288,
-     "United States",
-     "Information Technology",
-     "US0320951017",
-     "APH",
-     "action"
-    ],
-    [
      "PEPSICO",
-     0.29909,
+     0.30171,
      "United States",
      "Consumer Staples",
      "US7134481081",
@@ -46890,17 +46881,17 @@
      "action"
     ],
     [
-     "CITIGROUP",
-     0.28997,
+     "AMPHENOL CORP CLASS A",
+     0.30135,
      "United States",
-     "Financials",
-     "US1729674242",
-     "C",
+     "Information Technology",
+     "US0320951017",
+     "APH",
      "action"
     ],
     [
      "ABBOTT LABORATORIES",
-     0.28976,
+     0.2911,
      "United States",
      "Health Care",
      "US0028241000",
@@ -46908,8 +46899,17 @@
      "action"
     ],
     [
+     "CITIGROUP",
+     0.28982,
+     "United States",
+     "Financials",
+     "US1729674242",
+     "C",
+     "action"
+    ],
+    [
      "KLA",
-     0.28812,
+     0.28207,
      "United States",
      "Information Technology",
      "US4824801009",
@@ -46917,26 +46917,8 @@
      "action"
     ],
     [
-     "ANALOG DEVICES",
-     0.27611,
-     "United States",
-     "Information Technology",
-     "US0326541051",
-     "ADI",
-     "action"
-    ],
-    [
-     "QUALCOMM",
-     0.2755,
-     "United States",
-     "Information Technology",
-     "US7475251036",
-     "QCOM",
-     "action"
-    ],
-    [
      "NEXTERA ENERGY",
-     0.27527,
+     0.27469,
      "United States",
      "Utilities",
      "US65339F1012",
@@ -46944,8 +46926,26 @@
      "action"
     ],
     [
+     "QUALCOMM",
+     0.27466,
+     "United States",
+     "Information Technology",
+     "US7475251036",
+     "QCOM",
+     "action"
+    ],
+    [
+     "ANALOG DEVICES",
+     0.27165,
+     "United States",
+     "Information Technology",
+     "US0326541051",
+     "ADI",
+     "action"
+    ],
+    [
      "UNION PACIFIC",
-     0.26956,
+     0.26876,
      "United States",
      "Industrials",
      "US9078181081",
@@ -46954,7 +46954,7 @@
     ],
     [
      "AT&T",
-     0.25598,
+     0.2569,
      "United States",
      "Communication",
      "US00206R1023",
@@ -46963,7 +46963,7 @@
     ],
     [
      "BLACKROCK",
-     0.25519,
+     0.25614,
      "United States",
      "Financials",
      "US09290D1019",
@@ -46972,7 +46972,7 @@
     ],
     [
      "CONOCOPHILLIPS",
-     0.25152,
+     0.25134,
      "United States",
      "Energy",
      "US20825C1045",
@@ -46981,7 +46981,7 @@
     ],
     [
      "DEERE",
-     0.25126,
+     0.25072,
      "United States",
      "Industrials",
      "US2441991054",
@@ -46990,7 +46990,7 @@
     ],
     [
      "AMERICAN EXPRESS",
-     0.24866,
+     0.25026,
      "United States",
      "Financials",
      "US0258161092",
@@ -46999,7 +46999,7 @@
     ],
     [
      "CHARLES SCHWAB",
-     0.24352,
+     0.24232,
      "United States",
      "Financials",
      "US8085131055",
@@ -47008,7 +47008,7 @@
     ],
     [
      "TJX",
-     0.24016,
+     0.23955,
      "United States",
      "Consumer Discretionary",
      "US8725401090",
@@ -47016,17 +47016,8 @@
      "action"
     ],
     [
-     "INTUITIVE SURGICAL",
-     0.23752,
-     "United States",
-     "Health Care",
-     "US46120E6023",
-     "ISRG",
-     "action"
-    ],
-    [
      "PFIZER",
-     0.23662,
+     0.23725,
      "United States",
      "Health Care",
      "US7170811035",
@@ -47034,8 +47025,17 @@
      "action"
     ],
     [
+     "INTUITIVE SURGICAL",
+     0.23707,
+     "United States",
+     "Health Care",
+     "US46120E6023",
+     "ISRG",
+     "action"
+    ],
+    [
      "DANAHER",
-     0.2322,
+     0.23333,
      "United States",
      "Health Care",
      "US2358511028",
@@ -47044,7 +47044,7 @@
     ],
     [
      "MARVELL TECHNOLOGY",
-     0.22646,
+     0.21943,
      "United States",
      "Information Technology",
      "US5738741041",
@@ -47053,7 +47053,7 @@
     ],
     [
      "S&P GLOBAL",
-     0.21887,
+     0.21796,
      "United States",
      "Financials",
      "US78409V1044",
@@ -47062,7 +47062,7 @@
     ],
     [
      "SEAGATE TECHNOLOGY HOLDINGS PLC",
-     0.21861,
+     0.21524,
      "United States",
      "Information Technology",
      "IE00BKVD2N49",
@@ -47070,17 +47070,8 @@
      "action"
     ],
     [
-     "WESTERN DIGITAL",
-     0.21325,
-     "United States",
-     "Information Technology",
-     "US9581021055",
-     "WDC",
-     "action"
-    ],
-    [
      "APPLOVIN CLASS A",
-     0.20917,
+     0.21152,
      "United States",
      "Communication",
      "US03831W1080",
@@ -47088,26 +47079,17 @@
      "action"
     ],
     [
-     "VERTEX PHARMACEUTICALS",
-     0.20794,
-     "United States",
-     "Health Care",
-     "US92532F1003",
-     "VRTX",
-     "action"
-    ],
-    [
-     "ACCENTURE PLC CLASS A",
-     0.20786,
+     "WESTERN DIGITAL",
+     0.21007,
      "United States",
      "Information Technology",
-     "IE00B4BNMY34",
-     "ACN",
+     "US9581021055",
+     "WDC",
      "action"
     ],
     [
      "PROGRESSIVE",
-     0.20744,
+     0.20867,
      "United States",
      "Financials",
      "US7433151039",
@@ -47115,8 +47097,26 @@
      "action"
     ],
     [
+     "ACCENTURE PLC CLASS A",
+     0.20811,
+     "United States",
+     "Information Technology",
+     "IE00B4BNMY34",
+     "ACN",
+     "action"
+    ],
+    [
+     "VERTEX PHARMACEUTICALS",
+     0.20769,
+     "United States",
+     "Health Care",
+     "US92532F1003",
+     "VRTX",
+     "action"
+    ],
+    [
      "EATON PLC",
-     0.2046,
+     0.20278,
      "United States",
      "Industrials",
      "IE00B8KQN827",
@@ -47125,7 +47125,7 @@
     ],
     [
      "ALTRIA GROUP",
-     0.20162,
+     0.20172,
      "United States",
      "Consumer Staples",
      "US02209S1033",
@@ -47133,17 +47133,8 @@
      "action"
     ],
     [
-     "BOEING",
-     0.20016,
-     "United States",
-     "Industrials",
-     "US0970231058",
-     "BA",
-     "action"
-    ],
-    [
      "SALESFORCE",
-     0.19889,
+     0.20116,
      "United States",
      "Information Technology",
      "US79466L3024",
@@ -47151,8 +47142,17 @@
      "action"
     ],
     [
+     "BOEING",
+     0.20001,
+     "United States",
+     "Industrials",
+     "US0970231058",
+     "BA",
+     "action"
+    ],
+    [
      "LOCKHEED MARTIN",
-     0.19767,
+     0.1976,
      "United States",
      "Industrials",
      "US5398301094",
@@ -47160,26 +47160,8 @@
      "action"
     ],
     [
-     "MCKESSON CORP",
-     0.19712,
-     "United States",
-     "Health Care",
-     "US58155Q1031",
-     "MCK",
-     "action"
-    ],
-    [
-     "CHUBB",
-     0.19694,
-     "United States",
-     "Financials",
-     "CH0044328745",
-     "CB",
-     "action"
-    ],
-    [
      "PROLOGIS REIT",
-     0.19664,
+     0.19723,
      "United States",
      "Real Estate",
      "US74340W1036",
@@ -47187,8 +47169,26 @@
      "action"
     ],
     [
+     "CHUBB",
+     0.1969,
+     "United States",
+     "Financials",
+     "CH0044328745",
+     "CB",
+     "action"
+    ],
+    [
+     "MCKESSON CORP",
+     0.19687,
+     "United States",
+     "Health Care",
+     "US58155Q1031",
+     "MCK",
+     "action"
+    ],
+    [
      "UBER TECHNOLOGIES",
-     0.19648,
+     0.19652,
      "United States",
      "Industrials",
      "US90353T1007",
@@ -47197,7 +47197,7 @@
     ],
     [
      "AUTOMATIC DATA PROCESSING",
-     0.19468,
+     0.19645,
      "United States",
      "Industrials",
      "US0530151036",
@@ -47206,7 +47206,7 @@
     ],
     [
      "FORTINET INC",
-     0.19258,
+     0.19383,
      "United States",
      "Information Technology",
      "US34959E1091",
@@ -47215,7 +47215,7 @@
     ],
     [
      "LOWES COMPANIES INC",
-     0.19195,
+     0.19169,
      "United States",
      "Consumer Discretionary",
      "US5486611073",
@@ -47223,17 +47223,8 @@
      "action"
     ],
     [
-     "PARKER-HANNIFIN CORP",
-     0.18869,
-     "United States",
-     "Industrials",
-     "US7010941042",
-     "PH",
-     "action"
-    ],
-    [
      "STARBUCKS",
-     0.18849,
+     0.18939,
      "United States",
      "Consumer Discretionary",
      "US8552441094",
@@ -47241,17 +47232,17 @@
      "action"
     ],
     [
-     "CME GROUP CLASS A",
-     0.18014,
+     "PARKER-HANNIFIN CORP",
+     0.18764,
      "United States",
-     "Financials",
-     "US12572Q1058",
-     "CME",
+     "Industrials",
+     "US7010941042",
+     "PH",
      "action"
     ],
     [
      "BRISTOL MYERS SQUIBB",
-     0.18011,
+     0.1802,
      "United States",
      "Health Care",
      "US1101221083",
@@ -47259,8 +47250,17 @@
      "action"
     ],
     [
+     "CME GROUP CLASS A",
+     0.18015,
+     "United States",
+     "Financials",
+     "US12572Q1058",
+     "CME",
+     "action"
+    ],
+    [
      "MEDTRONIC PLC",
-     0.17952,
+     0.18,
      "United States",
      "Health Care",
      "IE00BTN1Y115",
@@ -47269,7 +47269,7 @@
     ],
     [
      "BOOKING HOLDINGS",
-     0.17673,
+     0.17754,
      "United States",
      "Consumer Discretionary",
      "US09857L1089",
@@ -47278,7 +47278,7 @@
     ],
     [
      "NEWMONT",
-     0.17605,
+     0.17624,
      "United States",
      "Materials",
      "US6516391066",
@@ -47287,7 +47287,7 @@
     ],
     [
      "SOUTHERN",
-     0.17092,
+     0.17143,
      "United States",
      "Utilities",
      "US8425871071",
@@ -47296,7 +47296,7 @@
     ],
     [
      "DELL TECHNOLOGIES INC CLASS C",
-     0.16634,
+     0.16925,
      "United States",
      "Information Technology",
      "US24703L2025",
@@ -47305,7 +47305,7 @@
     ],
     [
      "EQUINIX REIT",
-     0.16469,
+     0.16522,
      "United States",
      "Real Estate",
      "US29444U7000",
@@ -47313,35 +47313,8 @@
      "action"
     ],
     [
-     "REGENERON PHARMACEUTICALS INC",
-     0.1615,
-     "United States",
-     "Health Care",
-     "US75886F1075",
-     "REGN",
-     "action"
-    ],
-    [
-     "CAPITAL ONE FINANCIAL CORP",
-     0.16149,
-     "United States",
-     "Financials",
-     "US14040H1059",
-     "COF",
-     "action"
-    ],
-    [
-     "VALERO ENERGY CORP",
-     0.16099,
-     "United States",
-     "Energy",
-     "US91913Y1001",
-     "VLO",
-     "action"
-    ],
-    [
      "STRYKER",
-     0.16083,
+     0.1616,
      "United States",
      "Health Care",
      "US8636671013",
@@ -47349,8 +47322,26 @@
      "action"
     ],
     [
+     "CAPITAL ONE FINANCIAL CORP",
+     0.16133,
+     "United States",
+     "Financials",
+     "US14040H1059",
+     "COF",
+     "action"
+    ],
+    [
+     "REGENERON PHARMACEUTICALS INC",
+     0.1613,
+     "United States",
+     "Health Care",
+     "US75886F1075",
+     "REGN",
+     "action"
+    ],
+    [
      "CVS HEALTH",
-     0.15944,
+     0.16048,
      "United States",
      "Health Care",
      "US1266501006",
@@ -47358,17 +47349,8 @@
      "action"
     ],
     [
-     "INTERCONTINENTAL EXCHANGE INC",
-     0.15877,
-     "United States",
-     "Financials",
-     "US45866F1049",
-     "ICE",
-     "action"
-    ],
-    [
      "MARSH INC",
-     0.15859,
+     0.15937,
      "United States",
      "Financials",
      "US5717481023",
@@ -47376,35 +47358,26 @@
      "action"
     ],
     [
-     "QUANTA SERVICES INC",
-     0.15669,
-     "United States",
-     "Industrials",
-     "US74762E1029",
-     "PWR",
-     "action"
-    ],
-    [
-     "SANDISK CORP",
-     0.15621,
-     "United States",
-     "Information Technology",
-     "US80004C2008",
-     "SNDK",
-     "action"
-    ],
-    [
-     "MARATHON PETROLEUM",
-     0.15608,
+     "VALERO ENERGY CORP",
+     0.15908,
      "United States",
      "Energy",
-     "US56585A1025",
-     "MPC",
+     "US91913Y1001",
+     "VLO",
+     "action"
+    ],
+    [
+     "INTERCONTINENTAL EXCHANGE INC",
+     0.15906,
+     "United States",
+     "Financials",
+     "US45866F1049",
+     "ICE",
      "action"
     ],
     [
      "DUKE ENERGY CORP",
-     0.15601,
+     0.15678,
      "United States",
      "Utilities",
      "US26441C2044",
@@ -47412,8 +47385,35 @@
      "action"
     ],
     [
+     "QUANTA SERVICES INC",
+     0.15629,
+     "United States",
+     "Industrials",
+     "US74762E1029",
+     "PWR",
+     "action"
+    ],
+    [
+     "MARATHON PETROLEUM",
+     0.15558,
+     "United States",
+     "Energy",
+     "US56585A1025",
+     "MPC",
+     "action"
+    ],
+    [
+     "SANDISK CORP",
+     0.15536,
+     "United States",
+     "Information Technology",
+     "US80004C2008",
+     "SNDK",
+     "action"
+    ],
+    [
      "HOWMET AEROSPACE",
-     0.15488,
+     0.15517,
      "United States",
      "Industrials",
      "US4432011082",
@@ -47422,7 +47422,7 @@
     ],
     [
      "PHILLIPS 66",
-     0.15433,
+     0.15388,
      "United States",
      "Energy",
      "US7185461040",
@@ -47431,7 +47431,7 @@
     ],
     [
      "GENERAL DYNAMICS",
-     0.15104,
+     0.15081,
      "United States",
      "Industrials",
      "US3695501086",
@@ -47440,7 +47440,7 @@
     ],
     [
      "COMCAST CLASS A",
-     0.15041,
+     0.15077,
      "United States",
      "Communication",
      "US20030N1019",
@@ -47449,7 +47449,7 @@
     ],
     [
      "3M",
-     0.15008,
+     0.15023,
      "United States",
      "Industrials",
      "US88579Y1010",
@@ -47458,7 +47458,7 @@
     ],
     [
      "BANK OF NEW YORK MELLON CORP",
-     0.14939,
+     0.14913,
      "United States",
      "Financials",
      "US0640581007",
@@ -47466,17 +47466,8 @@
      "action"
     ],
     [
-     "MODERNA",
-     0.14906,
-     "United States",
-     "Health Care",
-     "US60770K1079",
-     "MRNA",
-     "action"
-    ],
-    [
      "AMERICAN TOWER REIT",
-     0.14727,
+     0.14848,
      "United States",
      "Real Estate",
      "US03027X1000",
@@ -47484,8 +47475,17 @@
      "action"
     ],
     [
+     "MODERNA",
+     0.14726,
+     "United States",
+     "Health Care",
+     "US60770K1079",
+     "MRNA",
+     "action"
+    ],
+    [
      "MOTOROLA SOLUTIONS",
-     0.14668,
+     0.1467,
      "United States",
      "Information Technology",
      "US6200763075",
@@ -47493,17 +47493,8 @@
      "action"
     ],
     [
-     "CONSTELLATION ENERGY CORP",
-     0.14551,
-     "United States",
-     "Utilities",
-     "US21037T1097",
-     "CEG",
-     "action"
-    ],
-    [
      "WILLIAMS",
-     0.14503,
+     0.14591,
      "United States",
      "Energy",
      "US9694571004",
@@ -47511,8 +47502,17 @@
      "action"
     ],
     [
+     "CONSTELLATION ENERGY CORP",
+     0.14396,
+     "United States",
+     "Utilities",
+     "US21037T1097",
+     "CEG",
+     "action"
+    ],
+    [
      "CSX",
-     0.14266,
+     0.14286,
      "United States",
      "Industrials",
      "US1264081035",
@@ -47521,7 +47521,7 @@
     ],
     [
      "EMERSON ELECTRIC",
-     0.14173,
+     0.14072,
      "United States",
      "Industrials",
      "US2910111044",
@@ -47530,7 +47530,7 @@
     ],
     [
      "WASTE MANAGEMENT",
-     0.13936,
+     0.13989,
      "United States",
      "Industrials",
      "US94106L1098",
@@ -47539,7 +47539,7 @@
     ],
     [
      "TRANE TECHNOLOGIES PLC",
-     0.13709,
+     0.13606,
      "United States",
      "Industrials",
      "IE00BK9ZQ967",
@@ -47547,35 +47547,8 @@
      "action"
     ],
     [
-     "JOHNSON CONTROLS INTERNATIONAL PLC",
-     0.1355,
-     "United States",
-     "Industrials",
-     "IE00BY7QL619",
-     "JCI",
-     "action"
-    ],
-    [
-     "CORNING",
-     0.13548,
-     "United States",
-     "Information Technology",
-     "US2193501051",
-     "GLW",
-     "action"
-    ],
-    [
-     "UNITED PARCEL SERVICE INC CLASS B",
-     0.13431,
-     "United States",
-     "Industrials",
-     "US9113121068",
-     "UPS",
-     "action"
-    ],
-    [
      "BLACKSTONE",
-     0.13374,
+     0.13528,
      "United States",
      "Financials",
      "US09260D1072",
@@ -47583,8 +47556,26 @@
      "action"
     ],
     [
+     "UNITED PARCEL SERVICE INC CLASS B",
+     0.1347,
+     "United States",
+     "Industrials",
+     "US9113121068",
+     "UPS",
+     "action"
+    ],
+    [
+     "JOHNSON CONTROLS INTERNATIONAL PLC",
+     0.13426,
+     "United States",
+     "Industrials",
+     "IE00BY7QL619",
+     "JCI",
+     "action"
+    ],
+    [
      "MARRIOTT INTERNATIONAL CLASS A",
-     0.1324,
+     0.13291,
      "United States",
      "Consumer Discretionary",
      "US5719032022",
@@ -47592,8 +47583,17 @@
      "action"
     ],
     [
+     "CORNING",
+     0.13207,
+     "United States",
+     "Information Technology",
+     "US2193501051",
+     "GLW",
+     "action"
+    ],
+    [
      "ELEVANCE HEALTH",
-     0.13035,
+     0.13082,
      "United States",
      "Health Care",
      "US0367521038",
@@ -47602,7 +47602,7 @@
     ],
     [
      "US BANCORP",
-     0.12973,
+     0.1302,
      "United States",
      "Financials",
      "US9029733048",
@@ -47610,26 +47610,8 @@
      "action"
     ],
     [
-     "SYNOPSYS",
-     0.127,
-     "United States",
-     "Information Technology",
-     "US8716071076",
-     "SNPS",
-     "action"
-    ],
-    [
-     "T MOBILE US INC",
-     0.12696,
-     "United States",
-     "Communication",
-     "US8725901040",
-     "TMUS",
-     "action"
-    ],
-    [
      "SERVICENOW",
-     0.12684,
+     0.12946,
      "United States",
      "Information Technology",
      "US81762P1021",
@@ -47637,8 +47619,35 @@
      "action"
     ],
     [
+     "T MOBILE US INC",
+     0.12859,
+     "United States",
+     "Communication",
+     "US8725901040",
+     "TMUS",
+     "action"
+    ],
+    [
+     "ADOBE INC",
+     0.12711,
+     "United States",
+     "Information Technology",
+     "US00724F1012",
+     "ADBE",
+     "action"
+    ],
+    [
+     "SYNOPSYS",
+     0.12709,
+     "United States",
+     "Information Technology",
+     "US8716071076",
+     "SNPS",
+     "action"
+    ],
+    [
      "MONDELEZ INTERNATIONAL CLASS A",
-     0.12663,
+     0.12696,
      "United States",
      "Consumer Staples",
      "US6092071058",
@@ -47647,7 +47656,7 @@
     ],
     [
      "PNC FINANCIAL SERVICES GROUP",
-     0.12606,
+     0.12611,
      "United States",
      "Financials",
      "US6934751057",
@@ -47655,17 +47664,17 @@
      "action"
     ],
     [
-     "ADOBE INC",
-     0.12543,
+     "HILTON WORLDWIDE HOLDINGS",
+     0.12404,
      "United States",
-     "Information Technology",
-     "US00724F1012",
-     "ADBE",
+     "Consumer Discretionary",
+     "US43300A2033",
+     "HLT",
      "action"
     ],
     [
      "TRAVELERS COMPANIES",
-     0.12341,
+     0.12344,
      "United States",
      "Financials",
      "US89417E1091",
@@ -47674,7 +47683,7 @@
     ],
     [
      "SHERWIN WILLIAMS",
-     0.12328,
+     0.1233,
      "United States",
      "Materials",
      "US8243481061",
@@ -47682,26 +47691,8 @@
      "action"
     ],
     [
-     "HILTON WORLDWIDE HOLDINGS",
-     0.12305,
-     "United States",
-     "Consumer Discretionary",
-     "US43300A2033",
-     "HLT",
-     "action"
-    ],
-    [
-     "AIRBNB CLASS A",
-     0.12248,
-     "United States",
-     "Consumer Discretionary",
-     "US0090661010",
-     "ABNB",
-     "action"
-    ],
-    [
      "CINTAS",
-     0.12145,
+     0.1223,
      "United States",
      "Industrials",
      "US1729081059",
@@ -47709,8 +47700,17 @@
      "action"
     ],
     [
+     "AIRBNB CLASS A",
+     0.12229,
+     "United States",
+     "Consumer Discretionary",
+     "US0090661010",
+     "ABNB",
+     "action"
+    ],
+    [
      "NORTHROP GRUMMAN CORP",
-     0.12125,
+     0.12114,
      "United States",
      "Industrials",
      "US6668071029",
@@ -47718,12 +47718,12 @@
      "action"
     ],
     [
-     "ROYAL CARIBBEAN GROUP",
-     0.12121,
+     "GENERAL MOTORS",
+     0.12068,
      "United States",
      "Consumer Discretionary",
-     "LR0008862868",
-     "RCL",
+     "US37045V1008",
+     "GM",
      "action"
     ],
     [
@@ -47736,8 +47736,17 @@
      "action"
     ],
     [
+     "ROYAL CARIBBEAN GROUP",
+     0.12029,
+     "United States",
+     "Consumer Discretionary",
+     "LR0008862868",
+     "RCL",
+     "action"
+    ],
+    [
      "CADENCE DESIGN SYSTEMS",
-     0.12032,
+     0.11987,
      "United States",
      "Information Technology",
      "US1273871087",
@@ -47745,17 +47754,8 @@
      "action"
     ],
     [
-     "GENERAL MOTORS",
-     0.12014,
-     "United States",
-     "Consumer Discretionary",
-     "US37045V1008",
-     "GM",
-     "action"
-    ],
-    [
      "COLGATE-PALMOLIVE",
-     0.11977,
+     0.11954,
      "United States",
      "Consumer Staples",
      "US1941621039",
@@ -47764,7 +47764,7 @@
     ],
     [
      "EOG RESOURCES",
-     0.11925,
+     0.1195,
      "United States",
      "Energy",
      "US26875P1012",
@@ -47773,7 +47773,7 @@
     ],
     [
      "INTUIT",
-     0.11718,
+     0.1186,
      "United States",
      "Information Technology",
      "US4612021034",
@@ -47781,17 +47781,8 @@
      "action"
     ],
     [
-     "FREEPORT MCMORAN INC",
-     0.1163,
-     "United States",
-     "Materials",
-     "US35671D8570",
-     "FCX",
-     "action"
-    ],
-    [
      "NORFOLK SOUTHERN CORP",
-     0.1163,
+     0.11641,
      "United States",
      "Industrials",
      "US6558441084",
@@ -47800,7 +47791,7 @@
     ],
     [
      "HONEYWELL INTERNATIONAL INC",
-     0.11535,
+     0.11585,
      "United States",
      "Industrials",
      "US4385162056",
@@ -47808,17 +47799,17 @@
      "action"
     ],
     [
-     "TARGET CORP",
-     0.11427,
+     "FREEPORT MCMORAN INC",
+     0.11469,
      "United States",
-     "Consumer Staples",
-     "US87612E1064",
-     "TGT",
+     "Materials",
+     "US35671D8570",
+     "FCX",
      "action"
     ],
     [
      "ARTHUR J GALLAGHER",
-     0.11375,
+     0.11453,
      "United States",
      "Financials",
      "US3635761097",
@@ -47827,7 +47818,7 @@
     ],
     [
      "HCA HEALTHCARE",
-     0.11372,
+     0.11425,
      "United States",
      "Health Care",
      "US40412C1018",
@@ -47836,7 +47827,7 @@
     ],
     [
      "ILLINOIS TOOL INC",
-     0.11332,
+     0.11345,
      "United States",
      "Industrials",
      "US4523081093",
@@ -47844,26 +47835,8 @@
      "action"
     ],
     [
-     "VERTIV HOLDINGS CLASS A",
-     0.1131,
-     "United States",
-     "Industrials",
-     "US92537N1081",
-     "VRT",
-     "action"
-    ],
-    [
-     "SIMON PROPERTY GROUP REIT INC",
-     0.11286,
-     "United States",
-     "Real Estate",
-     "US8288061091",
-     "SPG",
-     "action"
-    ],
-    [
      "OREILLY AUTOMOTIVE INC",
-     0.11254,
+     0.11303,
      "United States",
      "Consumer Discretionary",
      "US67103H1077",
@@ -47871,8 +47844,17 @@
      "action"
     ],
     [
+     "SIMON PROPERTY GROUP REIT INC",
+     0.11269,
+     "United States",
+     "Real Estate",
+     "US8288061091",
+     "SPG",
+     "action"
+    ],
+    [
      "MOODYS CORP",
-     0.11244,
+     0.11245,
      "United States",
      "Financials",
      "US6153691059",
@@ -47880,17 +47862,26 @@
      "action"
     ],
     [
-     "MONOLITHIC POWER SYSTEMS",
-     0.11199,
+     "TARGET CORP",
+     0.11174,
      "United States",
-     "Information Technology",
-     "US6098391054",
-     "MPWR",
+     "Consumer Staples",
+     "US87612E1064",
+     "TGT",
+     "action"
+    ],
+    [
+     "VERTIV HOLDINGS CLASS A",
+     0.11144,
+     "United States",
+     "Industrials",
+     "US92537N1081",
+     "VRT",
      "action"
     ],
     [
      "TRANSDIGM GROUP",
-     0.11089,
+     0.11062,
      "United States",
      "Industrials",
      "US8936411003",
@@ -47899,7 +47890,7 @@
     ],
     [
      "UNITED RENTALS",
-     0.11057,
+     0.11056,
      "United States",
      "Industrials",
      "US9113631090",
@@ -47907,8 +47898,17 @@
      "action"
     ],
     [
+     "MONOLITHIC POWER SYSTEMS",
+     0.1101,
+     "United States",
+     "Information Technology",
+     "US6098391054",
+     "MPWR",
+     "action"
+    ],
+    [
      "CIGNA",
-     0.10883,
+     0.10886,
      "United States",
      "Health Care",
      "US1255231003",
@@ -47917,7 +47917,7 @@
     ],
     [
      "SLB",
-     0.10795,
+     0.10869,
      "United States",
      "Energy",
      "AN8068571086",
@@ -47925,17 +47925,8 @@
      "action"
     ],
     [
-     "CENCORA",
-     0.10792,
-     "United States",
-     "Health Care",
-     "US03073E1055",
-     "COR",
-     "action"
-    ],
-    [
      "AON PLC CLASS A",
-     0.10774,
+     0.10856,
      "United States",
      "Financials",
      "IE00BLP1HW54",
@@ -47943,8 +47934,17 @@
      "action"
     ],
     [
+     "CENCORA",
+     0.10786,
+     "United States",
+     "Health Care",
+     "US03073E1055",
+     "COR",
+     "action"
+    ],
+    [
      "AMERICAN ELECTRIC POWER INC",
-     0.10732,
+     0.10763,
      "United States",
      "Utilities",
      "US0255371017",
@@ -47953,7 +47953,7 @@
     ],
     [
      "FEDEX CORP",
-     0.10669,
+     0.10663,
      "United States",
      "Industrials",
      "US31428X1063",
@@ -47962,7 +47962,7 @@
     ],
     [
      "BOSTON SCIENTIFIC CORP",
-     0.10573,
+     0.10615,
      "United States",
      "Health Care",
      "US1011371077",
@@ -47971,7 +47971,7 @@
     ],
     [
      "TARGA RESOURCES",
-     0.10463,
+     0.10567,
      "United States",
      "Energy",
      "US87612G1013",
@@ -47979,17 +47979,8 @@
      "action"
     ],
     [
-     "NXP SEMICONDUCTORS NV",
-     0.10458,
-     "United States",
-     "Information Technology",
-     "NL0009538784",
-     "NXPI",
-     "action"
-    ],
-    [
      "HEWLETT PACKARD ENTERPRISE",
-     0.10395,
+     0.10521,
      "United States",
      "Information Technology",
      "US42824C1099",
@@ -47998,7 +47989,7 @@
     ],
     [
      "DOORDASH CLASS A",
-     0.10395,
+     0.10487,
      "United States",
      "Consumer Discretionary",
      "US25809K1051",
@@ -48007,7 +47998,7 @@
     ],
     [
      "KINDER MORGAN",
-     0.10348,
+     0.10422,
      "United States",
      "Energy",
      "US49456B1017",
@@ -48016,7 +48007,7 @@
     ],
     [
      "DATADOG INC CLASS A",
-     0.10288,
+     0.103,
      "United States",
      "Information Technology",
      "US23804L1035",
@@ -48025,7 +48016,7 @@
     ],
     [
      "AIR PRODUCTS AND CHEMICALS INC",
-     0.10278,
+     0.10298,
      "United States",
      "Materials",
      "US0091581068",
@@ -48033,8 +48024,17 @@
      "action"
     ],
     [
+     "NXP SEMICONDUCTORS NV",
+     0.10292,
+     "United States",
+     "Information Technology",
+     "NL0009538784",
+     "NXPI",
+     "action"
+    ],
+    [
      "ALLSTATE",
-     0.10146,
+     0.10204,
      "United States",
      "Financials",
      "US0200021014",
@@ -48043,7 +48043,7 @@
     ],
     [
      "CARDINAL HEALTH",
-     0.10142,
+     0.10096,
      "United States",
      "Health Care",
      "US14149Y1082",
@@ -48051,17 +48051,8 @@
      "action"
     ],
     [
-     "BLOOM ENERGY CLASS A",
-     0.10075,
-     "United States",
-     "Industrials",
-     "US0937121079",
-     "BE",
-     "action"
-    ],
-    [
      "KKR AND CO INC",
-     0.10039,
+     0.10095,
      "United States",
      "Financials",
      "US48251W1045",
@@ -48069,53 +48060,8 @@
      "action"
     ],
     [
-     "MONSTER BEVERAGE",
-     0.09968,
-     "United States",
-     "Consumer Staples",
-     "US61174X1090",
-     "MNST",
-     "action"
-    ],
-    [
-     "TE CONNECTIVITY PLC",
-     0.09903,
-     "United States",
-     "Information Technology",
-     "IE000IVNQZ81",
-     "TEL",
-     "action"
-    ],
-    [
-     "CHENIERE ENERGY",
-     0.09871,
-     "United States",
-     "Energy",
-     "US16411R2085",
-     "LNG",
-     "action"
-    ],
-    [
-     "ROSS STORES",
-     0.09865,
-     "United States",
-     "Consumer Discretionary",
-     "US7782961038",
-     "ROST",
-     "action"
-    ],
-    [
-     "DIGITAL REALTY TRUST REIT",
-     0.09813,
-     "United States",
-     "Real Estate",
-     "US2538681030",
-     "DLR",
-     "action"
-    ],
-    [
      "USD CASH",
-     0.09804,
+     0.10091,
      "United States",
      "Cash and/or Derivatives",
      null,
@@ -48123,8 +48069,35 @@
      "liquidite"
     ],
     [
+     "CHENIERE ENERGY",
+     0.09963,
+     "United States",
+     "Energy",
+     "US16411R2085",
+     "LNG",
+     "action"
+    ],
+    [
+     "TE CONNECTIVITY PLC",
+     0.09933,
+     "United States",
+     "Information Technology",
+     "IE000IVNQZ81",
+     "TEL",
+     "action"
+    ],
+    [
+     "MONSTER BEVERAGE",
+     0.09924,
+     "United States",
+     "Consumer Staples",
+     "US61174X1090",
+     "MNST",
+     "action"
+    ],
+    [
      "KIMBERLY CLARK",
-     0.0978,
+     0.09886,
      "United States",
      "Consumer Staples",
      "US4943681035",
@@ -48132,8 +48105,17 @@
      "action"
     ],
     [
+     "DIGITAL REALTY TRUST REIT",
+     0.09793,
+     "United States",
+     "Real Estate",
+     "US2538681030",
+     "DLR",
+     "action"
+    ],
+    [
      "CUMMINS",
-     0.09763,
+     0.09784,
      "United States",
      "Industrials",
      "US2310211063",
@@ -48141,8 +48123,17 @@
      "action"
     ],
     [
+     "BLOOM ENERGY CLASS A",
+     0.0977,
+     "United States",
+     "Industrials",
+     "US0937121079",
+     "BE",
+     "action"
+    ],
+    [
      "NUCOR",
-     0.09748,
+     0.09738,
      "United States",
      "Materials",
      "US6703461052",
@@ -48150,8 +48141,17 @@
      "action"
     ],
     [
+     "ROSS STORES",
+     0.09674,
+     "United States",
+     "Consumer Discretionary",
+     "US7782961038",
+     "ROST",
+     "action"
+    ],
+    [
      "WW GRAINGER INC",
-     0.09688,
+     0.09665,
      "United States",
      "Industrials",
      "US3848021040",
@@ -48160,7 +48160,7 @@
     ],
     [
      "EDWARDS LIFESCIENCES CORP",
-     0.09571,
+     0.09535,
      "United States",
      "Health Care",
      "US28176E1082",
@@ -48169,7 +48169,7 @@
     ],
     [
      "ROBINHOOD MARKETS CLASS A",
-     0.09417,
+     0.09459,
      "United States",
      "Financials",
      "US7707001027",
@@ -48178,7 +48178,7 @@
     ],
     [
      "FASTENAL",
-     0.094,
+     0.09399,
      "United States",
      "Industrials",
      "US3119001044",
@@ -48187,7 +48187,7 @@
     ],
     [
      "ONEOK",
-     0.0925,
+     0.09348,
      "United States",
      "Energy",
      "US30609A1097",
@@ -48195,17 +48195,8 @@
      "action"
     ],
     [
-     "CARVANA CLASS A",
-     0.09236,
-     "United States",
-     "Consumer Discretionary",
-     "US1468691027",
-     "CVNA",
-     "action"
-    ],
-    [
      "DOMINION ENERGY",
-     0.09212,
+     0.09193,
      "United States",
      "Utilities",
      "US25746U1097",
@@ -48213,17 +48204,8 @@
      "action"
     ],
     [
-     "LUMENTUM HOLDINGS",
-     0.09176,
-     "United States",
-     "Information Technology",
-     "US55024U1097",
-     "LITE",
-     "action"
-    ],
-    [
      "CRH PUBLIC LIMITED PLC",
-     0.09148,
+     0.09166,
      "United States",
      "Materials",
      "IE0001827041",
@@ -48231,17 +48213,17 @@
      "action"
     ],
     [
-     "BECTON DICKINSON",
-     0.08991,
+     "CARVANA CLASS A",
+     0.09076,
      "United States",
-     "Health Care",
-     "US0758871091",
-     "BDX",
+     "Consumer Discretionary",
+     "US1468691027",
+     "CVNA",
      "action"
     ],
     [
      "IDEXX LABORATORIES",
-     0.08983,
+     0.09014,
      "United States",
      "Health Care",
      "US45168D1046",
@@ -48249,8 +48231,26 @@
      "action"
     ],
     [
+     "BECTON DICKINSON",
+     0.09002,
+     "United States",
+     "Health Care",
+     "US0758871091",
+     "BDX",
+     "action"
+    ],
+    [
+     "LUMENTUM HOLDINGS",
+     0.08946,
+     "United States",
+     "Information Technology",
+     "US55024U1097",
+     "LITE",
+     "action"
+    ],
+    [
      "REALTY INCOME REIT",
-     0.08771,
+     0.08831,
      "United States",
      "Real Estate",
      "US7561091049",
@@ -48259,7 +48259,7 @@
     ],
     [
      "PACCAR INC",
-     0.08769,
+     0.08809,
      "United States",
      "Industrials",
      "US6937181088",
@@ -48268,7 +48268,7 @@
     ],
     [
      "AMETEK",
-     0.08686,
+     0.08638,
      "United States",
      "Industrials",
      "US0311001004",
@@ -48277,7 +48277,7 @@
     ],
     [
      "HONEYWELL AEROSPACE INC",
-     0.08623,
+     0.08597,
      "United States",
      "Industrials",
      "US43849R1059",
@@ -48285,17 +48285,8 @@
      "action"
     ],
     [
-     "PUBLIC STORAGE REIT",
-     0.08576,
-     "United States",
-     "Real Estate",
-     "US74460D1090",
-     "PSA",
-     "action"
-    ],
-    [
      "APOLLO GLOBAL MANAGEMENT",
-     0.08573,
+     0.08588,
      "United States",
      "Financials",
      "US03769M1062",
@@ -48303,8 +48294,17 @@
      "action"
     ],
     [
+     "PUBLIC STORAGE REIT",
+     0.08553,
+     "United States",
+     "Real Estate",
+     "US74460D1090",
+     "PSA",
+     "action"
+    ],
+    [
      "KEYSIGHT TECHNOLOGIES",
-     0.08422,
+     0.08222,
      "United States",
      "Information Technology",
      "US49338L1035",
@@ -48313,7 +48313,7 @@
     ],
     [
      "HUMANA",
-     0.08235,
+     0.08183,
      "United States",
      "Health Care",
      "US4448591028",
@@ -48322,7 +48322,7 @@
     ],
     [
      "AGILENT TECHNOLOGIES",
-     0.08139,
+     0.08148,
      "United States",
      "Health Care",
      "US00846U1016",
@@ -48339,26 +48339,8 @@
      "action"
     ],
     [
-     "COHERENT",
-     0.08045,
-     "United States",
-     "Information Technology",
-     "US19247G1076",
-     "COHR",
-     "action"
-    ],
-    [
-     "L3HARRIS TECHNOLOGIES",
-     0.08021,
-     "United States",
-     "Industrials",
-     "US5024311095",
-     "LHX",
-     "action"
-    ],
-    [
      "XCEL ENERGY",
-     0.08007,
+     0.08033,
      "United States",
      "Utilities",
      "US98389B1008",
@@ -48367,7 +48349,7 @@
     ],
     [
      "TRUIST FINANCIAL",
-     0.07994,
+     0.08014,
      "United States",
      "Financials",
      "US89832Q1094",
@@ -48376,7 +48358,7 @@
     ],
     [
      "AFLAC INC",
-     0.07974,
+     0.07988,
      "United States",
      "Financials",
      "US0010551028",
@@ -48384,8 +48366,17 @@
      "action"
     ],
     [
+     "L3HARRIS TECHNOLOGIES",
+     0.07974,
+     "United States",
+     "Industrials",
+     "US5024311095",
+     "LHX",
+     "action"
+    ],
+    [
      "ENTERGY",
-     0.07915,
+     0.07956,
      "United States",
      "Utilities",
      "US29364G1031",
@@ -48394,7 +48385,7 @@
     ],
     [
      "NASDAQ INC",
-     0.07912,
+     0.07915,
      "United States",
      "Financials",
      "US6311031081",
@@ -48402,8 +48393,17 @@
      "action"
     ],
     [
+     "COHERENT",
+     0.07856,
+     "United States",
+     "Information Technology",
+     "US19247G1076",
+     "COHR",
+     "action"
+    ],
+    [
      "DELTA AIR LINES",
-     0.07798,
+     0.07803,
      "United States",
      "Industrials",
      "US2473617023",
@@ -48412,7 +48412,7 @@
     ],
     [
      "FORD MOTOR CO",
-     0.07731,
+     0.07774,
      "United States",
      "Consumer Discretionary",
      "US3453708600",
@@ -48420,17 +48420,8 @@
      "action"
     ],
     [
-     "WESTINGHOUSE AIR BRAKE TECHNOLOGIE",
-     0.07693,
-     "United States",
-     "Industrials",
-     "US9297401088",
-     "WAB",
-     "action"
-    ],
-    [
      "DEVON ENERGY",
-     0.07675,
+     0.0775,
      "United States",
      "Energy",
      "US25179M1036",
@@ -48438,26 +48429,8 @@
      "action"
     ],
     [
-     "VENTAS REIT",
-     0.07623,
-     "United States",
-     "Real Estate",
-     "US92276F1003",
-     "VTR",
-     "action"
-    ],
-    [
-     "VIVMARK RESIDENTIAL",
-     0.07623,
-     "United States",
-     "Real Estate",
-     "US29476L1070",
-     "VMRK",
-     "action"
-    ],
-    [
      "AUTOZONE",
-     0.07601,
+     0.0774,
      "United States",
      "Consumer Discretionary",
      "US0533321024",
@@ -48465,8 +48438,35 @@
      "action"
     ],
     [
+     "VIVMARK RESIDENTIAL",
+     0.07699,
+     "United States",
+     "Real Estate",
+     "US29476L1070",
+     "VMRK",
+     "action"
+    ],
+    [
+     "VENTAS REIT",
+     0.07683,
+     "United States",
+     "Real Estate",
+     "US92276F1003",
+     "VTR",
+     "action"
+    ],
+    [
+     "WESTINGHOUSE AIR BRAKE TECHNOLOGIE",
+     0.07673,
+     "United States",
+     "Industrials",
+     "US9297401088",
+     "WAB",
+     "action"
+    ],
+    [
      "METLIFE",
-     0.07573,
+     0.07593,
      "United States",
      "Financials",
      "US59156R1086",
@@ -48475,7 +48475,7 @@
     ],
     [
      "REPUBLIC SERVICES",
-     0.0757,
+     0.07578,
      "United States",
      "Industrials",
      "US7607591002",
@@ -48484,7 +48484,7 @@
     ],
     [
      "BAKER HUGHES CLASS A",
-     0.07527,
+     0.07557,
      "United States",
      "Energy",
      "US05722G1004",
@@ -48492,17 +48492,8 @@
      "action"
     ],
     [
-     "VISTRA",
-     0.07415,
-     "United States",
-     "Utilities",
-     "US92840M1027",
-     "VST",
-     "action"
-    ],
-    [
      "WATERS CORP",
-     0.07405,
+     0.07416,
      "United States",
      "Health Care",
      "US9418481035",
@@ -48510,17 +48501,8 @@
      "action"
     ],
     [
-     "KEURIG DR PEPPER INC",
-     0.07392,
-     "United States",
-     "Consumer Staples",
-     "US49271V1008",
-     "KDP",
-     "action"
-    ],
-    [
      "PAYPAL HOLDINGS",
-     0.07366,
+     0.07411,
      "United States",
      "Financials",
      "US70450Y1038",
@@ -48528,26 +48510,26 @@
      "action"
     ],
     [
-     "FERGUSON ENTERPRISES",
-     0.0735,
+     "VISTRA",
+     0.07403,
      "United States",
-     "Industrials",
-     "US31488V1070",
-     "FERG",
+     "Utilities",
+     "US92840M1027",
+     "VST",
      "action"
     ],
     [
-     "CHIPOTLE MEXICAN GRILL",
-     0.0735,
+     "KEURIG DR PEPPER INC",
+     0.07395,
      "United States",
-     "Consumer Discretionary",
-     "US1696561059",
-     "CMG",
+     "Consumer Staples",
+     "US49271V1008",
+     "KDP",
      "action"
     ],
     [
      "GARMIN",
-     0.07319,
+     0.07379,
      "United States",
      "Consumer Discretionary",
      "CH0114405324",
@@ -48555,17 +48537,26 @@
      "action"
     ],
     [
-     "EVERPURE INC CLASS A",
-     0.07244,
+     "CHIPOTLE MEXICAN GRILL",
+     0.07324,
      "United States",
-     "Information Technology",
-     "US74624M1027",
-     "P",
+     "Consumer Discretionary",
+     "US1696561059",
+     "CMG",
+     "action"
+    ],
+    [
+     "FERGUSON ENTERPRISES",
+     0.07314,
+     "United States",
+     "Industrials",
+     "US31488V1070",
+     "FERG",
      "action"
     ],
     [
      "MSCI",
-     0.07231,
+     0.07297,
      "United States",
      "Financials",
      "US55354G1004",
@@ -48573,8 +48564,17 @@
      "action"
     ],
     [
+     "EVERPURE INC CLASS A",
+     0.0727,
+     "United States",
+     "Information Technology",
+     "US74624M1027",
+     "P",
+     "action"
+    ],
+    [
      "AUTODESK",
-     0.07139,
+     0.07183,
      "United States",
      "Information Technology",
      "US0527691069",
@@ -48583,7 +48583,7 @@
     ],
     [
      "EXELON",
-     0.07087,
+     0.07095,
      "United States",
      "Utilities",
      "US30161N1019",
@@ -48591,17 +48591,8 @@
      "action"
     ],
     [
-     "VYLOR",
-     0.07039,
-     "United States",
-     "Consumer Staples",
-     "US92892R1086",
-     "VYLR",
-     "action"
-    ],
-    [
      "IQVIA HOLDINGS INC",
-     0.07031,
+     0.07093,
      "United States",
      "Health Care",
      "US46266C1053",
@@ -48610,7 +48601,7 @@
     ],
     [
      "YUM BRANDS",
-     0.06987,
+     0.07027,
      "United States",
      "Consumer Discretionary",
      "US9884981013",
@@ -48618,8 +48609,17 @@
      "action"
     ],
     [
+     "VYLOR",
+     0.07016,
+     "United States",
+     "Consumer Staples",
+     "US92892R1086",
+     "VYLR",
+     "action"
+    ],
+    [
      "BIOGEN",
-     0.06965,
+     0.07002,
      "United States",
      "Health Care",
      "US09062X1037",
@@ -48627,17 +48627,8 @@
      "action"
     ],
     [
-     "ROCKWELL AUTOMATION",
-     0.06948,
-     "United States",
-     "Industrials",
-     "US7739031091",
-     "ROK",
-     "action"
-    ],
-    [
      "ROPER TECHNOLOGIES",
-     0.06932,
+     0.06967,
      "United States",
      "Information Technology",
      "US7766961061",
@@ -48645,8 +48636,17 @@
      "action"
     ],
     [
+     "ROCKWELL AUTOMATION",
+     0.06923,
+     "United States",
+     "Industrials",
+     "US7739031091",
+     "ROK",
+     "action"
+    ],
+    [
      "CONSOLIDATED EDISON",
-     0.06754,
+     0.06792,
      "United States",
      "Utilities",
      "US2091151041",
@@ -48655,7 +48655,7 @@
     ],
     [
      "STATE STREET CORP",
-     0.06735,
+     0.06742,
      "United States",
      "Financials",
      "US8574771031",
@@ -48663,17 +48663,8 @@
      "action"
     ],
     [
-     "COMFORT SYSTEMS USA",
-     0.06668,
-     "United States",
-     "Industrials",
-     "US1999081045",
-     "FIX",
-     "action"
-    ],
-    [
      "FIFTH THIRD BANCORP",
-     0.06653,
+     0.0666,
      "United States",
      "Financials",
      "US3167731005",
@@ -48681,17 +48672,8 @@
      "action"
     ],
     [
-     "CARRIER GLOBAL",
-     0.06539,
-     "United States",
-     "Industrials",
-     "US14448C1045",
-     "CARR",
-     "action"
-    ],
-    [
      "AMERIPRISE FINANCE",
-     0.06529,
+     0.06569,
      "United States",
      "Financials",
      "US03076C1062",
@@ -48699,8 +48681,26 @@
      "action"
     ],
     [
+     "CARRIER GLOBAL",
+     0.06547,
+     "United States",
+     "Industrials",
+     "US14448C1045",
+     "CARR",
+     "action"
+    ],
+    [
+     "COMFORT SYSTEMS USA",
+     0.0653,
+     "United States",
+     "Industrials",
+     "US1999081045",
+     "FIX",
+     "action"
+    ],
+    [
      "VEEVA SYSTEMS CLASS A",
-     0.06384,
+     0.06388,
      "United States",
      "Health Care",
      "US9224751084",
@@ -48709,7 +48709,7 @@
     ],
     [
      "AMERICAN INTERNATIONAL GROUP INC",
-     0.06271,
+     0.06304,
      "United States",
      "Financials",
      "US0268747849",
@@ -48717,8 +48717,17 @@
      "action"
     ],
     [
+     "NETAPP INC",
+     0.06291,
+     "United States",
+     "Information Technology",
+     "US64110D1046",
+     "NTAP",
+     "action"
+    ],
+    [
      "BLOCK CLASS A",
-     0.06266,
+     0.06261,
      "United States",
      "Financials",
      "US8522341036",
@@ -48727,7 +48736,7 @@
     ],
     [
      "NIKE INC CLASS B",
-     0.06245,
+     0.06253,
      "United States",
      "Consumer Discretionary",
      "US6541061031",
@@ -48735,17 +48744,8 @@
      "action"
     ],
     [
-     "NETAPP INC",
-     0.06233,
-     "United States",
-     "Information Technology",
-     "US64110D1046",
-     "NTAP",
-     "action"
-    ],
-    [
      "CBRE GROUP CLASS A",
-     0.06154,
+     0.06202,
      "United States",
      "Real Estate",
      "US12504L1098",
@@ -48753,8 +48753,17 @@
      "action"
     ],
     [
+     "CROWN CASTLE",
+     0.06086,
+     "United States",
+     "Real Estate",
+     "US22822V1017",
+     "CCI",
+     "action"
+    ],
+    [
      "EBAY",
-     0.06104,
+     0.06075,
      "United States",
      "Consumer Discretionary",
      "US2786421030",
@@ -48763,7 +48772,7 @@
     ],
     [
      "CBOE GLOBAL MARKETS",
-     0.06084,
+     0.06045,
      "United States",
      "Financials",
      "US12503M1080",
@@ -48771,17 +48780,8 @@
      "action"
     ],
     [
-     "CIENA",
-     0.06083,
-     "United States",
-     "Information Technology",
-     "US1717793095",
-     "CIEN",
-     "action"
-    ],
-    [
      "SYSCO HOLDINGS",
-     0.06048,
+     0.06027,
      "United States",
      "Consumer Staples",
      "US87184T1016",
@@ -48789,26 +48789,8 @@
      "action"
     ],
     [
-     "CROWN CASTLE",
-     0.06037,
-     "United States",
-     "Real Estate",
-     "US22822V1017",
-     "CCI",
-     "action"
-    ],
-    [
-     "OKTA CLASS A",
-     0.06027,
-     "United States",
-     "Information Technology",
-     "US6792951054",
-     "OKTA",
-     "action"
-    ],
-    [
      "WEC ENERGY GROUP",
-     0.05979,
+     0.05999,
      "United States",
      "Utilities",
      "US92939U1060",
@@ -48816,17 +48798,8 @@
      "action"
     ],
     [
-     "CARNIVAL CORP LTD",
-     0.05975,
-     "United States",
-     "Consumer Discretionary",
-     "BMG2004J1036",
-     "CCL",
-     "action"
-    ],
-    [
      "OCCIDENTAL PETROLEUM",
-     0.05945,
+     0.05972,
      "United States",
      "Energy",
      "US6745991058",
@@ -48834,8 +48807,26 @@
      "action"
     ],
     [
+     "OKTA CLASS A",
+     0.05969,
+     "United States",
+     "Information Technology",
+     "US6792951054",
+     "OKTA",
+     "action"
+    ],
+    [
+     "CARNIVAL CORP LTD",
+     0.05954,
+     "United States",
+     "Consumer Discretionary",
+     "BMG2004J1036",
+     "CCL",
+     "action"
+    ],
+    [
      "PRUDENTIAL FINANCIAL",
-     0.05925,
+     0.0595,
      "United States",
      "Financials",
      "US7443201022",
@@ -48844,7 +48835,7 @@
     ],
     [
      "KROGER",
-     0.05894,
+     0.05929,
      "United States",
      "Consumer Staples",
      "US5010441013",
@@ -48852,8 +48843,17 @@
      "action"
     ],
     [
+     "CIENA",
+     0.05885,
+     "United States",
+     "Information Technology",
+     "US1717793095",
+     "CIEN",
+     "action"
+    ],
+    [
      "PUBLIC SERVICE ENTERPRISE GROUP",
-     0.05873,
+     0.05875,
      "United States",
      "Utilities",
      "US7445731067",
@@ -48862,7 +48862,7 @@
     ],
     [
      "INTERACTIVE BROKERS GROUP INC CLAS",
-     0.05837,
+     0.05847,
      "United States",
      "Financials",
      "US45841N1072",
@@ -48871,7 +48871,7 @@
     ],
     [
      "TAKE TWO INTERACTIVE SOFTWARE",
-     0.05822,
+     0.05779,
      "United States",
      "Communication",
      "US8740541094",
@@ -48880,7 +48880,7 @@
     ],
     [
      "VULCAN MATERIALS",
-     0.05717,
+     0.05732,
      "United States",
      "Materials",
      "US9291601097",
@@ -48889,11 +48889,20 @@
     ],
     [
      "MICROCHIP TECHNOLOGY INC",
-     0.05698,
+     0.05696,
      "United States",
      "Information Technology",
      "US5950171042",
      "MCHP",
+     "action"
+    ],
+    [
+     "PAYCHEX",
+     0.05628,
+     "United States",
+     "Industrials",
+     "US7043261079",
+     "PAYX",
      "action"
     ],
     [
@@ -48906,53 +48915,8 @@
      "action"
     ],
     [
-     "TERADYNE INC",
-     0.05579,
-     "United States",
-     "Information Technology",
-     "US8807701029",
-     "TER",
-     "action"
-    ],
-    [
-     "PAYCHEX",
-     0.05562,
-     "United States",
-     "Industrials",
-     "US7043261079",
-     "PAYX",
-     "action"
-    ],
-    [
-     "DIAMONDBACK ENERGY",
-     0.05519,
-     "United States",
-     "Energy",
-     "US25278X1090",
-     "FANG",
-     "action"
-    ],
-    [
-     "ILLUMINA",
-     0.05479,
-     "United States",
-     "Health Care",
-     "US4523271090",
-     "ILMN",
-     "action"
-    ],
-    [
-     "UNITED AIRLINES HOLDINGS",
-     0.05463,
-     "United States",
-     "Industrials",
-     "US9100471096",
-     "UAL",
-     "action"
-    ],
-    [
      "AXON ENTERPRISE",
-     0.05419,
+     0.05592,
      "United States",
      "Industrials",
      "US05464C1018",
@@ -48960,8 +48924,35 @@
      "action"
     ],
     [
+     "DIAMONDBACK ENERGY",
+     0.05568,
+     "United States",
+     "Energy",
+     "US25278X1090",
+     "FANG",
+     "action"
+    ],
+    [
+     "UNITED AIRLINES HOLDINGS",
+     0.05474,
+     "United States",
+     "Industrials",
+     "US9100471096",
+     "UAL",
+     "action"
+    ],
+    [
+     "ILLUMINA",
+     0.0546,
+     "United States",
+     "Health Care",
+     "US4523271090",
+     "ILMN",
+     "action"
+    ],
+    [
      "HARTFORD INSURANCE GROUP",
-     0.05369,
+     0.05395,
      "United States",
      "Financials",
      "US4165151048",
@@ -48969,8 +48960,17 @@
      "action"
     ],
     [
+     "TERADYNE INC",
+     0.05391,
+     "United States",
+     "Information Technology",
+     "US8807701029",
+     "TER",
+     "action"
+    ],
+    [
      "IRON MOUNTAIN INC",
-     0.05364,
+     0.05349,
      "United States",
      "Real Estate",
      "US46284V1017",
@@ -48978,8 +48978,17 @@
      "action"
     ],
     [
+     "ZOETIS CLASS A",
+     0.05348,
+     "United States",
+     "Health Care",
+     "US98978V1035",
+     "ZTS",
+     "action"
+    ],
+    [
      "RESMED",
-     0.05345,
+     0.05338,
      "United States",
      "Health Care",
      "US7611521078",
@@ -48988,7 +48997,7 @@
     ],
     [
      "MARTIN MARIETTA MATERIALS",
-     0.05333,
+     0.05316,
      "United States",
      "Materials",
      "US5732841060",
@@ -48996,17 +49005,8 @@
      "action"
     ],
     [
-     "ZOETIS CLASS A",
-     0.05295,
-     "United States",
-     "Health Care",
-     "US98978V1035",
-     "ZTS",
-     "action"
-    ],
-    [
      "METTLER TOLEDO",
-     0.05251,
+     0.05281,
      "United States",
      "Health Care",
      "US5926881054",
@@ -49015,7 +49015,7 @@
     ],
     [
      "ARCH CAPITAL GROUP",
-     0.05215,
+     0.05226,
      "United States",
      "Financials",
      "BMG0450A1053",
@@ -49024,7 +49024,7 @@
     ],
     [
      "EXTRA SPACE STORAGE REIT",
-     0.05173,
+     0.05182,
      "United States",
      "Real Estate",
      "US30225T1025",
@@ -49033,7 +49033,7 @@
     ],
     [
      "PG&E",
-     0.05112,
+     0.05151,
      "United States",
      "Utilities",
      "US69331C1080",
@@ -49042,7 +49042,7 @@
     ],
     [
      "WILLIS TOWERS WATSON",
-     0.051,
+     0.05145,
      "United States",
      "Financials",
      "IE00BDB6Q211",
@@ -49050,8 +49050,17 @@
      "action"
     ],
     [
+     "WORKDAY CLASS A",
+     0.05109,
+     "United States",
+     "Information Technology",
+     "US98138H1014",
+     "WDAY",
+     "action"
+    ],
+    [
      "D R HORTON",
-     0.05095,
+     0.05068,
      "United States",
      "Consumer Discretionary",
      "US23331A1097",
@@ -49060,7 +49069,7 @@
     ],
     [
      "OLD DOMINION FREIGHT LINE INC",
-     0.05037,
+     0.05006,
      "United States",
      "Industrials",
      "US6795801009",
@@ -49068,26 +49077,8 @@
      "action"
     ],
     [
-     "WORKDAY CLASS A",
-     0.05014,
-     "United States",
-     "Information Technology",
-     "US98138H1014",
-     "WDAY",
-     "action"
-    ],
-    [
-     "FLEX LTD",
-     0.04966,
-     "United States",
-     "Information Technology",
-     "SG9999000020",
-     "FLEX",
-     "action"
-    ],
-    [
      "CENTENE CORP",
-     0.04955,
+     0.04953,
      "United States",
      "Health Care",
      "US15135B1017",
@@ -49095,17 +49086,17 @@
      "action"
     ],
     [
-     "JABIL",
-     0.04897,
+     "FLEX LTD",
+     0.04933,
      "United States",
      "Information Technology",
-     "US4663131039",
-     "JBL",
+     "SG9999000020",
+     "FLEX",
      "action"
     ],
     [
      "LIVE NATION ENTERTAINMENT",
-     0.0489,
+     0.04895,
      "United States",
      "Communication",
      "US5380341090",
@@ -49113,17 +49104,17 @@
      "action"
     ],
     [
-     "DOLLAR GENERAL CORP",
-     0.0488,
+     "JABIL",
+     0.04834,
      "United States",
-     "Consumer Staples",
-     "US2566771059",
-     "DG",
+     "Information Technology",
+     "US4663131039",
+     "JBL",
      "action"
     ],
     [
      "TELEDYNE TECHNOLOGIES",
-     0.04864,
+     0.04809,
      "United States",
      "Information Technology",
      "US8793601050",
@@ -49132,7 +49123,7 @@
     ],
     [
      "LABCORP HOLDINGS",
-     0.04821,
+     0.04807,
      "United States",
      "Health Care",
      "US5049221055",
@@ -49140,17 +49131,17 @@
      "action"
     ],
     [
-     "EMCOR GROUP",
-     0.04774,
+     "DOLLAR GENERAL CORP",
+     0.04806,
      "United States",
-     "Industrials",
-     "US29084Q1004",
-     "EME",
+     "Consumer Staples",
+     "US2566771059",
+     "DG",
      "action"
     ],
     [
      "DEXCOM INC",
-     0.04768,
+     0.04796,
      "United States",
      "Health Care",
      "US2521311074",
@@ -49159,7 +49150,7 @@
     ],
     [
      "AMERICAN WATER WORKS",
-     0.04745,
+     0.04758,
      "United States",
      "Utilities",
      "US0304201033",
@@ -49168,7 +49159,7 @@
     ],
     [
      "EQT",
-     0.04736,
+     0.04752,
      "United States",
      "Energy",
      "US26884L1098",
@@ -49177,7 +49168,7 @@
     ],
     [
      "AMEREN",
-     0.04722,
+     0.04737,
      "United States",
      "Utilities",
      "US0236081024",
@@ -49185,17 +49176,17 @@
      "action"
     ],
     [
-     "STEEL DYNAMICS INC",
-     0.04687,
+     "EMCOR GROUP",
+     0.04727,
      "United States",
-     "Materials",
-     "US8581191009",
-     "STLD",
+     "Industrials",
+     "US29084Q1004",
+     "EME",
      "action"
     ],
     [
      "CORPAY",
-     0.04684,
+     0.047,
      "United States",
      "Financials",
      "US2199481068",
@@ -49203,8 +49194,26 @@
      "action"
     ],
     [
-     "QUEST DIAGNOSTICS INC",
+     "HP INC",
      0.04677,
+     "United States",
+     "Information Technology",
+     "US40434L1052",
+     "HPQ",
+     "action"
+    ],
+    [
+     "STEEL DYNAMICS INC",
+     0.04662,
+     "United States",
+     "Materials",
+     "US8581191009",
+     "STLD",
+     "action"
+    ],
+    [
+     "QUEST DIAGNOSTICS INC",
+     0.04656,
      "United States",
      "Health Care",
      "US74834L1008",
@@ -49212,26 +49221,8 @@
      "action"
     ],
     [
-     "INGERSOLL RAND",
-     0.04613,
-     "United States",
-     "Industrials",
-     "US45687V1061",
-     "IR",
-     "action"
-    ],
-    [
-     "CASEYS GENERAL STORES",
-     0.04608,
-     "United States",
-     "Consumer Staples",
-     "US1475281036",
-     "CASY",
-     "action"
-    ],
-    [
      "ARES MANAGEMENT CLASS A",
-     0.04592,
+     0.04616,
      "United States",
      "Financials",
      "US03990B1017",
@@ -49240,7 +49231,7 @@
     ],
     [
      "ARCHER DANIELS MIDLAND",
-     0.04589,
+     0.04596,
      "United States",
      "Consumer Staples",
      "US0394831020",
@@ -49248,17 +49239,26 @@
      "action"
     ],
     [
-     "HP INC",
-     0.04579,
+     "INGERSOLL RAND",
+     0.04591,
      "United States",
-     "Information Technology",
-     "US40434L1052",
-     "HPQ",
+     "Industrials",
+     "US45687V1061",
+     "IR",
+     "action"
+    ],
+    [
+     "CASEYS GENERAL STORES",
+     0.04525,
+     "United States",
+     "Consumer Staples",
+     "US1475281036",
+     "CASY",
      "action"
     ],
     [
      "COPART",
-     0.04469,
+     0.04478,
      "United States",
      "Industrials",
      "US2172041061",
@@ -49266,17 +49266,8 @@
      "action"
     ],
     [
-     "NORTHERN TRUST CORP",
-     0.04467,
-     "United States",
-     "Financials",
-     "US6658591044",
-     "NTRS",
-     "action"
-    ],
-    [
      "DTE ENERGY",
-     0.04452,
+     0.04474,
      "United States",
      "Utilities",
      "US2333311072",
@@ -49285,7 +49276,7 @@
     ],
     [
      "VERALTO",
-     0.04445,
+     0.04464,
      "United States",
      "Industrials",
      "US92338C1036",
@@ -49293,8 +49284,17 @@
      "action"
     ],
     [
+     "NORTHERN TRUST CORP",
+     0.04458,
+     "United States",
+     "Financials",
+     "US6658591044",
+     "NTRS",
+     "action"
+    ],
+    [
      "ATMOS ENERGY",
-     0.04383,
+     0.04391,
      "United States",
      "Utilities",
      "US0495601058",
@@ -49302,17 +49302,8 @@
      "action"
     ],
     [
-     "DOLLAR TREE INC",
-     0.04366,
-     "United States",
-     "Consumer Staples",
-     "US2567461080",
-     "DLTR",
-     "action"
-    ],
-    [
      "DARDEN RESTAURANTS",
-     0.04335,
+     0.04331,
      "United States",
      "Consumer Discretionary",
      "US2371941053",
@@ -49320,17 +49311,8 @@
      "action"
     ],
     [
-     "M&T BANK",
-     0.04315,
-     "United States",
-     "Financials",
-     "US55261F1049",
-     "MTB",
-     "action"
-    ],
-    [
      "VERISIGN",
-     0.04306,
+     0.0433,
      "United States",
      "Information Technology",
      "US92343E1029",
@@ -49338,17 +49320,17 @@
      "action"
     ],
     [
-     "CINCINNATI FINANCIAL",
-     0.04298,
+     "M&T BANK",
+     0.04319,
      "United States",
      "Financials",
-     "US1720621010",
-     "CINF",
+     "US55261F1049",
+     "MTB",
      "action"
     ],
     [
      "VERISK ANALYTICS",
-     0.04284,
+     0.04313,
      "United States",
      "Industrials",
      "US92345Y1064",
@@ -49356,8 +49338,26 @@
      "action"
     ],
     [
+     "CINCINNATI FINANCIAL",
+     0.04313,
+     "United States",
+     "Financials",
+     "US1720621010",
+     "CINF",
+     "action"
+    ],
+    [
+     "DOLLAR TREE INC",
+     0.04313,
+     "United States",
+     "Consumer Staples",
+     "US2567461080",
+     "DLTR",
+     "action"
+    ],
+    [
      "HUNTINGTON BANCSHARES INC",
-     0.04257,
+     0.0429,
      "United States",
      "Financials",
      "US4461501045",
@@ -49365,35 +49365,8 @@
      "action"
     ],
     [
-     "OTIS WORLDWIDE",
-     0.04236,
-     "United States",
-     "Industrials",
-     "US68902V1070",
-     "OTIS",
-     "action"
-    ],
-    [
-     "FISERV",
-     0.04231,
-     "United States",
-     "Financials",
-     "US3377381088",
-     "FISV",
-     "action"
-    ],
-    [
-     "ON SEMICONDUCTOR CORP",
-     0.04222,
-     "United States",
-     "Information Technology",
-     "US6821891057",
-     "ON",
-     "action"
-    ],
-    [
      "COGNIZANT TECHNOLOGY SOLUTIONS CLA",
-     0.04217,
+     0.04252,
      "United States",
      "Information Technology",
      "US1924461023",
@@ -49401,8 +49374,17 @@
      "action"
     ],
     [
+     "OTIS WORLDWIDE",
+     0.04219,
+     "United States",
+     "Industrials",
+     "US68902V1070",
+     "OTIS",
+     "action"
+    ],
+    [
      "CENTERPOINT ENERGY",
-     0.04202,
+     0.04216,
      "United States",
      "Utilities",
      "US15189T1079",
@@ -49411,7 +49393,7 @@
     ],
     [
      "TWILIO CLASS A",
-     0.04192,
+     0.04208,
      "United States",
      "Information Technology",
      "US90138F1021",
@@ -49419,8 +49401,17 @@
      "action"
     ],
     [
+     "FISERV",
+     0.04207,
+     "United States",
+     "Financials",
+     "US3377381088",
+     "FISV",
+     "action"
+    ],
+    [
      "RAYMOND JAMES",
-     0.0419,
+     0.04191,
      "United States",
      "Financials",
      "US7547301090",
@@ -49428,8 +49419,17 @@
      "action"
     ],
     [
+     "ON SEMICONDUCTOR CORP",
+     0.04172,
+     "United States",
+     "Information Technology",
+     "US6821891057",
+     "ON",
+     "action"
+    ],
+    [
      "WEST PHARMACEUTICAL SERVICES INC",
-     0.04148,
+     0.0417,
      "United States",
      "Health Care",
      "US9553061055",
@@ -49438,7 +49438,7 @@
     ],
     [
      "EXPEDIA GROUP",
-     0.04141,
+     0.04161,
      "United States",
      "Consumer Discretionary",
      "US30212P3038",
@@ -49446,26 +49446,8 @@
      "action"
     ],
     [
-     "ULTA BEAUTY INC",
-     0.04133,
-     "United States",
-     "Consumer Discretionary",
-     "US90384S3031",
-     "ULTA",
-     "action"
-    ],
-    [
-     "CHURCH AND DWIGHT",
-     0.04105,
-     "United States",
-     "Consumer Staples",
-     "US1713401024",
-     "CHD",
-     "action"
-    ],
-    [
      "EVERSOURCE ENERGY",
-     0.04101,
+     0.04133,
      "United States",
      "Utilities",
      "US30040W1080",
@@ -49474,7 +49456,7 @@
     ],
     [
      "VICI PPTYS INC",
-     0.04098,
+     0.04124,
      "United States",
      "Real Estate",
      "US9256521090",
@@ -49482,8 +49464,26 @@
      "action"
     ],
     [
+     "ULTA BEAUTY INC",
+     0.041,
+     "United States",
+     "Consumer Discretionary",
+     "US90384S3031",
+     "ULTA",
+     "action"
+    ],
+    [
+     "CHURCH AND DWIGHT",
+     0.04097,
+     "United States",
+     "Consumer Staples",
+     "US1713401024",
+     "CHD",
+     "action"
+    ],
+    [
      "EXPEDITORS INTERNATIONAL OF WASHIN",
-     0.04088,
+     0.04091,
      "United States",
      "Industrials",
      "US3021301094",
@@ -49492,7 +49492,7 @@
     ],
     [
      "DOVER",
-     0.04084,
+     0.04072,
      "United States",
      "Industrials",
      "US2600031080",
@@ -49501,7 +49501,7 @@
     ],
     [
      "PPG INDUSTRIES INC",
-     0.04065,
+     0.04069,
      "United States",
      "Materials",
      "US6935061076",
@@ -49509,17 +49509,8 @@
      "action"
     ],
     [
-     "ESTEE LAUDER INC CLASS A",
-     0.04056,
-     "United States",
-     "Consumer Staples",
-     "US5184391044",
-     "EL",
-     "action"
-    ],
-    [
      "HALLIBURTON",
-     0.04008,
+     0.04045,
      "United States",
      "Energy",
      "US4062161017",
@@ -49528,7 +49519,7 @@
     ],
     [
      "FOX CORP CLASS A",
-     0.03975,
+     0.0402,
      "United States",
      "Communication",
      "US35137L1052",
@@ -49536,21 +49527,39 @@
      "action"
     ],
     [
-     "F5",
-     0.03972,
+     "ESTEE LAUDER INC CLASS A",
+     0.03993,
      "United States",
-     "Information Technology",
-     "US3156161024",
-     "FFIV",
+     "Consumer Staples",
+     "US5184391044",
+     "EL",
+     "action"
+    ],
+    [
+     "TAPESTRY",
+     0.03979,
+     "United States",
+     "Consumer Discretionary",
+     "US8760301072",
+     "TPR",
      "action"
     ],
     [
      "HERSHEY FOODS",
-     0.03936,
+     0.0397,
      "United States",
      "Consumer Staples",
      "US4278661081",
      "HSY",
+     "action"
+    ],
+    [
+     "F5",
+     0.03962,
+     "United States",
+     "Information Technology",
+     "US3156161024",
+     "FFIV",
      "action"
     ],
     [
@@ -49563,17 +49572,8 @@
      "action"
     ],
     [
-     "EDISON INTERNATIONAL",
-     0.0389,
-     "United States",
-     "Utilities",
-     "US2810201077",
-     "EIX",
-     "action"
-    ],
-    [
      "OMNICOM GROUP INC",
-     0.03851,
+     0.03898,
      "United States",
      "Communication",
      "US6819191064",
@@ -49581,8 +49581,17 @@
      "action"
     ],
     [
+     "EDISON INTERNATIONAL",
+     0.03892,
+     "United States",
+     "Utilities",
+     "US2810201077",
+     "EIX",
+     "action"
+    ],
+    [
      "STERIS",
-     0.03824,
+     0.03826,
      "United States",
      "Health Care",
      "IE00BFY8C754",
@@ -49590,17 +49599,8 @@
      "action"
     ],
     [
-     "TAPESTRY",
-     0.03788,
-     "United States",
-     "Consumer Discretionary",
-     "US8760301072",
-     "TPR",
-     "action"
-    ],
-    [
      "FIRSTENERGY CORP",
-     0.03726,
+     0.0373,
      "United States",
      "Utilities",
      "US3379321074",
@@ -49609,7 +49609,7 @@
     ],
     [
      "HUBBELL",
-     0.03692,
+     0.0368,
      "United States",
      "Industrials",
      "US4435106079",
@@ -49618,7 +49618,7 @@
     ],
     [
      "ROIVANT SCIENCES LTD",
-     0.0367,
+     0.03676,
      "United States",
      "Health Care",
      "BMG762791017",
@@ -49627,7 +49627,7 @@
     ],
     [
      "CITIZENS FINANCIAL GROUP INC",
-     0.03654,
+     0.03668,
      "United States",
      "Financials",
      "US1746101054",
@@ -49636,7 +49636,7 @@
     ],
     [
      "CDW",
-     0.03621,
+     0.03657,
      "United States",
      "Information Technology",
      "US12514G1085",
@@ -49645,7 +49645,7 @@
     ],
     [
      "NRG ENERGY",
-     0.03601,
+     0.03597,
      "United States",
      "Utilities",
      "US6293775085",
@@ -49653,8 +49653,35 @@
      "action"
     ],
     [
+     "COINBASE GLOBAL CLASS A",
+     0.03546,
+     "United States",
+     "Financials",
+     "US19260Q1076",
+     "COIN",
+     "action"
+    ],
+    [
+     "XYLEM INC",
+     0.03526,
+     "United States",
+     "Industrials",
+     "US98419M1009",
+     "XYL",
+     "action"
+    ],
+    [
+     "BROADRIDGE FINANCIAL SOLUTIONS",
+     0.03509,
+     "United States",
+     "Industrials",
+     "US11133T1034",
+     "BR",
+     "action"
+    ],
+    [
      "QNITY ELECTRONICS",
-     0.03584,
+     0.03507,
      "United States",
      "Information Technology",
      "US74743L1008",
@@ -49663,7 +49690,7 @@
     ],
     [
      "VIATRIS",
-     0.03517,
+     0.03503,
      "United States",
      "Health Care",
      "US92556V1061",
@@ -49671,26 +49698,8 @@
      "action"
     ],
     [
-     "BROADRIDGE FINANCIAL SOLUTIONS",
-     0.03511,
-     "United States",
-     "Industrials",
-     "US11133T1034",
-     "BR",
-     "action"
-    ],
-    [
-     "XYLEM INC",
-     0.03509,
-     "United States",
-     "Industrials",
-     "US98419M1009",
-     "XYL",
-     "action"
-    ],
-    [
      "CMS ENERGY",
-     0.03451,
+     0.03465,
      "United States",
      "Utilities",
      "US1258961002",
@@ -49698,26 +49707,8 @@
      "action"
     ],
     [
-     "COINBASE GLOBAL CLASS A",
-     0.03449,
-     "United States",
-     "Financials",
-     "US19260Q1076",
-     "COIN",
-     "action"
-    ],
-    [
-     "PTC",
-     0.03341,
-     "United States",
-     "Information Technology",
-     "US69370C1009",
-     "PTC",
-     "action"
-    ],
-    [
      "SOUTHWEST AIRLINES",
-     0.03328,
+     0.03353,
      "United States",
      "Industrials",
      "US8447411088",
@@ -49725,8 +49716,26 @@
      "action"
     ],
     [
+     "KRAFT HEINZ",
+     0.0333,
+     "United States",
+     "Consumer Staples",
+     "US5007541064",
+     "KHC",
+     "action"
+    ],
+    [
+     "PTC",
+     0.03326,
+     "United States",
+     "Information Technology",
+     "US69370C1009",
+     "PTC",
+     "action"
+    ],
+    [
      "BROWN & BROWN INC",
-     0.03298,
+     0.03326,
      "United States",
      "Financials",
      "US1152361010",
@@ -49734,17 +49743,8 @@
      "action"
     ],
     [
-     "WILLIAMS SONOMA",
-     0.0328,
-     "United States",
-     "Consumer Discretionary",
-     "US9699041011",
-     "WSM",
-     "action"
-    ],
-    [
      "PULTEGROUP",
-     0.03271,
+     0.03273,
      "United States",
      "Consumer Discretionary",
      "US7458671010",
@@ -49753,7 +49753,7 @@
     ],
     [
      "REGIONS FINANCIAL",
-     0.03267,
+     0.03271,
      "United States",
      "Financials",
      "US7591EP1005",
@@ -49761,17 +49761,8 @@
      "action"
     ],
     [
-     "KRAFT HEINZ",
-     0.03262,
-     "United States",
-     "Consumer Staples",
-     "US5007541064",
-     "KHC",
-     "action"
-    ],
-    [
      "NISOURCE",
-     0.03251,
+     0.03263,
      "United States",
      "Utilities",
      "US65473P1057",
@@ -49779,8 +49770,17 @@
      "action"
     ],
     [
+     "WILLIAMS SONOMA",
+     0.0325,
+     "United States",
+     "Consumer Discretionary",
+     "US9699041011",
+     "WSM",
+     "action"
+    ],
+    [
      "PACKAGING CORP OF AMERICA",
-     0.03206,
+     0.0322,
      "United States",
      "Materials",
      "US6951561090",
@@ -49788,62 +49788,8 @@
      "action"
     ],
     [
-     "SHARKNINJA",
-     0.03188,
-     "United States",
-     "Consumer Discretionary",
-     "KYG8068L1086",
-     "SN",
-     "action"
-    ],
-    [
-     "CONSTELLATION BRANDS CLASS A",
-     0.03176,
-     "United States",
-     "Consumer Staples",
-     "US21036P1084",
-     "STZ",
-     "action"
-    ],
-    [
-     "ZIMMER BIOMET HOLDINGS",
-     0.03168,
-     "United States",
-     "Health Care",
-     "US98956P1021",
-     "ZBH",
-     "action"
-    ],
-    [
-     "T ROWE PRICE GROUP",
-     0.03164,
-     "United States",
-     "Financials",
-     "US74144T1088",
-     "TROW",
-     "action"
-    ],
-    [
-     "SMURFIT WESTROCK PLC",
-     0.03149,
-     "United States",
-     "Materials",
-     "IE00028FXN24",
-     "SW",
-     "action"
-    ],
-    [
-     "DUPONT DE NEMOURS",
-     0.03148,
-     "United States",
-     "Industrials",
-     "US26614N2018",
-     "DD",
-     "action"
-    ],
-    [
      "CHARTER COMMUNICATIONS CLASS A",
-     0.03138,
+     0.03208,
      "United States",
      "Communication",
      "US16119P1084",
@@ -49851,8 +49797,44 @@
      "action"
     ],
     [
+     "SMURFIT WESTROCK PLC",
+     0.03195,
+     "United States",
+     "Materials",
+     "IE00028FXN24",
+     "SW",
+     "action"
+    ],
+    [
+     "SHARKNINJA",
+     0.03182,
+     "United States",
+     "Consumer Discretionary",
+     "KYG8068L1086",
+     "SN",
+     "action"
+    ],
+    [
+     "T ROWE PRICE GROUP",
+     0.0318,
+     "United States",
+     "Financials",
+     "US74144T1088",
+     "TROW",
+     "action"
+    ],
+    [
+     "ZIMMER BIOMET HOLDINGS",
+     0.03163,
+     "United States",
+     "Health Care",
+     "US98956P1021",
+     "ZBH",
+     "action"
+    ],
+    [
      "EQUIFAX",
-     0.03134,
+     0.03158,
      "United States",
      "Industrials",
      "US2944291051",
@@ -49860,8 +49842,35 @@
      "action"
     ],
     [
+     "DUPONT DE NEMOURS",
+     0.03141,
+     "United States",
+     "Industrials",
+     "US26614N2018",
+     "DD",
+     "action"
+    ],
+    [
+     "SBA COMMUNICATIONS REIT CORP CLASS",
+     0.03138,
+     "United States",
+     "Real Estate",
+     "US78410G1040",
+     "SBAC",
+     "action"
+    ],
+    [
+     "CONSTELLATION BRANDS CLASS A",
+     0.03136,
+     "United States",
+     "Consumer Staples",
+     "US21036P1084",
+     "STZ",
+     "action"
+    ],
+    [
      "GLOBAL PAYMENTS INC",
-     0.03118,
+     0.03126,
      "United States",
      "Financials",
      "US37940X1028",
@@ -49870,7 +49879,7 @@
     ],
     [
      "SYNCHRONY FINANCIAL",
-     0.03108,
+     0.03116,
      "United States",
      "Financials",
      "US87165B1035",
@@ -49878,17 +49887,8 @@
      "action"
     ],
     [
-     "SBA COMMUNICATIONS REIT CORP CLASS",
-     0.03103,
-     "United States",
-     "Real Estate",
-     "US78410G1040",
-     "SBAC",
-     "action"
-    ],
-    [
      "EXPAND ENERGY",
-     0.03093,
+     0.03105,
      "United States",
      "Energy",
      "US1651677353",
@@ -49897,7 +49897,7 @@
     ],
     [
      "INTERNATIONAL FLAVORS & FRAGRANCES",
-     0.0309,
+     0.0308,
      "United States",
      "Materials",
      "US4595061015",
@@ -49906,7 +49906,7 @@
     ],
     [
      "FORTIVE",
-     0.03052,
+     0.03048,
      "United States",
      "Industrials",
      "US34959J1088",
@@ -49915,7 +49915,7 @@
     ],
     [
      "INCYTE CORP",
-     0.03051,
+     0.03047,
      "United States",
      "Health Care",
      "US45337C1027",
@@ -49924,7 +49924,7 @@
     ],
     [
      "EVERGY",
-     0.03035,
+     0.03043,
      "United States",
      "Utilities",
      "US30034W1062",
@@ -49932,17 +49932,8 @@
      "action"
     ],
     [
-     "AMCOR PLC",
-     0.03008,
-     "United States",
-     "Materials",
-     "JE00BV7DQ550",
-     "AMCR",
-     "action"
-    ],
-    [
      "PRINCIPAL FINANCIAL GROUP INC",
-     0.03003,
+     0.03029,
      "United States",
      "Financials",
      "US74251V1026",
@@ -49950,17 +49941,17 @@
      "action"
     ],
     [
-     "DOW",
-     0.02914,
+     "AMCOR PLC",
+     0.03014,
      "United States",
      "Materials",
-     "US2605571031",
-     "DOW",
+     "JE00BV7DQ550",
+     "AMCR",
      "action"
     ],
     [
      "TRACTOR SUPPLY",
-     0.02903,
+     0.02977,
      "United States",
      "Consumer Discretionary",
      "US8923561067",
@@ -49968,8 +49959,17 @@
      "action"
     ],
     [
+     "DOW",
+     0.02931,
+     "United States",
+     "Materials",
+     "US2605571031",
+     "DOW",
+     "action"
+    ],
+    [
      "ALLIANT ENERGY CORP",
-     0.02887,
+     0.02904,
      "United States",
      "Utilities",
      "US0188021085",
@@ -49978,7 +49978,7 @@
     ],
     [
      "BEST BUY INC",
-     0.02873,
+     0.02858,
      "United States",
      "Consumer Discretionary",
      "US0865161014",
@@ -49987,7 +49987,7 @@
     ],
     [
      "SNAP ON INC",
-     0.02848,
+     0.02847,
      "United States",
      "Industrials",
      "US8330341012",
@@ -49995,17 +49995,8 @@
      "action"
     ],
     [
-     "TYSON FOODS INC CLASS A",
-     0.02817,
-     "United States",
-     "Consumer Staples",
-     "US9024941034",
-     "TSN",
-     "action"
-    ],
-    [
      "ESSEX PROPERTY TRUST REIT INC",
-     0.02812,
+     0.02831,
      "United States",
      "Real Estate",
      "US2971781057",
@@ -50013,8 +50004,17 @@
      "action"
     ],
     [
+     "TYSON FOODS INC CLASS A",
+     0.02822,
+     "United States",
+     "Consumer Staples",
+     "US9024941034",
+     "TSN",
+     "action"
+    ],
+    [
      "SKYWORKS SOLUTIONS",
-     0.02795,
+     0.02786,
      "United States",
      "Information Technology",
      "US83088M1027",
@@ -50022,8 +50022,17 @@
      "action"
     ],
     [
+     "GEN DIGITAL",
+     0.02754,
+     "United States",
+     "Information Technology",
+     "US6687711084",
+     "GEN",
+     "action"
+    ],
+    [
      "REVVITY",
-     0.02759,
+     0.02752,
      "United States",
      "Health Care",
      "US7140461093",
@@ -50032,7 +50041,7 @@
     ],
     [
      "LOEWS",
-     0.02739,
+     0.02743,
      "United States",
      "Financials",
      "US5404241086",
@@ -50040,17 +50049,8 @@
      "action"
     ],
     [
-     "GEN DIGITAL",
-     0.02724,
-     "United States",
-     "Information Technology",
-     "US6687711084",
-     "GEN",
-     "action"
-    ],
-    [
      "NORDSON",
-     0.02717,
+     0.02714,
      "United States",
      "Industrials",
      "US6556631025",
@@ -50058,17 +50058,8 @@
      "action"
     ],
     [
-     "CH ROBINSON WORLDWIDE",
-     0.02699,
-     "United States",
-     "Industrials",
-     "US12541W2098",
-     "CHRW",
-     "action"
-    ],
-    [
      "JACOBS SOLUTIONS",
-     0.02697,
+     0.02705,
      "United States",
      "Industrials",
      "US46982L1089",
@@ -50076,8 +50067,26 @@
      "action"
     ],
     [
+     "CHARLES RIVER LABORATORIES INTERNA",
+     0.02681,
+     "United States",
+     "Health Care",
+     "US1598641074",
+     "CRL",
+     "action"
+    ],
+    [
+     "CH ROBINSON WORLDWIDE",
+     0.0268,
+     "United States",
+     "Industrials",
+     "US12541W2098",
+     "CHRW",
+     "action"
+    ],
+    [
      "IDEX",
-     0.02674,
+     0.0267,
      "United States",
      "Industrials",
      "US45167R1041",
@@ -50086,7 +50095,7 @@
     ],
     [
      "LEIDOS HOLDINGS",
-     0.02674,
+     0.02659,
      "United States",
      "Industrials",
      "US5253271028",
@@ -50094,35 +50103,8 @@
      "action"
     ],
     [
-     "REDDIT CLASS A",
-     0.02648,
-     "United States",
-     "Communication",
-     "US75734B1008",
-     "RDDT",
-     "action"
-    ],
-    [
-     "AKAMAI TECHNOLOGIES",
-     0.02644,
-     "United States",
-     "Information Technology",
-     "US00971T1016",
-     "AKAM",
-     "action"
-    ],
-    [
-     "CHARLES RIVER LABORATORIES INTERNA",
-     0.02643,
-     "United States",
-     "Health Care",
-     "US1598641074",
-     "CRL",
-     "action"
-    ],
-    [
      "BALL CORP",
-     0.02639,
+     0.02653,
      "United States",
      "Materials",
      "US0584981064",
@@ -50130,8 +50112,17 @@
      "action"
     ],
     [
+     "AKAMAI TECHNOLOGIES",
+     0.0265,
+     "United States",
+     "Information Technology",
+     "US00971T1016",
+     "AKAM",
+     "action"
+    ],
+    [
      "WR BERKLEY",
-     0.02622,
+     0.02634,
      "United States",
      "Financials",
      "US0844231029",
@@ -50139,17 +50130,17 @@
      "action"
     ],
     [
-     "JB HUNT TRANSPORT SERVICES",
-     0.02607,
+     "REDDIT CLASS A",
+     0.02625,
      "United States",
-     "Industrials",
-     "US4456581077",
-     "JBHT",
+     "Communication",
+     "US75734B1008",
+     "RDDT",
      "action"
     ],
     [
      "KIMCO REALTY REIT CORP",
-     0.02606,
+     0.02608,
      "United States",
      "Real Estate",
      "US49446R1095",
@@ -50158,7 +50149,7 @@
     ],
     [
      "GENUINE PARTS",
-     0.02592,
+     0.02596,
      "United States",
      "Consumer Discretionary",
      "US3724601055",
@@ -50166,35 +50157,17 @@
      "action"
     ],
     [
-     "HOST HOTELS & RESORTS REIT",
-     0.02586,
+     "JB HUNT TRANSPORT SERVICES",
+     0.02585,
      "United States",
-     "Real Estate",
-     "US44107P1049",
-     "HST",
-     "action"
-    ],
-    [
-     "KEYCORP",
-     0.02564,
-     "United States",
-     "Financials",
-     "US4932671088",
-     "KEY",
-     "action"
-    ],
-    [
-     "TEXAS PACIFIC LAND",
-     0.02557,
-     "United States",
-     "Energy",
-     "US88262P1021",
-     "TPL",
+     "Industrials",
+     "US4456581077",
+     "JBHT",
      "action"
     ],
     [
      "GENERAL MILLS INC",
-     0.02546,
+     0.02584,
      "United States",
      "Consumer Staples",
      "US3703341046",
@@ -50202,17 +50175,35 @@
      "action"
     ],
     [
-     "FIRST SOLAR",
-     0.02533,
+     "TEXAS PACIFIC LAND",
+     0.0257,
      "United States",
-     "Information Technology",
-     "US3364331070",
-     "FSLR",
+     "Energy",
+     "US88262P1021",
+     "TPL",
+     "action"
+    ],
+    [
+     "KEYCORP",
+     0.02563,
+     "United States",
+     "Financials",
+     "US4932671088",
+     "KEY",
+     "action"
+    ],
+    [
+     "HOST HOTELS & RESORTS REIT",
+     0.02562,
+     "United States",
+     "Real Estate",
+     "US44107P1049",
+     "HST",
      "action"
     ],
     [
      "CF INDUSTRIES HOLDINGS INC",
-     0.0252,
+     0.02528,
      "United States",
      "Materials",
      "US1252691001",
@@ -50220,8 +50211,17 @@
      "action"
     ],
     [
+     "FIRST SOLAR",
+     0.02499,
+     "United States",
+     "Information Technology",
+     "US3364331070",
+     "FSLR",
+     "action"
+    ],
+    [
      "INTERNATIONAL PAPER",
-     0.02457,
+     0.02485,
      "United States",
      "Materials",
      "US4601461035",
@@ -50229,17 +50229,8 @@
      "action"
     ],
     [
-     "ZEBRA TECHNOLOGIES CLASS A",
-     0.02437,
-     "United States",
-     "Information Technology",
-     "US9892071054",
-     "ZBRA",
-     "action"
-    ],
-    [
      "SUPER MICRO COMPUTER INC",
-     0.02423,
+     0.02431,
      "United States",
      "Information Technology",
      "US86800U3023",
@@ -50247,8 +50238,17 @@
      "action"
     ],
     [
+     "ZEBRA TECHNOLOGIES CLASS A",
+     0.02429,
+     "United States",
+     "Information Technology",
+     "US9892071054",
+     "ZBRA",
+     "action"
+    ],
+    [
      "TYLER TECHNOLOGIES",
-     0.02413,
+     0.0242,
      "United States",
      "Information Technology",
      "US9022521051",
@@ -50257,7 +50257,7 @@
     ],
     [
      "ALLEGION PLC",
-     0.02397,
+     0.02404,
      "United States",
      "Industrials",
      "IE00BFRT3W74",
@@ -50265,17 +50265,8 @@
      "action"
     ],
     [
-     "HASBRO INC",
-     0.02379,
-     "United States",
-     "Consumer Discretionary",
-     "US4180561072",
-     "HAS",
-     "action"
-    ],
-    [
      "STANLEY BLACK & DECKER",
-     0.02368,
+     0.02371,
      "United States",
      "Industrials",
      "US8545021011",
@@ -50284,7 +50275,7 @@
     ],
     [
      "ROCKET COMPANIES INC CLASS A",
-     0.02343,
+     0.02369,
      "United States",
      "Financials",
      "US77311W1018",
@@ -50292,17 +50283,17 @@
      "action"
     ],
     [
-     "MASCO",
-     0.02338,
+     "HASBRO INC",
+     0.02364,
      "United States",
-     "Industrials",
-     "US5745991068",
-     "MAS",
+     "Consumer Discretionary",
+     "US4180561072",
+     "HAS",
      "action"
     ],
     [
      "INVITATION HOMES",
-     0.02333,
+     0.02362,
      "United States",
      "Real Estate",
      "US46187W1071",
@@ -50310,8 +50301,17 @@
      "action"
     ],
     [
+     "MASCO",
+     0.02335,
+     "United States",
+     "Industrials",
+     "US5745991068",
+     "MAS",
+     "action"
+    ],
+    [
      "ASSURANT",
-     0.02333,
+     0.02329,
      "United States",
      "Financials",
      "US04621X1081",
@@ -50320,7 +50320,7 @@
     ],
     [
      "FEDEX FREIGHT HOLDING COMPANY INC",
-     0.0233,
+     0.02324,
      "United States",
      "Industrials",
      "US3143521058",
@@ -50328,8 +50328,26 @@
      "action"
     ],
     [
+     "MID AMERICA APARTMENT COMMUNITIES",
+     0.02262,
+     "United States",
+     "Real Estate",
+     "US59522J1034",
+     "MAA",
+     "action"
+    ],
+    [
+     "HEALTHPEAK PROPERTIES INC",
+     0.0226,
+     "United States",
+     "Real Estate",
+     "US42250P1030",
+     "DOC",
+     "action"
+    ],
+    [
      "RALPH LAUREN CLASS A",
-     0.02242,
+     0.02236,
      "United States",
      "Consumer Discretionary",
      "US7512121010",
@@ -50338,7 +50356,7 @@
     ],
     [
      "ECHOSTAR CLASS A",
-     0.02242,
+     0.02223,
      "United States",
      "Communication",
      "US2787681061",
@@ -50346,35 +50364,8 @@
      "action"
     ],
     [
-     "HEALTHPEAK PROPERTIES INC",
-     0.02241,
-     "United States",
-     "Real Estate",
-     "US42250P1030",
-     "DOC",
-     "action"
-    ],
-    [
-     "MID AMERICA APARTMENT COMMUNITIES",
-     0.02239,
-     "United States",
-     "Real Estate",
-     "US59522J1034",
-     "MAA",
-     "action"
-    ],
-    [
-     "TEXTRON INC",
-     0.02205,
-     "United States",
-     "Industrials",
-     "US8832031012",
-     "TXT",
-     "action"
-    ],
-    [
      "APA",
-     0.02194,
+     0.02197,
      "United States",
      "Energy",
      "US03743Q1085",
@@ -50383,7 +50374,7 @@
     ],
     [
      "WEYERHAEUSER REIT",
-     0.02189,
+     0.0219,
      "United States",
      "Real Estate",
      "US9621661043",
@@ -50391,17 +50382,26 @@
      "action"
     ],
     [
-     "BUNGE GLOBAL SA",
-     0.02163,
+     "TEXTRON INC",
+     0.02189,
      "United States",
-     "Consumer Staples",
-     "CH1300646267",
-     "BG",
+     "Industrials",
+     "US8832031012",
+     "TXT",
+     "action"
+    ],
+    [
+     "GENERAC HOLDINGS",
+     0.02187,
+     "United States",
+     "Industrials",
+     "US3687361044",
+     "GNRC",
      "action"
     ],
     [
      "EVEREST GROUP",
-     0.02154,
+     0.02168,
      "United States",
      "Financials",
      "BMG3223R1088",
@@ -50409,17 +50409,8 @@
      "action"
     ],
     [
-     "BAXTER INTERNATIONAL",
-     0.02138,
-     "United States",
-     "Health Care",
-     "US0718131099",
-     "BAX",
-     "action"
-    ],
-    [
      "JM SMUCKER",
-     0.02135,
+     0.02157,
      "United States",
      "Consumer Staples",
      "US8326964058",
@@ -50427,8 +50418,17 @@
      "action"
     ],
     [
+     "BUNGE GLOBAL SA",
+     0.02157,
+     "United States",
+     "Consumer Staples",
+     "CH1300646267",
+     "BG",
+     "action"
+    ],
+    [
      "FAIR ISAAC",
-     0.02118,
+     0.02136,
      "United States",
      "Information Technology",
      "US3032501047",
@@ -50436,8 +50436,26 @@
      "action"
     ],
     [
+     "BAXTER INTERNATIONAL",
+     0.02125,
+     "United States",
+     "Health Care",
+     "US0718131099",
+     "BAX",
+     "action"
+    ],
+    [
+     "TRIMBLE INC",
+     0.02121,
+     "United States",
+     "Information Technology",
+     "US8962391004",
+     "TRMB",
+     "action"
+    ],
+    [
      "TKO GROUP HOLDINGS INC CLASS A",
-     0.02101,
+     0.02115,
      "United States",
      "Communication",
      "US87256C1018",
@@ -50446,7 +50464,7 @@
     ],
     [
      "AVERY DENNISON CORP",
-     0.02073,
+     0.02088,
      "United States",
      "Materials",
      "US0536111091",
@@ -50454,26 +50472,8 @@
      "action"
     ],
     [
-     "GENERAC HOLDINGS",
-     0.0207,
-     "United States",
-     "Industrials",
-     "US3687361044",
-     "GNRC",
-     "action"
-    ],
-    [
-     "TRIMBLE INC",
-     0.02068,
-     "United States",
-     "Information Technology",
-     "US8962391004",
-     "TRMB",
-     "action"
-    ],
-    [
      "COSTAR GROUP",
-     0.02014,
+     0.02051,
      "United States",
      "Real Estate",
      "US22160N1090",
@@ -50482,7 +50482,7 @@
     ],
     [
      "SOLVENTUM",
-     0.0201,
+     0.02029,
      "United States",
      "Health Care",
      "US83444M1018",
@@ -50491,7 +50491,7 @@
     ],
     [
      "FIDELITY NATIONAL INFORMATION SERV",
-     0.02005,
+     0.02024,
      "United States",
      "Financials",
      "US31620M1062",
@@ -50500,7 +50500,7 @@
     ],
     [
      "CLOROX",
-     0.01969,
+     0.01995,
      "United States",
      "Consumer Staples",
      "US1890541097",
@@ -50509,7 +50509,7 @@
     ],
     [
      "GODADDY CLASS A",
-     0.01961,
+     0.01991,
      "United States",
      "Information Technology",
      "US3802371076",
@@ -50517,17 +50517,8 @@
      "action"
     ],
     [
-     "INVESCO LTD",
-     0.01947,
-     "United States",
-     "Financials",
-     "BMG491BT1088",
-     "IVZ",
-     "action"
-    ],
-    [
      "DOMINOS PIZZA",
-     0.01939,
+     0.01959,
      "United States",
      "Consumer Discretionary",
      "US25754A2015",
@@ -50536,7 +50527,7 @@
     ],
     [
      "HUNTINGTON INGALLS INDUSTRIES",
-     0.01939,
+     0.01955,
      "United States",
      "Industrials",
      "US4464131063",
@@ -50544,8 +50535,17 @@
      "action"
     ],
     [
+     "INVESCO LTD",
+     0.01953,
+     "United States",
+     "Financials",
+     "BMG491BT1088",
+     "IVZ",
+     "action"
+    ],
+    [
      "LENNAR A CLASS A",
-     0.01922,
+     0.01904,
      "United States",
      "Consumer Discretionary",
      "US5260571048",
@@ -50562,17 +50562,8 @@
      "action"
     ],
     [
-     "REGENCY CENTERS REIT CORP",
-     0.01888,
-     "United States",
-     "Real Estate",
-     "US7588491032",
-     "REG",
-     "action"
-    ],
-    [
      "MCCORMICK & CO NON-VOTING",
-     0.01884,
+     0.01893,
      "United States",
      "Consumer Staples",
      "US5797802064",
@@ -50580,8 +50571,17 @@
      "action"
     ],
     [
+     "REGENCY CENTERS REIT CORP",
+     0.0189,
+     "United States",
+     "Real Estate",
+     "US7588491032",
+     "REG",
+     "action"
+    ],
+    [
      "PINNACLE WEST",
-     0.01868,
+     0.01873,
      "United States",
      "Utilities",
      "US7234841010",
@@ -50590,7 +50590,7 @@
     ],
     [
      "NVR",
-     0.01863,
+     0.01859,
      "United States",
      "Consumer Discretionary",
      "US62944T1051",
@@ -50598,17 +50598,8 @@
      "action"
     ],
     [
-     "COOPER",
-     0.01801,
-     "United States",
-     "Health Care",
-     "US2166485019",
-     "COO",
-     "action"
-    ],
-    [
      "ROLLINS INC",
-     0.01784,
+     0.01789,
      "United States",
      "Industrials",
      "US7757111049",
@@ -50616,8 +50607,17 @@
      "action"
     ],
     [
+     "COOPER",
+     0.01786,
+     "United States",
+     "Health Care",
+     "US2166485019",
+     "COO",
+     "action"
+    ],
+    [
      "LENNOX INTERNATIONAL",
-     0.01751,
+     0.01759,
      "United States",
      "Industrials",
      "US5261071071",
@@ -50626,7 +50626,7 @@
     ],
     [
      "UDR REIT",
-     0.01736,
+     0.01758,
      "United States",
      "Real Estate",
      "US9026531049",
@@ -50635,7 +50635,7 @@
     ],
     [
      "JACK HENRY AND ASSOCIATES INC",
-     0.01729,
+     0.01748,
      "United States",
      "Financials",
      "US4262811015",
@@ -50644,7 +50644,7 @@
     ],
     [
      "GARTNER",
-     0.01697,
+     0.01725,
      "United States",
      "Information Technology",
      "US3666511072",
@@ -50653,7 +50653,7 @@
     ],
     [
      "FACTSET RESEARCH SYSTEMS",
-     0.0169,
+     0.01718,
      "United States",
      "Financials",
      "US3030751057",
@@ -50662,7 +50662,7 @@
     ],
     [
      "GLOBE LIFE",
-     0.01681,
+     0.01682,
      "United States",
      "Financials",
      "US37959E1029",
@@ -50671,7 +50671,7 @@
     ],
     [
      "PENTAIR",
-     0.01633,
+     0.01641,
      "United States",
      "Industrials",
      "IE00BLS09M33",
@@ -50680,7 +50680,7 @@
     ],
     [
      "DECKERS OUTDOOR",
-     0.0161,
+     0.0162,
      "United States",
      "Consumer Discretionary",
      "US2435371073",
@@ -50688,17 +50688,8 @@
      "action"
     ],
     [
-     "BXP",
-     0.01585,
-     "United States",
-     "Real Estate",
-     "US1011211018",
-     "BXP",
-     "action"
-    ],
-    [
      "CAMDEN PROPERTY TRUST REIT",
-     0.01584,
+     0.01597,
      "United States",
      "Real Estate",
      "US1331311027",
@@ -50706,12 +50697,30 @@
      "action"
     ],
     [
+     "BXP",
+     0.01589,
+     "United States",
+     "Real Estate",
+     "US1011211018",
+     "BXP",
+     "action"
+    ],
+    [
      "INSULET",
-     0.01571,
+     0.01582,
      "United States",
      "Health Care",
      "US45784P1012",
      "PODD",
+     "action"
+    ],
+    [
+     "UNIVERSAL HEALTH SERVICES CLASS B",
+     0.0158,
+     "United States",
+     "Health Care",
+     "US9139031002",
+     "UHS",
      "action"
     ],
     [
@@ -50724,17 +50733,8 @@
      "action"
     ],
     [
-     "UNIVERSAL HEALTH SERVICES CLASS B",
-     0.0157,
-     "United States",
-     "Health Care",
-     "US9139031002",
-     "UHS",
-     "action"
-    ],
-    [
      "ALIGN TECHNOLOGY",
-     0.01538,
+     0.01535,
      "United States",
      "Health Care",
      "US0162551016",
@@ -50743,7 +50743,7 @@
     ],
     [
      "ALBEMARLE",
-     0.01532,
+     0.01524,
      "United States",
      "Materials",
      "US0126531013",
@@ -50752,7 +50752,7 @@
     ],
     [
      "NEWS CLASS A",
-     0.01498,
+     0.01499,
      "United States",
      "Communication",
      "US65249B1098",
@@ -50760,17 +50760,8 @@
      "action"
     ],
     [
-     "FRANKLIN TEMPLETON",
-     0.01441,
-     "United States",
-     "Financials",
-     "US3546131018",
-     "BEN",
-     "action"
-    ],
-    [
      "LAS VEGAS SANDS",
-     0.0143,
+     0.01476,
      "United States",
      "Consumer Discretionary",
      "US5178341070",
@@ -50778,8 +50769,17 @@
      "action"
     ],
     [
+     "FRANKLIN TEMPLETON",
+     0.01438,
+     "United States",
+     "Financials",
+     "US3546131018",
+     "BEN",
+     "action"
+    ],
+    [
      "FEDERAL REALTY INVESTMENT TRUST RE",
-     0.01385,
+     0.01387,
      "United States",
      "Real Estate",
      "US3137451015",
@@ -50788,7 +50788,7 @@
     ],
     [
      "FOX CORP CLASS B",
-     0.0137,
+     0.01384,
      "United States",
      "Communication",
      "US35137L2043",
@@ -50797,7 +50797,7 @@
     ],
     [
      "NORWEGIAN CRUISE LINE HOLDINGS",
-     0.01329,
+     0.01317,
      "United States",
      "Consumer Discretionary",
      "BMG667211046",
@@ -50824,7 +50824,7 @@
     ],
     [
      "ERIE INDEMNITY CLASS A",
-     0.01049,
+     0.01055,
      "United States",
      "Financials",
      "US29530P1021",
@@ -50833,7 +50833,7 @@
     ],
     [
      "A O SMITH",
-     0.01046,
+     0.01045,
      "United States",
      "Industrials",
      "US8318652091",
@@ -50841,17 +50841,8 @@
      "action"
     ],
     [
-     "MGM RESORTS INTERNATIONAL",
-     0.00909,
-     "United States",
-     "Consumer Discretionary",
-     "US5529531015",
-     "MGM",
-     "action"
-    ],
-    [
      "WYNN RESORTS",
-     0.00903,
+     0.00919,
      "United States",
      "Consumer Discretionary",
      "US9831341071",
@@ -50859,8 +50850,17 @@
      "action"
     ],
     [
+     "MGM RESORTS INTERNATIONAL",
+     0.00913,
+     "United States",
+     "Consumer Discretionary",
+     "US5529531015",
+     "MGM",
+     "action"
+    ],
+    [
      "DAVITA INC",
-     0.00868,
+     0.00873,
      "United States",
      "Health Care",
      "US23918K1088",
@@ -50869,7 +50869,7 @@
     ],
     [
      "HORMEL FOODS CORP",
-     0.00851,
+     0.00855,
      "United States",
      "Consumer Staples",
      "US4404521001",
@@ -50878,7 +50878,7 @@
     ],
     [
      "BROWN FORMAN CLASS B",
-     0.00782,
+     0.00788,
      "United States",
      "Consumer Staples",
      "US1156372096",
@@ -50886,17 +50886,8 @@
      "action"
     ],
     [
-     "CASH COLLATERAL USD MLIFT",
-     0.00733,
-     "United States",
-     "Cash and/or Derivatives",
-     null,
-     "MLIFT",
-     "liquidite"
-    ],
-    [
      "SKYDANCE SHS CLASS B",
-     0.0073,
+     0.00749,
      "United States",
      "Communication",
      "US69932A2042",
@@ -50904,22 +50895,22 @@
      "action"
     ],
     [
+     "CASH COLLATERAL USD MLIFT",
+     0.00727,
+     "United States",
+     "Cash and/or Derivatives",
+     null,
+     "MLIFT",
+     "liquidite"
+    ],
+    [
      "NEWS CLASS B",
-     0.00588,
+     0.00589,
      "United States",
      "Communication",
      "US65249B2088",
      "NWS",
      "action"
-    ],
-    [
-     "GBP CASH",
-     0.00088,
-     "United Kingdom",
-     "Cash and/or Derivatives",
-     null,
-     "GBP",
-     "liquidite"
     ],
     [
      "MXN CASH",
@@ -50928,6 +50919,24 @@
      "Cash and/or Derivatives",
      null,
      "MXN",
+     "liquidite"
+    ],
+    [
+     "GBP CASH",
+     0.00087,
+     "United Kingdom",
+     "Cash and/or Derivatives",
+     null,
+     "GBP",
+     "liquidite"
+    ],
+    [
+     "ETD USD BALANCE WITH R67675",
+     0.00074,
+     "United States",
+     "Cash and/or Derivatives",
+     null,
+     "ETD_USD",
      "liquidite"
     ],
     [
@@ -50968,5 +50977,5 @@
    "verifie": "2026-12-13"
   }
  },
- "genere": "2026-12-24T14:00:24.628Z"
+ "genere": "2026-12-25T13:57:41.498Z"
 }
